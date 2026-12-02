@@ -1,0 +1,6 @@
+{
+  "model": "gemma4:12b",
+  "thinking": false,
+  "most_tokens_per_answer": 16000,
+  "most_tries_per_article": 3
+}

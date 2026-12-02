@@ -1,0 +1,36 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Indexing the CNS Archive"
+  subtitle: "A working guide to the tool and the tests behind it"
+  author:
+    - Casey Glickman
+    - Zaka Hossain
+    - Mark Myers
+    - Raphael Romero Ruiz
+  date: last-modified
+  chapters:
+    - index.qmd
+    - part: "Sourcing"
+      chapters:
+        - sourcing-card.qmd
+        - sourcing-data.qmd
+        - sourcing.qmd
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    df-print: kable
+    code-fold: true
+    code-overflow: wrap
+    code-summary: "Show the code"
+    toc: true

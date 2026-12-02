@@ -1,0 +1,13 @@
+.Renviron
+.Rhistory
+_freeze/
+_book/
+.quarto/
+
+/.quarto/
+**/*.quarto_ipynb
+.DS_Store
+# CNS's own video and audio files stay off GitHub, only the list of where they came from is kept
+data/videos/*.m4a
+data/videos/*.mp4
+data/video_frames/**/*.jpg

@@ -1,0 +1,45 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sources", "left_out", "no_source_articles", "how_decided"],
+  "properties": {
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["article", "name", "job_title", "job_title_sentence", "evidence", "first_sentence", "headline", "date", "link", "flags"],
+        "properties": {
+          "article": {"type": "integer"},
+          "name": {"type": "string"},
+          "job_title": {"type": "string"},
+          "job_title_sentence": {"type": "string"},
+          "evidence": {"type": "string"},
+          "first_sentence": {"type": "string"},
+          "headline": {"type": "string"},
+          "date": {"type": "string"},
+          "link": {"type": "string"},
+          "flags": {"type": "string"}
+        }
+      }
+    },
+    "left_out": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["article", "name", "reason"],
+        "properties": {
+          "article": {"type": "integer"},
+          "name": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "no_source_articles": {
+      "type": "array",
+      "items": {"type": "integer"}
+    },
+    "how_decided": {"type": "string"}
+  }
+}

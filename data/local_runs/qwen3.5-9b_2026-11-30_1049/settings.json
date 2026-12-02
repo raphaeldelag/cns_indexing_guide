@@ -1,0 +1,7 @@
+{
+  "model": "qwen3.5:9b",
+  "thinking": true,
+  "most_tokens_per_answer": null,
+  "most_tries_per_article": 1,
+  "note": "Run before the output cap and retries were added. Every article finished on the first try."
+}

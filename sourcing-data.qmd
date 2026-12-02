@@ -1,0 +1,296 @@
+# What the tool reads
+
+Before getting into prompts and scores, it helps to see what the tool is actually working with. Everything on this page comes from the CNS archive and the runs in the next chapter, and the charts and tables respond when you click on them.
+
+```{r}
+#| include: false
+
+# CHUNK 1: everything this page needs, built once in R and handed to the interactive parts below
+library(tidyverse)
+library(readxl)
+library(jsonlite)
+
+clean_text <- function(text) {
+  text |>
+    str_replace_all("[‘’]", "'") |>
+    str_replace_all("[“”]", '"') |>
+    str_squish() |>
+    replace_na("")
+}
+
+last_name <- function(name) {
+  name |>
+    clean_text() |>
+    str_remove(",.*$") |>
+    str_to_lower() |>
+    str_remove_all("[^a-z\\- ]") |>
+    word(-1)
+}
+
+archive_by_year <- read_csv("data/archive_by_year.csv", show_col_types = FALSE)
+
+# CHUNK 2: the 35 stories I checked by hand, split back into headline, date, link and text
+article_file_text <- read_file("data/cns_handcode_sample.txt")
+
+hand_checked_stories <- tibble(
+  article = str_match_all(article_file_text, "=== ARTICLE (\\d+) ===")[[1]][, 2] |>
+    as.numeric(),
+  raw = str_split(article_file_text, "=== ARTICLE \\d+ ===\n")[[1]][-1]
+) |>
+  mutate(
+    headline = str_match(raw, "Headline: (.*)")[, 2],
+    date = str_match(raw, "Date: (.*)")[, 2],
+    link = str_match(raw, "Link: (\\S+)")[, 2],
+    text = str_trim(str_remove(raw, "(?s)^.*?Link: \\S+\\s*"))
+  ) |>
+  select(-raw)
+
+# CHUNK 3: Claude's answer from the improved prompt, the sources it kept and the people it left out
+latest_api_run <- list.files("data/api_runs", pattern = "^improved_prompt_.*json$", full.names = TRUE) |>
+  sort() |>
+  last() |>
+  fromJSON(simplifyVector = FALSE)
+
+latest_api_answer <- latest_api_run$content |>
+  keep(\(block) block$type == "text") |>
+  map_chr(\(block) block$text) |>
+  str_c(collapse = "") |>
+  fromJSON()
+
+my_key <- read_excel("data/cns_handcode_sheet.xlsx", sheet = "Sources") |>
+  transmute(article = `Article number`, name = `Full name`) |>
+  bind_rows(read_csv("data/hand_code_corrections.csv", show_col_types = FALSE) |> select(article, name)) |>
+  mutate(last = last_name(name))
+
+claude_sources <- latest_api_answer$sources |>
+  as_tibble() |>
+  mutate(
+    evidence_kind = case_when(
+      str_detect(evidence, "^(Only|No) ") ~ "story only says said",
+      str_detect(evidence, "survey") ~ "answered a candidate survey",
+      TRUE ~ "story says CNS talked to them"
+    ),
+    evidence_quotes = if_else(
+      str_detect(evidence, "(Sentences?|Attribution|The only language is): "),
+      str_remove(evidence, "^.*?(Sentences?|Attribution|The only language is): "),
+      evidence
+    ),
+    last = last_name(name),
+    in_my_key = paste(article, last) %in% paste(my_key$article, my_key$last)
+  )
+
+claude_left_out <- as_tibble(latest_api_answer$left_out)
+
+# CHUNK 4: a pattern that finds a quote in the story even if its quote marks or spacing differ a little
+flexible_pattern <- function(quote) {
+  quote |>
+    str_trim() |>
+    str_replace_all("([.|()\\^{}+$*?\\[\\]\\\\])", "\\\\\\1") |>
+    str_replace_all("[\"'‘’“”]", "[\"'‘’“”]") |>
+    str_replace_all("\\s+", "\\\\s+")
+}
+
+# CHUNK 5: mark every evidence quote and every left-out name in one story, then turn it into HTML
+mark_up_story <- function(story_text, story_article) {
+  story_sources <- claude_sources |>
+    filter(article == story_article)
+
+  quote_spans <- story_sources |>
+    mutate(quote = str_split(evidence_quotes, " / ")) |>
+    unnest(quote) |>
+    mutate(location = map(quote, \(one_quote) str_locate(story_text, regex(flexible_pattern(one_quote))))) |>
+    mutate(
+      start = map_int(location, \(spot) spot[1, 1]),
+      end = map_int(location, \(spot) spot[1, 2]),
+      css_class = case_when(
+        evidence_kind == "story says CNS talked to them" ~ "src-talked",
+        evidence_kind == "answered a candidate survey" ~ "src-survey",
+        TRUE ~ "src-said"
+      ),
+      note = str_c(name, ": ", evidence_kind, ". Claude's note: ", str_trunc(flags, 280))
+    ) |>
+    select(start, end, css_class, note)
+
+  left_out_spans <- claude_left_out |>
+    filter(article == story_article) |>
+    mutate(location = map(name, \(one_name) str_locate(story_text, regex(flexible_pattern(one_name))))) |>
+    mutate(
+      start = map_int(location, \(spot) spot[1, 1]),
+      end = map_int(location, \(spot) spot[1, 2]),
+      css_class = "left-out",
+      note = str_c(name, ": left out. ", reason)
+    ) |>
+    select(start, end, css_class, note)
+
+  # Quotes go first, and a left-out name inside a highlighted quote is skipped so marks never overlap
+  all_spans <- bind_rows(quote_spans, left_out_spans) |>
+    filter(!is.na(start)) |>
+    distinct(start, .keep_all = TRUE)
+
+  kept_spans <- tibble()
+  for (span_number in seq_len(nrow(all_spans))) {
+    one_span <- all_spans[span_number, ]
+    overlaps <- nrow(kept_spans) > 0 && any(one_span$start <= kept_spans$end & one_span$end >= kept_spans$start)
+    if (!overlaps) {
+      kept_spans <- bind_rows(kept_spans, one_span)
+    }
+  }
+
+  if (nrow(kept_spans) == 0) {
+    return(str_c("<p>", htmltools::htmlEscape(story_text), "</p>"))
+  }
+
+  kept_spans <- arrange(kept_spans, start)
+  story_html <- ""
+  position <- 1
+  for (span_number in seq_len(nrow(kept_spans))) {
+    one_span <- kept_spans[span_number, ]
+    story_html <- str_c(
+      story_html,
+      htmltools::htmlEscape(str_sub(story_text, position, one_span$start - 1)),
+      '<mark class="', one_span$css_class, '" title="', htmltools::htmlEscape(one_span$note, attribute = TRUE), '">',
+      htmltools::htmlEscape(str_sub(story_text, one_span$start, one_span$end)),
+      "</mark>"
+    )
+    position <- one_span$end + 1
+  }
+
+  str_c("<p>", story_html, htmltools::htmlEscape(str_sub(story_text, position)), "</p>")
+}
+
+marked_up_stories <- hand_checked_stories |>
+  mutate(
+    html = map2_chr(text, article, mark_up_story),
+    sources_found = map_int(article, \(story_article) sum(claude_sources$article == story_article))
+  ) |>
+  select(article, headline, date, link, html, sources_found)
+
+source_list <- claude_sources |>
+  transmute(article, name, job_title, evidence_kind, in_my_key, headline, date, evidence = str_trunc(evidence, 300))
+
+ojs_define(archive_by_year = archive_by_year)
+ojs_define(story_data = marked_up_stories)
+ojs_define(source_data = source_list)
+
+```
+
+## The archive is about 17,000 posts going back to 1995
+
+The CNS archive came to us as a WordPress export, one file per year. Switch between the number of posts each year and how long the typical post is. The red part of each bar is posts with no story text at all, `r sum(archive_by_year$posts_with_no_text)` of them across the whole archive.
+
+```{ojs}
+//| echo: false
+viewof archive_measure = Inputs.radio(["Posts per year", "Typical story length in words"], {value: "Posts per year"})
+```
+
+```{ojs}
+//| echo: false
+archive_rows = transpose(archive_by_year)
+
+archive_measure === "Posts per year"
+  ? Plot.plot({
+      height: 320,
+      x: {label: null, tickFormat: d => d % 5 === 0 ? String(d) : ""},
+      y: {label: "Posts", grid: true},
+      marks: [
+        Plot.barY(archive_rows, {x: "year", y: "posts", fill: "#8aa6c1", tip: {format: {x: "d"}}, title: d => `${d.year}: ${d.posts} posts, ${d.posts_with_no_text} with no text`}),
+        Plot.barY(archive_rows, {x: "year", y: "posts_with_no_text", fill: "#d1495b"}),
+        Plot.ruleY([0])
+      ]
+    })
+  : Plot.plot({
+      height: 320,
+      x: {label: null, tickFormat: d => d % 5 === 0 ? String(d) : ""},
+      y: {label: "Median words per post", grid: true},
+      marks: [
+        Plot.barY(archive_rows, {x: "year", y: "median_words", fill: "#5b8c5a", tip: {format: {x: "d"}}}),
+        Plot.ruleY([0])
+      ]
+    })
+```
+
+## This is what one story looks like to a computer
+
+To a reader, a CNS story is a web page with a headline, photos and maybe a video. To the tool, it's a record like this one, the SNAP story from the next chapter, exactly as the export has it. The `content` field is all the text there is. For this story it's two sentences, because the real reporting lives in the video.
+
+```{r}
+#| echo: false
+#| output: asis
+
+cat("```json\n", read_file("data/example_post.json"), "\n```\n", sep = "")
+
+```
+
+The `wp_tags` are numbers, not words, and the export doesn't come with the list that says which number means which tag. That's one of the gaps Mark's chapter on tags deals with.
+
+## Pick a story and see what the model looks for
+
+Choose any of the 35 stories I checked by hand. The text is the story as it appears in the archive, marked up with what Claude found using the improved prompt. Hover over any highlight to see Claude's note about that person.
+
+<div class="story-legend">
+<mark class="src-talked">The story says CNS talked to them</mark>
+<mark class="src-said">The story only says "said"</mark>
+<mark class="src-survey">Answered a candidate survey</mark>
+<mark class="left-out">Left out, with Claude's reason</mark>
+</div>
+
+```{ojs}
+//| echo: false
+stories = transpose(story_data)
+
+viewof picked_story = Inputs.select(stories, {
+  label: "Story",
+  format: d => `${d.article}. ${d.headline} (${d.sources_found} sources)`,
+  value: stories.find(d => d.article === 60)
+})
+```
+
+```{ojs}
+//| echo: false
+{
+  const story_box = html`<div class="annotated-story">
+    <h3>${picked_story.headline}</h3>
+    <p class="story-meta">${picked_story.date} · <a href="${picked_story.link}" target="_blank">Read it on CNS</a></p>
+  </div>`;
+  const story_text = document.createElement("div");
+  story_text.innerHTML = picked_story.html;
+  story_box.append(story_text);
+  return story_box;
+}
+```
+
+The sources Claude kept for this story, and whether each one is in my hand count:
+
+```{ojs}
+//| echo: false
+Inputs.table(transpose(source_data).filter(d => d.article === picked_story.article), {
+  columns: ["name", "in_my_key", "evidence_kind", "job_title"],
+  header: {name: "Name", job_title: "Job title", evidence_kind: "Evidence", in_my_key: "In my hand count"},
+  format: {in_my_key: d => d ? "yes" : "no"},
+  width: {name: 170, in_my_key: 120, evidence_kind: 220},
+  layout: "auto",
+  rows: 12
+})
+```
+
+## Search every source
+
+This is the whole list Claude built from the 35 stories. Try a beat, like "school board" or "Senate," a place, like "Baltimore," or a kind of evidence, like "said."
+
+```{ojs}
+//| echo: false
+all_sources = transpose(source_data)
+
+viewof source_search = Inputs.search(all_sources, {placeholder: "Search names, titles, headlines and evidence"})
+```
+
+```{ojs}
+//| echo: false
+Inputs.table(source_search, {
+  columns: ["name", "evidence_kind", "date", "job_title", "headline"],
+  header: {name: "Name", job_title: "Job title", evidence_kind: "Evidence", headline: "Story", date: "Date"},
+  width: {name: 170, evidence_kind: 210, date: 100, job_title: 280},
+  layout: "auto",
+  rows: 15
+})
+```

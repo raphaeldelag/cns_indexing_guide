@@ -1,0 +1,12 @@
+/* Highlights for the story viewer on the "What the tool reads" page */
+mark.src-talked { background: #c7ecc9; padding: 0 2px; }
+mark.src-said { background: #ffe8a3; padding: 0 2px; }
+mark.src-survey { background: #cfe0ff; padding: 0 2px; }
+mark.left-out { background: #ececec; text-decoration: underline dashed #777; padding: 0 2px; }
+mark[title] { cursor: help; }
+
+.story-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 0.5rem 0 1rem; font-size: 0.9rem; }
+
+.annotated-story { border: 1px solid #ddd; border-radius: 6px; padding: 1rem 1.25rem; margin: 0.75rem 0 1.25rem; background: #fff; line-height: 1.7; }
+.annotated-story h3 { margin-top: 0; }
+.story-meta { color: #666; font-size: 0.9rem; }
