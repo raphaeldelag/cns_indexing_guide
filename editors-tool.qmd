@@ -1,0 +1,36 @@
+# Editor's indexing tool
+
+::: {.callout-note}
+## Draft
+This chapter is Casey's section copied from the team's AI Process Topic Plan doc, with only the formatting changed. TK: Casey's updates.
+:::
+
+The editor's tool aims to help newsrooms examine reporters' coverage and better align newsroom priorities through indexing. This aspect of our AI tool identifies blind spots in the topics newsrooms cover and helps ensure equal coverage across local cities and towns.
+
+## Geographic coverage
+
+As an editor, one of the most helpful ways to use the indexing tool is to analyze the geographic coverage of your newsroom. This feature helps news organizations determine if they are overreporting in certain cities, as well as recognize areas with news deserts and communities whose voices are not being heard. After the indexing tool has access to your entire newsroom archives, you can prompt the LLM to generate a list of articles published within a certain time frame for every neighborhood/county your newsroom covers. It's important to specify that the LLM should only categorize an article into a county when the dateline and/or headline mentions that county. For instance, articles with the dateline Baltimore or if Baltimore appears in the headline, those articles should be categorized as Baltimore coverage. This specificity ensures that the LLM doesn't incorrectly categorize articles that mention a certain county multiple times but are about coverage throughout the entire state. As with any AI process, it is still crucial to use human verification to ensure all of these articles are correctly categorized before publishing any geomatics. However, even without verification, this tool provides a good general breakdown to show what percent of newsroom coverage is focused on different geographic areas. As a newsroom editor, after repeating this categorization process for all the counties in your area, you can determine what areas are being underreported and what areas might be taking up too much coverage time.
+
+## Topical coverage
+
+Another important area for the editor's tool is to use indexing to better understand trends in the topics your newsroom is covering. Examples of this could include indexing articles about election coverage to see if news organizations are hyper-fixated on a certain ballot measure or state and are ignoring broader coverage. Or looking through a newsroom's climate coverage over the past 10 years to see what climate change topics are getting the most press attention. Is coverage always centered around damaging oil companies and ignoring some of the important solution-based journalism? For this topic, sample prompts to provide AI with would include: Generate a list of every article that mentions climate change or global warming that has been published in the past year. Then follow up with more specific categorizing questions like: How many articles are about oil companies? How many articles mention renewable energy solutions like solar panels or wind farms? How many articles are about natural disasters? With this prompting, it's important to always include specific date ranges for the LLM to index from, as well as specificity in terms of how the articles are being categorized. This tool can help news editors better understand how their reporters are approaching issues on their beat. News eds can then come back to their reporters with suggestions on how to broaden their scope. As a reporter, it's easy to get immersed in your beat and create a tunnel vision for the type of stories you're writing. This indexing tool helps journalists step back and spot gaps in the questions they ask and the people they interview, which can lead to new story pitches on their beat.
+
+## Testing out prompts with Claude
+
+**Prompt:** I would like you to perform some indexing work on using this file of archival articles from CNS. I'm looking to examine the geographical reach CNS has covered in the past few years to help the news organization determine if they are overreporting in certain cities across Maryland, how reporting on campus compares to coverage across the state, and what counties are being left out of coverage completely. First, can you generate a list of articles where reporting took place in Baltimore?
+
+**Response:** I found 133 CNS articles from 2021 through 2026 that were likely reported in Baltimore, and I've put them in the spreadsheet CNS_Baltimore_Articles_2021-2026.xlsx. The archive has 16,995 posts from 1995 to 2026 (2,651 in 2021 to 2026). I read "past few years" as 2021 onward; that's an easy change if you meant something else.
+
+The Baltimore list breaks down as:
+
+- 89 confirmed: the article text opens with a Baltimore dateline, such as "BALTIMORE –" or "Baltimore, MD –."
+- 44 probable: the article has no dateline, but Baltimore is in the headline or is heavily discussed. These need a manual look, since a few are about Baltimore without being filed from there (for example, a story on auto thefts "outside the Baltimore area").
+- 22 more on a separate tab: the article was filed from Washington or Annapolis but is about Baltimore. I kept these out of the main list because you asked where reporting took place.
+
+By year, the confirmed and probable counts combined are 16 (2021), 36 (2022), 9 (2023), 41 (2024), 17 (2025), and 14 (2026). That's about 5% of all CNS posts in those years.
+
+**Table created by Claude:**
+
+![The spreadsheet Claude made of Baltimore reporting in the CNS archive, 2021–2026.](images/editors_baltimore_table.png)
+
+**Reflection:** I was impressed with Claude's ability to categorize probable Baltimore reporting. I didn't want to specify to only include articles where the dateline was Baltimore because I was curious how Claude would define these categories, and many articles could include coverage in Baltimore but have a different dateline. For the probable Baltimore category, Claude said that no dateline was found, but Baltimore was in the headline or was heavily discussed, meaning that it was mentioned 8+ times. The spreadsheet outlines how many Baltimore articles there were for each year from 2021 - 2026 and then includes a tab with the title of each of those articles. Claude also provided a percentage for the share of that year's articles that were Baltimore-focused, which could be helpful when comparing this data to coverage across other counties. Obviously, the work is not complete here, and a journalist would need to go through the articles in the probable category to determine whether they would count as Baltimore-based reporting. However, this exercise demonstrates a baseline of how we can index by geographic area and then compare coverage across counties to help newsrooms identify gaps and news deserts.

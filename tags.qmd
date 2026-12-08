@@ -1,0 +1,102 @@
+# Tags
+
+::: {.callout-note}
+## Draft
+This chapter is Mark's section copied from the team's AI Process Topic Plan doc, with only the formatting changed. TK: Mark's updates.
+:::
+
+After reviewing your comments and conversations with my group, I realized that my goal in working with tags is to create a script that any newsroom can use to optimize its archives and any future stories it publishes. The goal of this script is to create a fluid tag system that helps consumers find stories in the right places, making the most of a system that often exists but isn't used consistently.
+
+For the first phase of this work, I used CNS archive stories from 2016-2025 to run tag analysis. That work consisted of compiling each story from that decade-long sample and sorting them into categories. It revealed the number of untagged stories (roughly 14%), tag disparity, and the main theme of inconsistent tag application. This is something most newsrooms would likely see when conducting similar research. My goal is to simplify this process and create a solution that any newsroom can apply.
+
+## Work
+
+My initial directive:
+
+> You are helping a newsroom keep its tags consistent. For each story, assign 3-6 tags from the approved list. Use these rules:
+>
+> 1. Match existing tags before inventing new ones. Compare, ignoring capitalization and plural/singular.
+> 2. Prefer the most specific tag that fits, but don't use a tag that applies to nearly everything, such as "Maryland."
+> 3. Tag the meaning in the story, not the keyword. If an acronym or name has several meanings, pick the one the story supports and note it.
+> 4. For templated pages in a series, apply the series tag plus the place.
+> 5. If no tag fits, propose a new one with a one-line definition and example story. Don't create it directly.
+> 6. If a story has no body text, don't guess. Flag it for a human.
+
+## Test
+
+I did testing with Claude on a small sample size to see how my directive worked, ahead of plans to use an offline model like Ollama. I used a sample size of 80 stories to see how it went. It was alright, but limited compared to what an offline model could do, especially since I had nearly 5,000 stories in total. Eighty stories wasn't enough. However, this testing did result in an updated directive and an added context block to accompany it.
+
+### Directive v2
+
+> 1. Assign 3-6 tags (1-3 for posts in a series). Keep two kinds separate: topic tags (e.g., "Housing") and entity tags (people, organizations, places).
+> 2. Use a tag from the approved list when one fits, ignoring capitalization and plurals. If none fits, propose one with a definition and example story; don't create it.
+> 3. Don't use tags that apply to almost every story (e.g., "Maryland").
+> 4. For people and offices, tag the specific role or period when it matters (e.g., "Trump administration" vs. "Donald Trump").
+> 5. For series posts, use the series tag plus the place.
+> 6. If a post has no body text, tag from the title only when it names a concrete subject. Otherwise, flag it for a human, and never infer from a vague title.
+
+### Context block
+
+> **Goal:** Tag CNS stories so a reporter searching the archive for a topic gets stories that are actually about it, in any year.
+>
+> **Example output (one story):** "State youth mental health grants in Cecil County" → series: Youth mental health grants; place: Cecil County; organization: Maryland Consortium on Coordinated Community Supports.
+>
+> **Example output (ambiguous term):** if a story says "ICE," tag the meaning the story supports (immigration enforcement or weather), never the bare acronym.
+>
+> **Use:** plain topic nouns, full names and titles, and the exact wording from the approved list.
+>
+> **Avoid:** guessing intent or causes, evaluative words such as "controversial," tags taken from a passing mention, and tags as broad as "Maryland."
+
+## What didn't work/blockers
+
+- When moving on to local model testing, my laptop couldn't run Ollama successfully, despite trying 3 different models of varying sizes. The storage required to run these samples was too high for my device. I will try to reduce the requirements further to accommodate my laptop going forward. If I cannot, I will have to try another device, whether that's someone I know or using a local model on a computer in Knight Hall.
+- Some older stories have no story text in the body of their listing in the JSON files, which limits the script's effectiveness.
+- Currently, any conclusions I have drawn are from smaller sample sizes than I need.
+
+## What's next
+
+- Run the script on a local model (on my device or another) with a larger sample size
+- Draw conclusions and refine the tag script
+- From there, build my cleanup mode for existing tags
+- Collect my work into a format suitable for the team's final submission on Dec. 4
+
+## Earlier analysis of CNS's tags
+
+### Purpose
+
+- Run an analysis on existing tags in the data archive
+  - The goal is to ensure tag usage is consistent and accurate to prevent model-training issues
+    - Example being the tag: "ICE"
+      - Most stories in the past few years are specific to immigration, but older stories include weather-related events
+      - Training the model on existing tag usage could lead to issues where asking an AI chatbot about a specific tag could return some contradictory or irrelevant information
+  - Potentially consolidate and/or create new tags to properly sort information when building the AI chatbot, so that it can use fresher tags than the ones each story has
+  - Can apply tags from the new/optimized list to stories without them, as well as future stories
+- Photo searching:
+  - Allow reporters to search based on captions and alt text to determine if their newsroom has access to certain photos in their archives
+
+### Work
+
+- Uploaded the 2016-2025 JSON files to Claude initially to detect the history of untagged stories and identify trends.
+  - I started with just 2025 to lay the groundwork for the model indexing the file. From there, I added two more years to keep the process effective, then added the final seven years to give it a full decade to draw from.
+- The goal is to understand CNS' tag logic, see how it evolved, and use that as a baseline when forming our own tagging system for our tool.
+
+![Untagged stories and tags per story in the CNS archive, 2016–2025.](images/tags_untagged_by_year.png)
+
+- The years and their untagged rates are not consistent; however, the model found that chunks of untagged stories often occurred over an entire month or two during the year, rather than being randomly spread.
+  - For example, in multiple years, there were no tagged stories in Jan/Feb, and in another year, there were no tagged stories in July.
+- "Tag practice changed in 2020. From 2016 to 2019, tagged stories carry 10 to 13 tags and 2,900 to 4,400 unique IDs are in use. From 2020 on, it is 3 to 5 tags and about 600 to 1,000 IDs."
+
+### Test
+
+- Test setup: 20 stories from each of 2017, 2020, 2022, and 2025 (12 originally tagged, 8 untagged), drawn with random seed 42. Claude saw only the title, date, and the first 450 characters, and tagged blind, before seeing the existing tags. No approved tag list was available, so tags were proposed in plain language.
+- Results:
+  - 72 stories tagged, 8 flagged for a human (6 zero-content or test posts that had no tags, plus 2 zero-content posts that human editors had tagged).
+  - 26 of the 32 originally untagged stories received tags.
+  - 191 unique tags, 156 used once; median 4 tags per story.
+  - Against the enrichment tags (63 stories): 23% of Claude's tags matched exactly, and 46% shared at least one word. 20 stories had no exact match. Neither set is ground truth.
+  - What worked: A fixed seed (42) and equal draws per year make the sample repeatable. It covers the heavy-tagging era (2017), the lighter era (2020), the 2022 spike, and the current year.
+  - What didn't: Drawing 8 untagged stories per year makes untagged stories 40% of the sample (32 of 80), versus 14% of the full archive, so the results aren't typical of the archive. The 450-character excerpts also hide most of each story.
+
+### Reflection
+
+This process was very effective, and Claude did a good job isolating the simple fixes and tracking the long-spanning ones across a decade of stories. Claude wanted more access than I currently had, specifically asking for CNS's WordPress to see Tag-ID-to-Name information, which I had to move forward without today. It did a good job building a proposal based on my plan and updating it as more information came in and trends were analyzed. I definitely feel that more work on this will lead to a better tag system than is currently in place at CNS. The main takeaway is the lack of a clear direction with tag usage. It varied tremendously between 2016 and 2025, likely because student journalists come and go and don't prioritize the site's tag system. As a core component of our tool, we plan to make this something that helps journalists apply it to any archive they are working through.

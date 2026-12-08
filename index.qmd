@@ -11,4 +11,4 @@ The four areas we tested are:
 - **Tags (Mark)**, for adding new tags or optimizing existing ones so the tool can accurately categorize each article
 - **Information searching (Zaka)**, for briefing a reporter on past coverage before they start a story
 
-Only the Sourcing chapter is built so far.
+The Sourcing chapters are done. The other three sections hold drafts copied from our working doc while each author finishes theirs.

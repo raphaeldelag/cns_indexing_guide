@@ -18,6 +18,15 @@ book:
         - sourcing-card.qmd
         - sourcing-data.qmd
         - sourcing.qmd
+    - part: "Editor's tool"
+      chapters:
+        - editors-tool.qmd
+    - part: "Tags"
+      chapters:
+        - tags.qmd
+    - part: "Information searching"
+      chapters:
+        - information-search.qmd
 
 execute:
   freeze: auto
