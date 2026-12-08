@@ -4,11 +4,10 @@ This guide walks newsrooms through an AI tool for indexing and searching their o
 
 Each chapter covers one way a reporter or editor could use the tool, with the prompt we gave, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.
 
-The four areas we tested are:
+The areas we tested are:
 
 - **Sourcing (Raphael)**, for new reporters to get in contact with sources who have been previously quoted in stories
 - **Editor's tool (Casey)**, for examining a newsroom's coverage by place and by topic and finding its blind spots
 - **Tags (Mark)**, for adding new tags or optimizing existing ones so the tool can accurately categorize each article
-- **Information searching (Zaka)**, for briefing a reporter on past coverage before they start a story
 
-The Sourcing chapters are done. The other three sections hold drafts copied from our working doc while each author finishes theirs.
+The Sourcing chapters are done. The other two sections hold drafts copied from our working doc while each author finishes theirs.

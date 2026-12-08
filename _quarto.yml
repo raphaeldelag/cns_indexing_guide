@@ -24,9 +24,6 @@ book:
     - part: "Tags"
       chapters:
         - tags.qmd
-    - part: "Information searching"
-      chapters:
-        - information-search.qmd
 
 execute:
   freeze: auto
