@@ -29,9 +29,67 @@ Geographic categorization can be identified by three different factors: dateline
 
 Total coverage by county in 2026:
 
-![](images/editors_2026_county_table.png){fig-alt="Claude's spreadsheet of CNS's 2026 articles by Maryland county, Baltimore City and Washington, D.C."}
+```{r}
+#| include: false
 
-![](images/editors_2026_county_chart.png){fig-alt="Claude's bar chart of CNS's 2026 articles by county or jurisdiction."}
+# CHUNK 1: Claude's counts from Casey's spreadsheets, typed in from her screenshots, with the percents worked out again here as a check
+library(tidyverse)
+
+county_coverage_2026 <- read_csv("data/editors_tool/county_coverage_2026.csv", show_col_types = FALSE) |>
+  mutate(
+    percent_of_2026 = round(articles / sum(articles) * 100, 1),
+    coverage = case_when(
+      place_type == "other" ~ "Not a Maryland place",
+      articles == 0 ~ "No coverage",
+      articles <= 5 ~ "Minimal (5 or fewer)",
+      TRUE ~ "Covered"
+    )
+  )
+
+top_two_by_year <- read_csv("data/editors_tool/top_two_by_year.csv", show_col_types = FALSE) |>
+  mutate(
+    first_percent = round(first_articles / all_articles * 100, 1),
+    second_percent = round(second_articles / all_articles * 100, 1)
+  )
+
+top_five_2006_2009 <- read_csv("data/editors_tool/top_five_2006_2009.csv", show_col_types = FALSE) |>
+  left_join(select(top_two_by_year, year, all_articles), by = "year") |>
+  mutate(percent_of_year = round(articles / all_articles * 100, 1))
+
+ojs_define(county_coverage_2026 = county_coverage_2026)
+ojs_define(top_two_by_year = top_two_by_year)
+
+```
+
+```{ojs}
+//| echo: false
+county_rows = transpose(county_coverage_2026).filter(d => d.place_type !== "other")
+
+Plot.plot({
+  marginLeft: 170,
+  height: 620,
+  x: {label: "Articles in 2026", grid: true},
+  y: {label: null, domain: county_rows.map(d => d.place)},
+  color: {
+    legend: true,
+    domain: ["Covered", "Minimal (5 or fewer)", "No coverage"],
+    range: ["#4e79a7", "#e6b43c", "#d1495b"]
+  },
+  marks: [
+    Plot.barX(county_rows, {y: "place", x: "articles", fill: "coverage", tip: true, title: d => `${d.place}: ${d.articles} articles, ${d.percent_of_2026}% of CNS's 2026 articles`}),
+    Plot.text(county_rows.filter(d => d.articles === 0), {y: "place", x: 0, text: d => "0", dx: 8, fill: "#d1495b"}),
+    Plot.ruleX([0])
+  ]
+})
+```
+
+```{r}
+#| echo: false
+
+county_coverage_2026 |>
+  select(Place = place, Articles = articles, `% of 2026 articles` = percent_of_2026, Coverage = coverage)
+
+```
 
 ### Testing accuracy
 
@@ -86,11 +144,44 @@ Journalists who are curious to understand their newsroom coverage from a more hi
 
 Top two CNS geographic areas from 2006-2026:
 
-![](images/editors_top_two_2006_2026.png){fig-alt="Claude's table of the top two counties or jurisdictions in CNS coverage each year, 2006–2026."}
+```{ojs}
+//| echo: false
+Plot.plot({
+  height: 360,
+  x: {label: null, tickFormat: d => d % 5 === 0 ? String(d) : ""},
+  y: {label: "Share of the year's articles (%)", grid: true},
+  color: {legend: true, domain: ["Washington, D.C.", "Anne Arundel County"], range: ["#4e79a7", "#e15759"]},
+  marks: [
+    Plot.barY(transpose(top_two_by_year), {x: "year", y: "first_percent", fill: "first_place", tip: true, title: d => `${d.year}: #1 ${d.first_place}, ${d.first_articles} articles (${d.first_percent}%). #2 ${d.second_place}, ${d.second_articles} (${d.second_percent}%)`}),
+    Plot.ruleY([0])
+  ]
+})
+```
+
+Each bar is the year's top place and its share of that year's articles. Hover over a bar to see the runner-up.
+
+```{r}
+#| echo: false
+
+top_two_by_year |>
+  transmute(
+    Year = year,
+    `All articles` = all_articles,
+    `No. 1` = str_glue("{first_place}: {first_articles} ({first_percent}%)"),
+    `No. 2` = str_glue("{second_place}: {second_articles} ({second_percent}%)")
+  )
+
+```
 
 Top five CNS geographic areas per year from 2006-2009:
 
-![](images/editors_top_five_2006_2010.png){fig-alt="Claude's table of the top five counties or jurisdictions in CNS coverage each year, starting in 2006."}
+```{r}
+#| echo: false
+
+top_five_2006_2009 |>
+  select(Year = year, Rank = rank, Place = place, Articles = articles, `% of the year's articles` = percent_of_year)
+
+```
 
 ### Important notes
 

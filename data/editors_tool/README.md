@@ -1,0 +1,1 @@
+These numbers were typed by hand from screenshots of the spreadsheets Claude made for Casey's geographic tests, so the charts in her chapter can be drawn from data. The original spreadsheets would replace them.

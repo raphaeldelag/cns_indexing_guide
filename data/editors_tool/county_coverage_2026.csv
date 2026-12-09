@@ -1,0 +1,29 @@
+place,articles,place_type
+"Washington, D.C.",134,jurisdiction
+Anne Arundel County,57,county
+Prince George's County,56,county
+Baltimore City,31,jurisdiction
+Montgomery County,24,county
+Frederick County,7,county
+Baltimore County,6,county
+Washington County,5,county
+Cecil County,3,county
+Harford County,3,county
+Allegany County,2,county
+Calvert County,2,county
+Howard County,2,county
+Charles County,1,county
+Garrett County,1,county
+Worcester County,1,county
+Caroline County,0,county
+Carroll County,0,county
+Dorchester County,0,county
+Kent County,0,county
+Queen Anne's County,0,county
+Somerset County,0,county
+St. Mary's County,0,county
+Talbot County,0,county
+Wicomico County,0,county
+International,17,other
+Out of state,7,other
+Unable to determine,38,other
