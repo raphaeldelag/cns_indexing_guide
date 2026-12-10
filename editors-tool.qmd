@@ -1,33 +1,8 @@
-# Geographic indexing tool
+# Geographic indexing: analyzing newsroom coverage
+
+*Draft for review. Findings are based on tests of the Capital News Service (CNS) archive using Claude. The approach can be adapted to other newsrooms and geographic areas.*
 
 As an editor, one of the most helpful ways to use the indexing tool is to analyze the geographic coverage of your newsroom. This feature helps news organizations determine if they are overreporting in certain cities, as well as recognize areas with news deserts and communities whose voices are not being heard. After the indexing tool has access to your entire newsroom archives, you can prompt the LLM to generate a list of articles published within a certain time frame for every neighborhood/county your newsroom covers.
-
-## County coverage
-
-Geographic categorization can be identified by three different factors: dateline, headline and most-mentions. Through testing with Claude, we found that dateline and headline mentions of geographic areas were consistently categorized correctly. However, in the most-mentioned category there were some discrepancies with Calude's categorizing. As with any AI process, it is still crucial to use human verification to ensure all of these articles are correctly categorized before publishing any geomatics. However, even without verification, this tool provides a good general breakdown to show what percent of newsroom coverage is focused on different geographic areas. As a newsroom editor, after repeating this categorization process for all the counties in your area, you can determine what areas are being underreported and what areas might be taking up too much coverage time.
-
-### What to ask
-
-> "I would like you to perform some indexing work using this file of archival articles from CNS to help newsrooms better understand their geographical coverage. I want to examine CNS's geographical reach over the past year (2026) to help the news organization determine whether it is overreporting in certain cities across Maryland and which counties are completely left out of coverage. After pulling all the CNS articles from 2026, create a spreadsheet of the articles categorized by county. Washington, D.C., and Baltimore City should be listed as their own category since they do not fit into a single Maryland county. To categorize, you should
->
-> 1. Use the articles' dateline
-> 2. For articles with no dateline, first check the headline and if there is a Maryland city or county name, use that to categorize its location.
-> 3. If there is no city or county name in the headline, you can categorize their location based on the city or county that was mentioned the greatest number of times in the article.
-> 4. International stories should receive their own category
-> 5. Articles about states other than Maryland should receive witheir own "out of state" category
->
-> The final spreadsheet should include:
->
-> 1. A list of all Maryland counties (including D.C. and Baltimore City)
-> 2. The number of articles where reporting occurred in each county
-> 3. The percent of articles in that county from all of CNS's 2026 articles"
-
-### What comes back
-
-- Claude found that Washington D.C., Anne Arrundal County and Prince George's County received the most coverage, accounting for 58.2% of CNS's total articles published in 2026
-- Caroline, Carroll, Dorchester, Kent, Queen Anes's, Somerset, St. Mary's, Talbot and Wicomico all received no coverage
-
-Total coverage by county in 2026:
 
 ```{r}
 #| include: false
@@ -61,6 +36,42 @@ ojs_define(top_two_by_year = top_two_by_year)
 
 ```
 
+## Geographic coverage by county
+
+### What it's for
+
+Geographic categorization can be identified by three different factors: dateline, headline and most-mentions. Through testing with Claude, we found that dateline and headline mentions of geographic areas were consistently categorized correctly. However, in the most-mentioned category there were some discrepancies with Claude's categorizing. As with any AI process, it is still crucial to use human verification to ensure all of these articles are correctly categorized before publishing any geomatics. However, even without verification, this tool provides a good general breakdown to show what percent of newsroom coverage is focused on different geographic areas. As a newsroom editor, after repeating this categorization process for all the counties in your area, you can determine what areas are being underreported and what areas might be taking up too much coverage time.
+
+### What to ask
+
+The following prompt was used to examine CNS's geographic reach during 2026:
+
+> I would like you to perform some indexing work using this file of archival articles from CNS to help newsrooms better understand their geographical coverage. I want to examine CNS's geographical reach over the past year (2026) to help the news organization determine whether it is overreporting in certain cities across Maryland and which counties are completely left out of coverage.
+>
+> After pulling all the CNS articles from 2026, create a spreadsheet of the articles categorized by county. Washington, D.C., and Baltimore City should be listed as their own category since they do not fit into a single Maryland county.
+>
+> To categorize:
+>
+> - Use the articles' dateline.
+> - For articles with no dateline, first check the headline. If there is a Maryland city or county name, use that to categorize its location.
+> - If there is no city or county name in the headline, categorize the article based on the city or county mentioned the greatest number of times in the article.
+> - International stories should receive their own category.
+> - Articles about states other than Maryland should receive their own "out of state" category.
+>
+> The final spreadsheet should include:
+>
+> - A list of all Maryland counties (including D.C. and Baltimore City).
+> - The number of articles where reporting occurred in each county.
+> - The percentage of all CNS 2026 articles represented by each county.
+
+### What comes back
+
+Claude found that Washington, D.C., Anne Arundel County and Prince George's County received the most coverage, accounting for 62.2% of CNS's total articles published in 2026.
+
+Caroline, Carroll, Dorchester, Kent, Queen Anne's, Somerset, St. Mary's, Talbot and Wicomico counties received no coverage.
+
+**Total coverage by county in 2026:**
+
 ```{ojs}
 //| echo: false
 county_rows = transpose(county_coverage_2026).filter(d => d.place_type !== "other")
@@ -91,58 +102,86 @@ county_coverage_2026 |>
 
 ```
 
-### Testing accuracy
+### How to check it before you trust it
 
-When testing the accuracy of these results, Claude identified articles where there was no county listed in the dateline or headline by identifying the locations that were mentioned frequently in the article. Of the 98 articles that were categorized as "most-mentioned," I cross-checked 20 of them and found a few discrepancies that are important to note
+To test the results, I reviewed a sample of articles classified using the most-mentioned location method. Of the 98 articles assigned this way, I cross-checked 10. Claude was accurate in 7 of the 10 cases (70%), based on my own categorization.
 
-**Sample categorizations where Claude didn't meet the mark:**
+The errors occurred when a county was mentioned in the article without being the focus, or when multiple counties were mentioned equally. This suggests that the most-mentioned method should be treated as a starting point rather than a definitive location label.
 
-In a CNS article titled "Three Maryland school board candidates have had tax liens," the story highlights three school board candidates from Montgomery, Baltimore and Allegany Counties. From a reader's perspective, it is clear that this story profiles each of the candidates equally and therefore it wouldn't fit into one geographic category alone. However, Claude incorrectly placed this story in Montgomery County even though the name Montgomery wasn't mentioned any additional times. For these types of articles, it is crucial to create an additional category for Claude to categorize articles with equal mentions of each county.
+**Sample of articles cross-checked**
 
-**Sample categorization where Claude performed well:**
+| Article | Claude's classification | Review |
+|---|---|---|
+| "Hundreds gather at the Washington Post to protest layoffs" | D.C. | Correct |
+| "As Maryland turns to solar farms to meet renewable energy goals, opposition grows from farmers, Trump" | Montgomery County | Correct |
+| "A small step toward net-zero carbon emissions? Making power out of poop" | D.C. | Incorrect. The story concerns a bioenergy product from the Washington Suburban Sanitary Commission, but the plant is in Prince George's County. |
+| "From student to school board member in less than four years" | Hartford County | Correct |
+| "Three Maryland school board candidates have had tax liens" | Montgomery County | Incorrect. Candidates from Montgomery, Baltimore and Allegany counties are profiled equally, so the story does not clearly belong to one county. |
+| "'It's not neat': The significance of Maryland's complex history" | Anne Arundel County | Correct |
+| "'The Greek,' Laurel Park's oldest backstretch worker, eyes his next wager after decades on the track" | Baltimore City | Incorrect. The story focuses on Laurel Park, which is in Anne Arundel County. |
+| "Grant fuels push to investigate Maryland's reform school for Black boys" | Prince George's County | Correct |
+| "Veteran-led protest uses sharp language to express frustrations" | D.C. | Correct |
+| "Bills proposed by Maryland Democrats are 72% more likely to pass through both chambers" | Anne Arundel County | Correct |
 
-In a CNS article titled "Grant fuels push to investigate Maryland's reform school for Black boys", there was no county explicitly mentioned in the article. However, Claude identified that the article was based on the Cheltenham Youth Detention Center, which is in Prince George's County, and correctly categorized the article as such. This provides a moment where the indexing tools can use outside research to correctly identify areas of reporting.
+**Where the tool struggled**
 
-Comparing results with Google Pinpoint: For this particular CNS article, Google Pinpoint generated the same results
+In "Three Maryland school board candidates have had tax liens," the story profiles candidates from Montgomery, Baltimore and Allegany counties. From a reader's perspective, the candidates receive equal attention, so the article should not be assigned to a single county. Claude nevertheless selected Montgomery County, even though the name was not mentioned more frequently. A separate "multiple Maryland counties" category would address this type of tie.
+
+**Where the tool performed well**
+
+In "Grant fuels push to investigate Maryland's reform school for Black boys," no county was explicitly named in the article. Claude identified the Cheltenham Youth Detention Center as the subject and correctly placed it in Prince George's County. This demonstrates that outside research can sometimes help identify a story's geographic focus. Google Pinpoint generated the same result for this article.
 
 ![](images/editors_pinpoint_cheltenham.png){fig-alt="Google Pinpoint's answer placing the Cheltenham story in Prince George's County."}
 
-### Important notes
+### Important notes and limitations
 
-- Articles with no Maryland place listed anywhere are categorized as "No location identified"
-- Out-of-state and international datelines are categorized into a separate category titled "Out-of-state and international"
-- There can be discrepancies with AI counting the number of times a county is mentioned in an article. Claude flags this as a Known limit. We suggest users take a look at the article index and filter the article Index "How location was determined" column to review those rows. This is important to note because dateline and headline identifying tags may not need human oversight to check, but most-mentioned categories should receive additional journalistic oversight
+- Articles with no Maryland place listed anywhere are categorized as "No location identified."
+- Out-of-state and international datelines are categorized separately as "Out-of-state and international."
+- AI may miscount how often a county is mentioned or mistake a passing reference for the story's focus.
+- The article index includes a "How location was determined" column. Editors can filter for "most-mentioned" classifications and review those rows.
+- Dateline- and headline-based classifications appeared more reliable in testing, while most-mentioned classifications should receive additional journalistic oversight.
 
-### Expanding the prompts
+### Things to try next
 
-Additional prompts could include:
-
-1. Asking Claude to create a column to show the population size for each county so journalists can compare reporting coverage to county size
-2. Examining where journalists are reporting most. The indexing tool can also be used to better understand journalists' geographic beats. Here you can expand the prompt to categorize by authors' names.
+- Add county population to the spreadsheet so editors can compare coverage levels with population size.
+- Analyze authors' names to understand where individual journalists are reporting and how geographic beats are distributed.
 
 ## Historical geographic coverage
 
-Journalists who are curious to understand their newsroom coverage from a more historical lens can use this tool to see how top geographic coverage has changed over multiple years. This tool can help newsrooms identify if they only recently honed in on coverage of a certain city in the past year, versus a decade ago. Using the indexing tool for historical geographic coverage can help editors better align their newsroom to reflect the populations they want to serve. For instance, maybe there's a neighborhood that has had a lot of new construction and business development in the past year. That provides a moment where it's easy for coverage to hyperfocus on this area. However, as business is booming here, how are other neighborhoods being affected? This geographic tool allows newsrooms to recognize these coverage gaps and take a step back from moments when they are immersed in constant breaking news coverage.
+### What it's for
+
+A historical view allows journalists to track how geographic coverage changes over time. It can reveal whether a newsroom has recently concentrated on one city or county, whether that concentration differs from earlier years, and which communities may have been overlooked.
+
+This analysis can help editors revisit coverage priorities after periods of sustained breaking news or attention to development in a particular area. For example, if one neighborhood has received extensive coverage because of new construction or business growth, editors can use the historical view to ask how nearby communities have been affected and whether they have received sufficient attention.
 
 ### What to ask
 
-> "I would like you to perform some indexing work using this file of archival articles from CNS to help newsrooms better understand their geographical coverage. I want to understand how top geographic coverage has changed in the past two decades. First, identify what Maryland county received the most reporting in each year from 2006-2026. To categorize, you should
+The prompt examined CNS's top geographic coverage from 2006 through 2026:
+
+> I would like you to perform some indexing work using this file of archival articles from CNS to help newsrooms better understand their geographical coverage. I want to understand how top geographic coverage has changed in the past two decades.
 >
-> 1. Use the articles' dateline
-> 2. For articles with no dateline, first check the headline and if there is a Maryland city or county name, use that to categorize its location.
-> 3. If there is no city or county name in the headline, you can categorize their location based on the city or county that was mentioned the greatest number of times in the article. If articles have the same number of mentions of two or more counties, place them in a separate category called "multiple Maryland counties"
-> 4. International stories should receive their own category
-> 5. Articles about states other than Maryland should receive their own "out of state" category
+> First, identify what Maryland county received the most reporting in each year from 2006–2026.
 >
-> Then create a spreadsheet that lists what the top five counties are for each year along with the number of articles published for each county that year and the percent of articles from that year's total for each county
+> To categorize:
+>
+> - Use the articles' dateline.
+> - For articles with no dateline, first check the headline. If there is a Maryland city or county name, use that to categorize its location.
+> - If there is no city or county name in the headline, categorize the article based on the city or county mentioned the greatest number of times in the article.
+> - If articles have the same number of mentions of two or more counties, place them in a separate category called "multiple Maryland counties."
+> - International stories should receive their own category.
+> - Articles about states other than Maryland should receive their own "out of state" category.
+>
+> Create a spreadsheet listing the top five counties for each year, along with the number of articles published for each county that year and the percentage of that year's total represented by each county.
 
 ### What comes back
 
-- Washington, D.C. is #1 in 11 of the 21 years: 2006, 2008, 2012, 2013, 2015, and every year from 2020 through 2026.
-- Anne Arundel County is #1 in the other 10 years: 2007, 2009–2011, 2014, and 2016–2019.
-- The shift: Anne Arundel led most years through 2019, but D.C. has led every year since 2020. In 2026, D.C. has 130 articles (32.7%) against Anne Arundel's 58.
+Washington, D.C., was the top geographic area in 11 of the 21 years: 2006, 2008, 2012, 2013, 2015 and every year from 2020 through 2026.
 
-Top two CNS geographic areas from 2006-2026:
+Anne Arundel County ranked first in the other nine years: 2007, 2009–2011, 2014 and 2016–2019.
+
+**The shift:** Anne Arundel led in most years through 2019, while D.C. has led every year since 2020. In 2026, D.C. had 130 articles (32.7%), compared with Anne Arundel County's 58.
+
+**Top two CNS geographic areas, 2006–2026:**
 
 ```{ojs}
 //| echo: false
@@ -173,7 +212,7 @@ top_two_by_year |>
 
 ```
 
-Top five CNS geographic areas per year from 2006-2009:
+**Top five CNS geographic areas by year:**
 
 ```{r}
 #| echo: false
@@ -183,11 +222,14 @@ top_five_2006_2009 |>
 
 ```
 
+For this historical analysis, I added a tie-breaking instruction: if two or more counties had equal mention counts, the article should be classified as "multiple Maryland counties." This was intended to address some of the discrepancies found in the first analysis and explains why certain classifications differ between the two rounds.
+
 ### Important notes
 
-- Claude identified 726 articles as "Unable to determine" because they had no mention of counties, Washington D.C. or Baltimore City in the article. This includes quizzes, voter guides, statewide or national stories or posts with no text.
-- For the purposes of this indexing exercise, I chose to omit any international or out-of-state articles to focus solely on how coverage within Maryland has changed.
+- Claude identified 726 articles as "Unable to determine" because they did not mention a county, Washington, D.C. or Baltimore City. These included quizzes, voter guides, statewide or national stories, and posts without text.
+- For this analysis, I omitted international and out-of-state articles to focus on how coverage within Maryland changed over time.
+- I also Gadded an additional prompt to iron out some of the discrepancies from when Claude had to categorize an article that mentioned multiple counties an equal number of times in one article. "If articles have the same number of mentions of two or more counties, place them in a separate category called 'multiple Maryland counties." This explains why some of the labeling is slightly different in this round of results.
 
-## Using the geographic tool in your newsroom
+## Applying geographic indexing in a newsroom
 
-As an editor, it's crucial to take these moments of newsroom coverage analysis to realign newsroom priorities and determine what neighborhoods and counties you want your reporters to focus on. By looking at county coverage per year, editors can have a better sense of where they might be underreporting and make conserations to reassign their reporters to new beats in counties that are without media coverage. From a historical standpoint, this tool also gives editors the data to analyze how their coverage has developed over multiple years or decades.
+As an editor, it's crucial to take these moments of newsroom coverage analysis to realign newsroom priorities and determine what neighborhoods and counties you want your reporters to focus on. By looking at county coverage per year, editors can have a better sense of where they might be underreporting and make considerations to reassign their reporters to new beats in counties that are without media coverage. From a historical standpoint, this tool also gives editors the data to analyze how their coverage has developed over multiple years or decades.
