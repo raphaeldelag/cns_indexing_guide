@@ -115,7 +115,7 @@ The errors occurred when a county was mentioned in the article without being the
 | "Hundreds gather at the Washington Post to protest layoffs" | D.C. | Correct |
 | "As Maryland turns to solar farms to meet renewable energy goals, opposition grows from farmers, Trump" | Montgomery County | Correct |
 | "A small step toward net-zero carbon emissions? Making power out of poop" | D.C. | Incorrect. The story concerns a bioenergy product from the Washington Suburban Sanitary Commission, but the plant is in Prince George's County. |
-| "From student to school board member in less than four years" | Hartford County | Correct |
+| "From student to school board member in less than four years" | Harford County | Correct |
 | "Three Maryland school board candidates have had tax liens" | Montgomery County | Incorrect. Candidates from Montgomery, Baltimore and Allegany counties are profiled equally, so the story does not clearly belong to one county. |
 | "'It's not neat': The significance of Maryland's complex history" | Anne Arundel County | Correct |
 | "'The Greek,' Laurel Park's oldest backstretch worker, eyes his next wager after decades on the track" | Baltimore City | Incorrect. The story focuses on Laurel Park, which is in Anne Arundel County. |
@@ -175,7 +175,7 @@ The prompt examined CNS's top geographic coverage from 2006 through 2026:
 
 ### What comes back
 
-Washington, D.C., was the top geographic area in 11 of the 21 years: 2006, 2008, 2012, 2013, 2015 and every year from 2020 through 2026.
+Washington, D.C., was the top geographic area in 12 of the 21 years: 2006, 2008, 2012, 2013, 2015 and every year from 2020 through 2026.
 
 Anne Arundel County ranked first in the other nine years: 2007, 2009–2011, 2014 and 2016–2019.
 
@@ -228,7 +228,6 @@ For this historical analysis, I added a tie-breaking instruction: if two or more
 
 - Claude identified 726 articles as "Unable to determine" because they did not mention a county, Washington, D.C. or Baltimore City. These included quizzes, voter guides, statewide or national stories, and posts without text.
 - For this analysis, I omitted international and out-of-state articles to focus on how coverage within Maryland changed over time.
-- I also Gadded an additional prompt to iron out some of the discrepancies from when Claude had to categorize an article that mentioned multiple counties an equal number of times in one article. "If articles have the same number of mentions of two or more counties, place them in a separate category called 'multiple Maryland counties." This explains why some of the labeling is slightly different in this round of results.
 
 ## Applying geographic indexing in a newsroom
 
