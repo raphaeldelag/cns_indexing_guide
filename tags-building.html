@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>7&nbsp; Building, testing and keeping your category list – Indexing the CNS Archive</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./tags-names.html" rel="next">
+<link href="./tags-archive.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-59b0512b9bd340df902e0f4610c9b723.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-sidebar floating quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tags-sorting.html">Tags</a></li><li class="breadcrumb-item"><a href="./tags-building.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Building, testing and keeping your category list</span></a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">Indexing the CNS Archive</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">About this guide</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
+ <span class="menu-text">Sourcing</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sourcing-card.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Finding sources in past coverage</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sourcing-data.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">What the tool reads</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./sourcing.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Building a source rolodex from past coverage</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true">
+ <span class="menu-text">Editor’s tool</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./editors-tool.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Geographic indexing: analyzing newsroom coverage</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true">
+ <span class="menu-text">Tags</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Toggle section">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tags-sorting.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Sorting a story into a fixed category list</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tags-archive.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">What the tool reads, and what the archive’s tags look like</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tags-building.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Building, testing and keeping your category list</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tags-names.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Adding people and places: a proof of concept</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#sec-tags-3-1" id="toc-sec-tags-3-1" class="nav-link active" data-scroll-target="#sec-tags-3-1"><span class="header-section-number">7.1</span> What a good list looks like</a></li>
+  <li><a href="#sec-tags-3-2" id="toc-sec-tags-3-2" class="nav-link" data-scroll-target="#sec-tags-3-2"><span class="header-section-number">7.2</span> Our list</a></li>
+  <li><a href="#sec-tags-3-3" id="toc-sec-tags-3-3" class="nav-link" data-scroll-target="#sec-tags-3-3"><span class="header-section-number">7.3</span> Tie-break rules and formats</a></li>
+  <li><a href="#sec-tags-3-4" id="toc-sec-tags-3-4" class="nav-link" data-scroll-target="#sec-tags-3-4"><span class="header-section-number">7.4</span> Starting from scratch, or from a messy history</a></li>
+  <li><a href="#sec-tags-3-5" id="toc-sec-tags-3-5" class="nav-link" data-scroll-target="#sec-tags-3-5"><span class="header-section-number">7.5</span> How we tested it</a></li>
+  <li><a href="#sec-tags-3-6" id="toc-sec-tags-3-6" class="nav-link" data-scroll-target="#sec-tags-3-6"><span class="header-section-number">7.6</span> What changed between versions</a></li>
+  <li><a href="#sec-tags-3-7" id="toc-sec-tags-3-7" class="nav-link" data-scroll-target="#sec-tags-3-7"><span class="header-section-number">7.7</span> Running it on the whole archive</a></li>
+  <li><a href="#sec-tags-3-8" id="toc-sec-tags-3-8" class="nav-link" data-scroll-target="#sec-tags-3-8"><span class="header-section-number">7.8</span> What is left</a></li>
+  <li><a href="#sec-tags-3-9" id="toc-sec-tags-3-9" class="nav-link" data-scroll-target="#sec-tags-3-9"><span class="header-section-number">7.9</span> Adapting this to your own newsroom</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./tags-sorting.html">Tags</a></li><li class="breadcrumb-item"><a href="./tags-building.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Building, testing and keeping your category list</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span id="sec-tags-3" class="quarto-section-identifier"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Building, testing and keeping your category list</span></span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>The category list below is ours, for a Maryland newsroom. Treat it as a model, not something to copy: your list should come from your own stories.</p>
+<section id="sec-tags-3-1" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="sec-tags-3-1"><span class="header-section-number">7.1</span> What a good list looks like</h2>
+<p>We kept to a few rules, and you can use the same ones.</p>
+<ul>
+<li><p>The list is closed. The model picks from it and cannot add to it.</p></li>
+<li><p>The list has a hard size limit. Ours is 80 categories in total and 16 groups, and we use 71.</p></li>
+<li><p>Every category says what belongs in it and what does not. The model reads both.</p></li>
+<li><p>There is an “other” category, and every “other” goes to a person.</p></li>
+<li><p>A category must not fit almost every story. We left out “Maryland” for that reason, since it would apply to nearly everything. This would apply to any state for a newsroom. Places and people are a separate layer (chapter <a href="tags-names.html" class="quarto-xref"><span>8</span></a>).</p></li>
+<li><p>When two categories could fit, a written rule decides which one wins.</p></li>
+</ul>
+</section>
+<section id="sec-tags-3-2" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="sec-tags-3-2"><span class="header-section-number">7.2</span> Our list</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group</th>
+<th>Category id</th>
+<th>Category</th>
+<th>What belongs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>State government &amp; politics</td>
+<td>state.legislature</td>
+<td>General Assembly &amp; legislation</td>
+<td>Bills, committees, hearings, and lawmakers’ priorities in Annapolis; gun, housing, and other state policy debates.</td>
+</tr>
+<tr class="even">
+<td>State government &amp; politics</td>
+<td>state.executive</td>
+<td>Governor &amp; state agencies</td>
+<td>The governor’s actions and initiatives, state agencies, appointments.</td>
+</tr>
+<tr class="odd">
+<td>State government &amp; politics</td>
+<td>state.local</td>
+<td>County &amp; city government</td>
+<td>County councils, mayors, local ordinances, local services.</td>
+</tr>
+<tr class="even">
+<td>State government &amp; politics</td>
+<td>state.redistricting</td>
+<td>Redistricting &amp; election maps</td>
+<td>District maps, gerrymandering, and boundary changes for legislative, congressional, or local districts.</td>
+</tr>
+<tr class="odd">
+<td>State government &amp; politics</td>
+<td>state.ethics</td>
+<td>Ethics &amp; open government</td>
+<td>Ethics rules, corruption cases, conflicts of interest, transparency, open meetings and public records, at any level of government.</td>
+</tr>
+<tr class="even">
+<td>Federal government &amp; foreign affairs</td>
+<td>federal.congress</td>
+<td>Congress</td>
+<td>Federal bills, hearings, and members’ actions, including the Maryland delegation.</td>
+</tr>
+<tr class="odd">
+<td>Federal government &amp; foreign affairs</td>
+<td>federal.whitehouse</td>
+<td>White House &amp; executive actions</td>
+<td>The president, executive orders, the cabinet, administration policy, inaugurations.</td>
+</tr>
+<tr class="even">
+<td>Federal government &amp; foreign affairs</td>
+<td>federal.agencies</td>
+<td>Federal workforce &amp; agencies</td>
+<td>Federal employees, layoffs, agency operations, government shutdowns.</td>
+</tr>
+<tr class="odd">
+<td>Federal government &amp; foreign affairs</td>
+<td>federal.military</td>
+<td>Military &amp; veterans</td>
+<td>Armed forces, veterans’ services, national security.</td>
+</tr>
+<tr class="even">
+<td>Federal government &amp; foreign affairs</td>
+<td>federal.foreign</td>
+<td>Foreign policy &amp; international affairs</td>
+<td>Diplomacy, sanctions, wars abroad, other countries’ politics.</td>
+</tr>
+<tr class="odd">
+<td>Elections</td>
+<td>elections.campaigns</td>
+<td>Campaigns &amp; candidates</td>
+<td>Candidates for state or federal office, debates, endorsements, fundraising, primaries.</td>
+</tr>
+<tr class="even">
+<td>Elections</td>
+<td>elections.voting</td>
+<td>Voting rules &amp; access</td>
+<td>Registration, early voting, mail ballots, voter ID, polling places.</td>
+</tr>
+<tr class="odd">
+<td>Elections</td>
+<td>elections.results</td>
+<td>Results, turnout &amp; voter behavior</td>
+<td>Who won, turnout, how and why people voted, in state and federal contests.</td>
+</tr>
+<tr class="even">
+<td>Elections</td>
+<td>elections.local</td>
+<td>School board &amp; local races</td>
+<td>School board, county, and city contests of any kind, including results and candidate questionnaires.</td>
+</tr>
+<tr class="odd">
+<td>Education</td>
+<td>education.k12</td>
+<td>K-12 schools</td>
+<td>Classrooms, teachers, students, school safety, school-level decisions.</td>
+</tr>
+<tr class="even">
+<td>Education</td>
+<td>education.higher</td>
+<td>Higher education</td>
+<td>Colleges and universities, tuition, campus life, higher-education leaders, training programs.</td>
+</tr>
+<tr class="odd">
+<td>Education</td>
+<td>education.policy</td>
+<td>Education funding &amp; policy</td>
+<td>School funding, the Blueprint, standards, testing, school choice.</td>
+</tr>
+<tr class="even">
+<td>Health</td>
+<td>health.public</td>
+<td>Public health &amp; COVID-19</td>
+<td>Outbreaks, vaccines, public health measures, CDC guidance.</td>
+</tr>
+<tr class="odd">
+<td>Health</td>
+<td>health.mental</td>
+<td>Mental health &amp; addiction</td>
+<td>Mental health services, suicide prevention, opioids, substance use, youth mental health grants.</td>
+</tr>
+<tr class="even">
+<td>Health</td>
+<td>health.access</td>
+<td>Health care access &amp; insurance</td>
+<td>Insurance, costs, hospitals, Medicaid and Medicare, clinics, screenings, reproductive health care and abortion policy.</td>
+</tr>
+<tr class="odd">
+<td>Health</td>
+<td>health.research</td>
+<td>Medical research</td>
+<td>Studies and treatments.</td>
+</tr>
+<tr class="even">
+<td>Environment &amp; energy</td>
+<td>environment.bay</td>
+<td>Chesapeake Bay &amp; water</td>
+<td>Bay cleanup, rivers, water quality, flooding, fisheries as a resource.</td>
+</tr>
+<tr class="odd">
+<td>Environment &amp; energy</td>
+<td>environment.climate</td>
+<td>Climate &amp; weather</td>
+<td>Climate change, temperature, extreme weather, storms.</td>
+</tr>
+<tr class="even">
+<td>Environment &amp; energy</td>
+<td>environment.energy</td>
+<td>Energy</td>
+<td>Utilities, coal, solar, fracking, emissions rules, electric vehicles.</td>
+</tr>
+<tr class="odd">
+<td>Environment &amp; energy</td>
+<td>environment.wildlife</td>
+<td>Wildlife &amp; land</td>
+<td>Animals, parks, conservation, land use.</td>
+</tr>
+<tr class="even">
+<td>Transportation &amp; infrastructure</td>
+<td>transport.transit</td>
+<td>Transit</td>
+<td>Metro, buses, commuter rail, ridership, service problems.</td>
+</tr>
+<tr class="odd">
+<td>Transportation &amp; infrastructure</td>
+<td>transport.roads</td>
+<td>Roads &amp; traffic safety</td>
+<td>Highways, crashes, traffic fatalities, driving rules.</td>
+</tr>
+<tr class="even">
+<td>Transportation &amp; infrastructure</td>
+<td>transport.bridges</td>
+<td>Bridges, ports &amp; aviation</td>
+<td>Bridges, the Port of Baltimore, airports, flights, rail freight and rail safety.</td>
+</tr>
+<tr class="odd">
+<td>Crime, courts &amp; public safety</td>
+<td>safety.policing</td>
+<td>Policing &amp; gun policy</td>
+<td>Police departments, use of force, staffing, crime reporting, gun laws and gun violence.</td>
+</tr>
+<tr class="even">
+<td>Crime, courts &amp; public safety</td>
+<td>safety.courts</td>
+<td>Courts &amp; law</td>
+<td>Trials, rulings, Supreme Court cases, legal decisions.</td>
+</tr>
+<tr class="odd">
+<td>Crime, courts &amp; public safety</td>
+<td>safety.corrections</td>
+<td>Corrections &amp; juvenile justice</td>
+<td>Prisons, parole, sentencing, juvenile justice.</td>
+</tr>
+<tr class="even">
+<td>Crime, courts &amp; public safety</td>
+<td>safety.emergencies</td>
+<td>Emergencies &amp; disasters</td>
+<td>Fires, accidents, disasters, emergency response, terror attacks and anniversaries, school violence incidents.</td>
+</tr>
+<tr class="odd">
+<td>Civil rights &amp; immigration</td>
+<td>rights.race</td>
+<td>Race &amp; equity</td>
+<td>Racial justice, discrimination, hate crimes, Native American issues, civil rights history.</td>
+</tr>
+<tr class="even">
+<td>Civil rights &amp; immigration</td>
+<td>rights.gender</td>
+<td>Gender, LGBTQ+ &amp; disability rights</td>
+<td>Gender equity, Title IX, LGBTQ+ rights, disability access.</td>
+</tr>
+<tr class="odd">
+<td>Civil rights &amp; immigration</td>
+<td>rights.immigration</td>
+<td>Immigration</td>
+<td>Enforcement, visas, TPS, immigrant communities.</td>
+</tr>
+<tr class="even">
+<td>Civil rights &amp; immigration</td>
+<td>rights.speech</td>
+<td>Free speech &amp; protest</td>
+<td>Protests, rallies, marches, First Amendment issues.</td>
+</tr>
+<tr class="odd">
+<td>Economy &amp; business</td>
+<td>economy.jobs</td>
+<td>Jobs &amp; labor</td>
+<td>Employment, unions, workforce, wages.</td>
+</tr>
+<tr class="even">
+<td>Economy &amp; business</td>
+<td>economy.budgets</td>
+<td>Public budgets &amp; taxes</td>
+<td>Government budgets, taxes, grant funding, state or federal spending.</td>
+</tr>
+<tr class="odd">
+<td>Economy &amp; business</td>
+<td>economy.consumers</td>
+<td>Consumers &amp; retail</td>
+<td>Shopping, prices, small business, restaurants, consumer protection, relief for businesses.</td>
+</tr>
+<tr class="even">
+<td>Economy &amp; business</td>
+<td>economy.agriculture</td>
+<td>Agriculture &amp; food</td>
+<td>Farms, fisheries as a business, food supply and the food industry.</td>
+</tr>
+<tr class="odd">
+<td>Economy &amp; business</td>
+<td>economy.trade</td>
+<td>Trade &amp; industry</td>
+<td>Tariffs, trade, manufacturing, corporate and finance news, casinos and the cannabis industry.</td>
+</tr>
+<tr class="even">
+<td>Social services, housing &amp; families</td>
+<td>social.housing</td>
+<td>Housing &amp; homelessness</td>
+<td>Housing costs, mortgages, evictions, encampments, neighborhoods and redlining.</td>
+</tr>
+<tr class="odd">
+<td>Social services, housing &amp; families</td>
+<td>social.families</td>
+<td>Child care &amp; families</td>
+<td>Child care, parenting, family services.</td>
+</tr>
+<tr class="even">
+<td>Social services, housing &amp; families</td>
+<td>social.poverty</td>
+<td>Poverty &amp; benefits</td>
+<td>SNAP, welfare, food insecurity, income support.</td>
+</tr>
+<tr class="odd">
+<td>Sports</td>
+<td>sports.pro</td>
+<td>Pro sports</td>
+<td>Professional teams and athletes.</td>
+</tr>
+<tr class="even">
+<td>Sports</td>
+<td>sports.amateur</td>
+<td>College, school &amp; community sports</td>
+<td>College, high school, youth, adult recreational, and community athletics.</td>
+</tr>
+<tr class="odd">
+<td>Sports</td>
+<td>sports.business</td>
+<td>Sports business &amp; gambling</td>
+<td>Team finances, stadiums, betting, media rights.</td>
+</tr>
+<tr class="even">
+<td>Arts, culture &amp; history</td>
+<td>arts.music</td>
+<td>Music &amp; performing arts</td>
+<td>Music, theater, film, visual arts.</td>
+</tr>
+<tr class="odd">
+<td>Arts, culture &amp; history</td>
+<td>arts.history</td>
+<td>Museums, history &amp; heritage</td>
+<td>Museums, anniversaries, historic preservation, local history.</td>
+</tr>
+<tr class="even">
+<td>Arts, culture &amp; history</td>
+<td>arts.community</td>
+<td>Religion &amp; community events</td>
+<td>Festivals, holidays, faith communities, local traditions.</td>
+</tr>
+<tr class="odd">
+<td>Media &amp; journalism</td>
+<td>media.press</td>
+<td>Press freedom &amp; journalists at risk</td>
+<td>Jailed, exiled, or killed journalists; access to officials; press freedom laws.</td>
+</tr>
+<tr class="even">
+<td>Media &amp; journalism</td>
+<td>media.industry</td>
+<td>News industry &amp; media ethics</td>
+<td>Newsrooms, media coverage, fact-checking, misinformation, platforms.</td>
+</tr>
+<tr class="odd">
+<td>Media &amp; journalism</td>
+<td>media.about</td>
+<td>About CNS &amp; the Howard Center</td>
+<td>Program pages, methodology notes, announcements, CNS-made quizzes and showcases.</td>
+</tr>
+<tr class="even">
+<td>Science &amp; technology</td>
+<td>science.tech</td>
+<td>Technology, AI &amp; cybersecurity</td>
+<td>Telecom, software, AI, cybercrime, data privacy.</td>
+</tr>
+<tr class="odd">
+<td>Science &amp; technology</td>
+<td>science.research</td>
+<td>Science &amp; research</td>
+<td>Non-medical science and research.</td>
+</tr>
+<tr class="even">
+<td>(none)</td>
+<td>other</td>
+<td>Other / doesn’t fit</td>
+<td>Only when no category fits after reading the scope notes; every use is reviewed by a person.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-tags-3-3" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="sec-tags-3-3"><span class="header-section-number">7.3</span> Tie-break rules and formats</h2>
+<p>The model applies these before using its own judgment.</p>
+<ol type="1">
+<li><p>Elections: the level of the contest decides first (school board, county, or city races go to School board &amp; local races, even for results; state and federal go to Campaigns or Results), then the type.</p></li>
+<li><p>A governor’s or agency’s initiative goes to the policy area it targets (an education initiative goes to K-12 schools), with Governor &amp; state agencies as a secondary category.</p></li>
+<li><p>Race versus housing: if the main point is a racial disparity, use Race &amp; equity; if it is housing conditions or costs, use Housing &amp; homelessness.</p></li>
+<li><p>Profiles of elected officials go to the office’s category (a member of Congress goes to Congress) unless the story is about the campaign.</p></li>
+<li><p>Electric vehicles go to Energy unless the story is about transit service or roads.</p></li>
+<li><p>Cannabis: industry and market stories go to Trade &amp; industry; medical use goes to Health care access &amp; insurance; legalization votes go to the contest or legislation category.</p></li>
+<li><p>School violence: prevention programs and school policy go to K-12 schools; violent incidents go to Emergencies &amp; disasters.</p></li>
+<li><p>School board candidate pages get School board &amp; local races as primary and K-12 schools as secondary.</p></li>
+<li><p>Roundups and year-in-review pieces get the category of the subject given the most space (the first one named if unclear), plus the roundup format.</p></li>
+<li><p>CNS-made quizzes get About CNS &amp; the Howard Center as primary, plus the quiz format.</p></li>
+<li><p>Opioid, overdose, and other addiction-epidemic stories go to Mental health &amp; addiction, including a government declaration about them. Disease outbreaks, vaccines, and COVID-19 stay in Public health &amp; COVID-19.</p></li>
+<li><p>Elections timing: a story about a race before votes are cast goes to Campaigns &amp; candidates (or School board &amp; local races, by the level rule). Results, turnout &amp; voter behavior are only for stories that report or analyze votes already cast, or turnout.</p></li>
+<li><p>A hearing, letter, or bill that is only the way a story reaches another topic (a hearing on fraud, a request for disaster aid) goes to that topic’s category, with Congress as a secondary category. When the story is about the bill itself or how Congress is handling it (passage, sponsors, votes, fights), Congress is the primary category.</p></li>
+</ol>
+<p>Every story also gets one format: “news story”, “brief (under 100 words)”, “no body text”, “photo gallery”, “podcast or audio”, “quiz”, “candidate profile”, “explainer or data graphic”, “roundup or year in review”, “about, admin, or test”.</p>
+</section>
+<section id="sec-tags-3-4" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="sec-tags-3-4"><span class="header-section-number">7.4</span> Starting from scratch, or from a messy history</h2>
+<p>If you have no list, the script can propose one. discover asks the model to read a sample of stories and suggest tags, and consolidate and merge near-duplicates into a short list for you to approve. We ran this on 48 stories, and it proposed 42 tags. A person still has to edit the result and add the “includes” and “not” notes. If you have years of tags with names, a separate audit prompt is written but not yet tested, because we could not get our tag names (section <a href="tags-archive.html#sec-tags-2-2" class="quarto-xref"><span>6.2</span></a>).</p>
+</section>
+<section id="sec-tags-3-5" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="sec-tags-3-5"><span class="header-section-number">7.5</span> How we tested it</h2>
+<p>We labeled stories by hand before looking at any model’s answer, then scored the model against those labels. “Same category” means the model’s main category matched ours exactly. “Same group” means it landed under the same one of the 16 headings.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Test</th>
+<th>Stories</th>
+<th>Model</th>
+<th>Same category</th>
+<th>Same group</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Baseline: first list (v2), 40 stories</td>
+<td>40</td>
+<td>Sonnet 5.5</td>
+<td>21 of 40 (52%)</td>
+<td>30 of 40 (75%)</td>
+</tr>
+<tr class="even">
+<td>Baseline: first list (v2), 40 stories</td>
+<td>38</td>
+<td>Haiku 5.5</td>
+<td>19 of 38 (50%)</td>
+<td>29 of 38 (76%)</td>
+</tr>
+<tr class="odd">
+<td>New list (v3), the same 40 stories</td>
+<td>40</td>
+<td>Sonnet 5.5</td>
+<td>23 of 40 (58%)</td>
+<td>30 of 40 (75%)</td>
+</tr>
+<tr class="even">
+<td>New list (v3), the same 40 stories</td>
+<td>39</td>
+<td>Haiku 5.5</td>
+<td>17 of 39 (44%)</td>
+<td>26 of 39 (67%)</td>
+</tr>
+<tr class="odd">
+<td>New list (v3), 20 stories not used before</td>
+<td>19</td>
+<td>Sonnet 5.5</td>
+<td>13 of 19 (68%)</td>
+<td>14 of 19 (74%)</td>
+</tr>
+<tr class="even">
+<td>New list (v3), 20 stories not used before</td>
+<td>19</td>
+<td>Haiku 5.5</td>
+<td>12 of 19 (63%)</td>
+<td>13 of 19 (68%)</td>
+</tr>
+</tbody>
+</table>
+<p>Stories the model sent to a person are left out of each count: 2 for Haiku in the baseline, 1 for Haiku on the same 40, and 1 for each model on the 20.</p>
+<p><strong>What we can say.</strong></p>
+<ul>
+<li><p>The models never chose a category outside the list, and the script’s checks caught malformed answers or those that didn’t fit the rules.</p></li>
+<li><p>The two models gave the same category on 17 of 19 stories (89%), so they agree with each other far more than with us.</p></li>
+<li><p>On blind labels the smaller model, Haiku, came close to Sonnet. In our second-pass review, it did worse: Haiku’s picks were judged wrong in six stories, compared to Sonnet’s one.</p></li>
+<li><p>Format matched on 31 of 32 stories we could judge from the text, and on 16 of 19 for Sonnet and 17 of 19 for Haiku in the fresh set.</p></li>
+</ul>
+<p><strong>What we cannot say.</strong></p>
+<ul>
+<li><p><strong>The 90% target.</strong> Before testing, we set a 90% agreement target at the group level. The AI model we were working with, Claude, suggested that number, and we had no earlier benchmark to base it on. We did not reach it on our blind labels. With 71 categories, and with our own two rounds of labels disagreeing in places, the target proved hard to reach. Missing it says more about a demanding number chosen without a benchmark than about the tool’s strength, so we don’t treat it as a verdict on the tool in either direction. The agreement numbers in the table above are what they are: moderate on exact category, and limited in part by how often two reasonable editors would file a story differently. What we can say about the tool’s strength comes from the other results in this chapter: it stays within the list, sends uncertain stories to a person, and runs at scale.</p></li>
+<li><p>The changes in v3 did not clearly help. Twenty stories can move the result by about 20 points either way.</p></li>
+<li><p>Our blind labels are one person’s reading of rules that are sometimes unclear. The misses were nearly all stories two reasonable editors could file differently.</p></li>
+</ul>
+<p><strong>A second pass, because we had no second labeler.</strong> We went back through every story where a model’s pick differed from our blind label, reread the story, and judged each pick as wrong, acceptable, or better than our label.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Set</th>
+<th>Model</th>
+<th>Blind labels</th>
+<th>After our review</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>20 new stories</td>
+<td>Sonnet 5.5</td>
+<td>13 of 19 (68%)</td>
+<td>19 of 19 (100%)</td>
+</tr>
+<tr class="even">
+<td>20 new stories</td>
+<td>Haiku 5.5</td>
+<td>12 of 19 (63%)</td>
+<td>18 of 19 (95%)</td>
+</tr>
+<tr class="odd">
+<td>Original 40</td>
+<td>Sonnet 5.5</td>
+<td>23 of 40 (58%)</td>
+<td>39 of 40 (98%)</td>
+</tr>
+<tr class="even">
+<td>Original 40</td>
+<td>Haiku 5.5</td>
+<td>17 of 39 (44%)</td>
+<td>34 of 39 (87%)</td>
+</tr>
+</tbody>
+</table>
+<p>Read the right-hand column as a ceiling, not a score. We judged each pick after seeing the model’s answer, which pulled us toward agreement. Of the 52 picks that differed from our labels, we judged 45 better than our own label and 7 wrong. In all 19 stories where both models gave the same answer, we preferred their answer on review. That could mean our blind labels were rushed or unclear, or that we were swayed by seeing the answers, and these data cannot tell us which.</p>
+<p>The 7 picks we judged wrong are not a rubber stamp, and they show a real difference between the models. Six were Haiku’s: it filed two CNS-made podcasts about other subjects under “About CNS &amp; the Howard Center,” chose military for a story about a woman leading the Navy band, chose the legislature for the four-day work week bill, chose Congress for a foreign policy story where a senator was quoted, and chose public health for a mouthguard story. One was Sonnet’s, which filed a mayor’s tax dispute with the county under local government. Sonnet’s picks held up better than Haiku’s, which matches the blind-label results.</p>
+<p><strong>Checking the review: a blind relabel, one day later.</strong> To test whether our review was really just swayed by the models’ answers, we shuffled 20 stories and relabeled them from scratch, with no earlier labels or model answers in view. Ten were stories where both models agreed, and we judged them better than our first label. Five were stories where we had judged a model wrong. Five stories were where both models matched our first label. We did not know which was which while labeling.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Group of stories</th>
+<th>Stories</th>
+<th>Second label matched our first label</th>
+<th>Second label matched Sonnet</th>
+<th>Second label matched Haiku</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Review said the models were better than our first label</td>
+<td>10</td>
+<td>0</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr class="even">
+<td>Review said a model was wrong</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr class="odd">
+<td>Both models had matched our first label</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+</tr>
+<tr class="even">
+<td><strong>All 20</strong></td>
+<td>20</td>
+<td>9 (13 in the same group)</td>
+<td>18 (90%)</td>
+<td>15 (75%)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>What this shows.</strong> In 9 of the 10 stories where review had favored the models, we blind-labeled them the way the models had, not the way we first did. That supports the idea that our first labels were shaky, and that the review was swayed. We did not give the first labeling pass enough care. Mark did that labeling, and he believes that more time on the first pass would have made the rest of the process go more smoothly. In the 5 stories where we had called a model wrong, our new label matched our first label four times, and it matched Sonnet in four of the five but Haiku in only one. That fits the earlier finding that Haiku’s mistakes were the real ones.</p>
+<p><strong>What it does not show.</strong> We chose these 20 stories on purpose, so none of these percentages reflects the archive’s accuracy. One person did all the labeling, so this tests our own consistency, not what other editors would say. We had seen the models’ answers for 15 of the 20 stories in the review round a day earlier, and we cannot rule out remembering some of them. Twenty stories is also a small set. The first-round scores in the table above are still our strict result, and they stay below the 90% target described above, which we chose without a benchmark.</p>
+</section>
+<section id="sec-tags-3-6" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="sec-tags-3-6"><span class="header-section-number">7.6</span> What changed between versions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Version</th>
+<th>What changed</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>v1</td>
+<td>First list, built from our first read of the archive.</td>
+<td>Starting point.</td>
+</tr>
+<tr class="even">
+<td>v2</td>
+<td>Added notes on what belongs in each category and ten tie-break rules, plus a roundup format.</td>
+<td>Test on the first 80 stories.</td>
+</tr>
+<tr class="odd">
+<td>v3</td>
+<td>Opioid stories go to mental health and addiction. Races before votes are cast go to campaigns. A hearing or bill that is only the way into another topic goes to that topic. “Redistricting &amp; ethics” split in two. The prompt tells the model to choose based on what the story is about, not who is speaking.</td>
+<td>Baseline on 40 stories, and four decisions we made about unclear rules.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="sec-tags-3-7" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="sec-tags-3-7"><span class="header-section-number">7.7</span> Running it on the whole archive</h2>
+<p>The script can send every story to the model in one batch and collect the answers later, checking each one the same way. By our estimate, all 4,718 stories come to about 22.8 million input tokens and fit in one batch of about 94 MB. Batch processing is billed at half the normal price. Our first estimates were about $1 on Haiku 5.5 and about $26 on Sonnet 5.5, assuming short answers. After the 2022 test (below) we revised the Sonnet figure down to roughly $15 to $25. Check current prices before you run it. Batch data is stored by the provider for 29 days, so think about that before sending unpublished stories.</p>
+<p><strong>What we actually ran.</strong> We tested batch mode on one full year, 2022, which has 469 stories, using Haiku 5.5. We sent a 30-story test first, and it came back clean in about ten minutes. The full 469 then finished in one batch in about fifteen minutes with no errors, and none expired. We could not see our account’s billing, so the cost below is our estimate, not a bill. Using the token counts the script printed and Haiku 5.5’s published rates, the 469-story batch cost about ten cents, and the 30-story test less than one cent. We priced it at $0.05 per million input tokens, $0.25 per million output tokens and half the normal cached-read rate, since batch is billed at half price. Our live test runs (one story at a time, mostly on Sonnet 5.5) came to roughly $3 to $4 in total, by our count of about 150 Sonnet stories at around two cents each and about 140 Haiku stories at about a tenth of a cent each. Treat those totals as good to within a factor of two. At the same rates, all 4,718 stories on Haiku in batch mode would come to about a dollar, and on Sonnet about $15 to $25.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>What we checked</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Stories processed</td>
+<td>469 of 469</td>
+</tr>
+<tr class="even">
+<td>Categories outside the list</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<td>Distinct categories used</td>
+<td>56 of 71</td>
+</tr>
+<tr class="even">
+<td>Sent to a person after one retry</td>
+<td>17 of 469 (3.6%)</td>
+</tr>
+<tr class="odd">
+<td>Why those 17</td>
+<td>9 empty or placeholder pages; 8 answers the checks rejected, mostly a missing “alternative” category</td>
+</tr>
+<tr class="even">
+<td>Confidence</td>
+<td>210 high, 243 medium, 15 low</td>
+</tr>
+</tbody>
+</table>
+<p>The most common category was “School board &amp; local races” (110 stories), and the most common format after news stories was “candidate profile” (102). That fits the pattern in section <a href="tags-archive.html#sec-tags-2-4" class="quarto-xref"><span>6.4</span></a>: October 2022 holds a large batch of school board candidate profile pages.</p>
+<p><strong>What this test shows and what it does not.</strong> It shows the tool runs at scale, stays inside the list, and routes doubtful stories to a person for stated reasons. It does not measure accuracy, because we have no hand labels for those 469 stories. As a spot check, we read 15 random stories the tool did not flag, with its answer in view. We judged all 15 fine. Eight of the 15 were school board profiles, which are the easiest stories in the archive, and 15 is too few to rule out a rate far below 100%. Treat it as a smoke test, not a score.</p>
+</section>
+<section id="sec-tags-3-8" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="sec-tags-3-8"><span class="header-section-number">7.8</span> What is left</h2>
+<ul>
+<li><p><strong>People and places.</strong> The category list covers topics only, so a story about Trump or about Baltimore has no tag for either. We built a small separate layer for this and tested it on 32 stories (chapter <a href="tags-names.html" class="quarto-xref"><span>8</span></a>). It is a proof of concept, not part of the main tool, and it has not been run at scale. Names bring their own problems (two people with one name, titles that change, a model inventing a name that is not in the story) and need their own hand-labeled test, which we have not done yet. July 2016 is our evidence that the layer is worth building (section <a href="tags-archive.html#sec-tags-2-5" class="quarto-xref"><span>6.5</span></a>).</p></li>
+<li><p><strong>More testers.</strong> One person did all of the labeling, so our relabel (section <a href="#sec-tags-3-5" class="quarto-xref"><span>7.5</span></a>) tested our own consistency, not other editors’. For a newsroom applying our tool, multiple editors can take a pass at the same sample of stories to build a firm foundation for the tool in their archive.</p></li>
+<li><p><strong>A known mistake.</strong> Haiku files CNS-made podcasts under “About CNS &amp; the Howard Center” even when they are about other subjects. The rule for that category needs to say it is for pages about CNS itself. Not yet changed or retested.</p></li>
+<li><p><strong>The full archive run.</strong> We have run one year (section <a href="#sec-tags-3-7" class="quarto-xref"><span>7.7</span></a>), not all ten. A full run costs little, but check the results by year before you trust them, because the archive’s tagging changed in 2020.</p></li>
+<li><p><strong>Tag names,</strong> so the old tags can be compared with the new categories.</p></li>
+</ul>
+</section>
+<section id="sec-tags-3-9" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="sec-tags-3-9"><span class="header-section-number">7.9</span> Adapting this to your own newsroom</h2>
+<p>You can follow these steps on any archive. They are the order we would use if we started over.</p>
+<ol type="1">
+<li><p><strong>Look at your tags before you build anything.</strong> Count how many stories have none, how many different tags exist, and how many appear only once. Look for months with a spike of untagged stories, which usually means a batch of one kind of page. The stats command does this for any export with the right field names.</p></li>
+<li><p><strong>Get the tag names.</strong> Ask whoever runs your site for an export of tag numbers and names. We never got ours, and it blocked three analyses.</p></li>
+<li><p><strong>Create a closed list from a sample.</strong> Run discover and consolidate on 40 to 50 stories, then edit the result by hand. Keep it under about 80 categories, and write what belongs and what does not for each one.</p></li>
+<li><p><strong>Write the tie-break rules before you label anything.</strong> Decide in advance what wins when two categories fit, and keep a written record.</p></li>
+<li><p><strong>Label 20 to 40 stories yourself, blind to the model.</strong> Better, have multiple people do it.</p></li>
+<li><p><strong>Run the model, score it, and read every disagreement.</strong> Decide whether the model, the rule, or your label was at fault. Fix rules, not individual stories.</p></li>
+<li><p><strong>Test any change on stories you have not used before.</strong> Scoring the same stories again flatters the change.</p></li>
+<li><p><strong>Run a whole year in batch mode,</strong> read only the medium and low confidence stories, and keep a person in charge of everything the tool sends to the review queue.</p></li>
+<li><p><strong>Decide in advance what counts as success,</strong> and report the result against that bar even when you miss it. We missed ours, and this guide says so.</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="./tags-archive.html" class="pagination-link" aria-label="What the tool reads, and what the archive's tags look like">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">What the tool reads, and what the archive’s tags look like</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./tags-names.html" class="pagination-link" aria-label="Adding people and places: a proof of concept">
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Adding people and places: a proof of concept</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
