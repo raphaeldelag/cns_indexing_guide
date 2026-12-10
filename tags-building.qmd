@@ -1,0 +1,236 @@
+# Building, testing and keeping your category list {#sec-tags-3}
+
+The category list below is ours, for a Maryland newsroom. Treat it as a model, not something to copy: your list should come from your own stories.
+
+## What a good list looks like {#sec-tags-3-1}
+
+We kept to a few rules, and you can use the same ones.
+
+- The list is closed. The model picks from it and cannot add to it.
+
+- The list has a hard size limit. Ours is 80 categories in total and 16 groups, and we use 71.
+
+- Every category says what belongs in it and what does not. The model reads both.
+
+- There is an "other" category, and every "other" goes to a person.
+
+- A category must not fit almost every story. We left out "Maryland" for that reason, since it would apply to nearly everything. This would apply to any state for a newsroom. Places and people are a separate layer (chapter -@sec-tags-4).
+
+- When two categories could fit, a written rule decides which one wins.
+
+## Our list {#sec-tags-3-2}
+
+| Group | Category id | Category | What belongs |
+|------------------|------------------|------------------|------------------|
+| State government & politics | state.legislature | General Assembly & legislation | Bills, committees, hearings, and lawmakers' priorities in Annapolis; gun, housing, and other state policy debates. |
+| State government & politics | state.executive | Governor & state agencies | The governor's actions and initiatives, state agencies, appointments. |
+| State government & politics | state.local | County & city government | County councils, mayors, local ordinances, local services. |
+| State government & politics | state.redistricting | Redistricting & election maps | District maps, gerrymandering, and boundary changes for legislative, congressional, or local districts. |
+| State government & politics | state.ethics | Ethics & open government | Ethics rules, corruption cases, conflicts of interest, transparency, open meetings and public records, at any level of government. |
+| Federal government & foreign affairs | federal.congress | Congress | Federal bills, hearings, and members' actions, including the Maryland delegation. |
+| Federal government & foreign affairs | federal.whitehouse | White House & executive actions | The president, executive orders, the cabinet, administration policy, inaugurations. |
+| Federal government & foreign affairs | federal.agencies | Federal workforce & agencies | Federal employees, layoffs, agency operations, government shutdowns. |
+| Federal government & foreign affairs | federal.military | Military & veterans | Armed forces, veterans' services, national security. |
+| Federal government & foreign affairs | federal.foreign | Foreign policy & international affairs | Diplomacy, sanctions, wars abroad, other countries' politics. |
+| Elections | elections.campaigns | Campaigns & candidates | Candidates for state or federal office, debates, endorsements, fundraising, primaries. |
+| Elections | elections.voting | Voting rules & access | Registration, early voting, mail ballots, voter ID, polling places. |
+| Elections | elections.results | Results, turnout & voter behavior | Who won, turnout, how and why people voted, in state and federal contests. |
+| Elections | elections.local | School board & local races | School board, county, and city contests of any kind, including results and candidate questionnaires. |
+| Education | education.k12 | K-12 schools | Classrooms, teachers, students, school safety, school-level decisions. |
+| Education | education.higher | Higher education | Colleges and universities, tuition, campus life, higher-education leaders, training programs. |
+| Education | education.policy | Education funding & policy | School funding, the Blueprint, standards, testing, school choice. |
+| Health | health.public | Public health & COVID-19 | Outbreaks, vaccines, public health measures, CDC guidance. |
+| Health | health.mental | Mental health & addiction | Mental health services, suicide prevention, opioids, substance use, youth mental health grants. |
+| Health | health.access | Health care access & insurance | Insurance, costs, hospitals, Medicaid and Medicare, clinics, screenings, reproductive health care and abortion policy. |
+| Health | health.research | Medical research | Studies and treatments. |
+| Environment & energy | environment.bay | Chesapeake Bay & water | Bay cleanup, rivers, water quality, flooding, fisheries as a resource. |
+| Environment & energy | environment.climate | Climate & weather | Climate change, temperature, extreme weather, storms. |
+| Environment & energy | environment.energy | Energy | Utilities, coal, solar, fracking, emissions rules, electric vehicles. |
+| Environment & energy | environment.wildlife | Wildlife & land | Animals, parks, conservation, land use. |
+| Transportation & infrastructure | transport.transit | Transit | Metro, buses, commuter rail, ridership, service problems. |
+| Transportation & infrastructure | transport.roads | Roads & traffic safety | Highways, crashes, traffic fatalities, driving rules. |
+| Transportation & infrastructure | transport.bridges | Bridges, ports & aviation | Bridges, the Port of Baltimore, airports, flights, rail freight and rail safety. |
+| Crime, courts & public safety | safety.policing | Policing & gun policy | Police departments, use of force, staffing, crime reporting, gun laws and gun violence. |
+| Crime, courts & public safety | safety.courts | Courts & law | Trials, rulings, Supreme Court cases, legal decisions. |
+| Crime, courts & public safety | safety.corrections | Corrections & juvenile justice | Prisons, parole, sentencing, juvenile justice. |
+| Crime, courts & public safety | safety.emergencies | Emergencies & disasters | Fires, accidents, disasters, emergency response, terror attacks and anniversaries, school violence incidents. |
+| Civil rights & immigration | rights.race | Race & equity | Racial justice, discrimination, hate crimes, Native American issues, civil rights history. |
+| Civil rights & immigration | rights.gender | Gender, LGBTQ+ & disability rights | Gender equity, Title IX, LGBTQ+ rights, disability access. |
+| Civil rights & immigration | rights.immigration | Immigration | Enforcement, visas, TPS, immigrant communities. |
+| Civil rights & immigration | rights.speech | Free speech & protest | Protests, rallies, marches, First Amendment issues. |
+| Economy & business | economy.jobs | Jobs & labor | Employment, unions, workforce, wages. |
+| Economy & business | economy.budgets | Public budgets & taxes | Government budgets, taxes, grant funding, state or federal spending. |
+| Economy & business | economy.consumers | Consumers & retail | Shopping, prices, small business, restaurants, consumer protection, relief for businesses. |
+| Economy & business | economy.agriculture | Agriculture & food | Farms, fisheries as a business, food supply and the food industry. |
+| Economy & business | economy.trade | Trade & industry | Tariffs, trade, manufacturing, corporate and finance news, casinos and the cannabis industry. |
+| Social services, housing & families | social.housing | Housing & homelessness | Housing costs, mortgages, evictions, encampments, neighborhoods and redlining. |
+| Social services, housing & families | social.families | Child care & families | Child care, parenting, family services. |
+| Social services, housing & families | social.poverty | Poverty & benefits | SNAP, welfare, food insecurity, income support. |
+| Sports | sports.pro | Pro sports | Professional teams and athletes. |
+| Sports | sports.amateur | College, school & community sports | College, high school, youth, adult recreational, and community athletics. |
+| Sports | sports.business | Sports business & gambling | Team finances, stadiums, betting, media rights. |
+| Arts, culture & history | arts.music | Music & performing arts | Music, theater, film, visual arts. |
+| Arts, culture & history | arts.history | Museums, history & heritage | Museums, anniversaries, historic preservation, local history. |
+| Arts, culture & history | arts.community | Religion & community events | Festivals, holidays, faith communities, local traditions. |
+| Media & journalism | media.press | Press freedom & journalists at risk | Jailed, exiled, or killed journalists; access to officials; press freedom laws. |
+| Media & journalism | media.industry | News industry & media ethics | Newsrooms, media coverage, fact-checking, misinformation, platforms. |
+| Media & journalism | media.about | About CNS & the Howard Center | Program pages, methodology notes, announcements, CNS-made quizzes and showcases. |
+| Science & technology | science.tech | Technology, AI & cybersecurity | Telecom, software, AI, cybercrime, data privacy. |
+| Science & technology | science.research | Science & research | Non-medical science and research. |
+| (none) | other | Other / doesn't fit | Only when no category fits after reading the scope notes; every use is reviewed by a person. |
+
+## Tie-break rules and formats {#sec-tags-3-3}
+
+The model applies these before using its own judgment.
+
+1.  Elections: the level of the contest decides first (school board, county, or city races go to School board & local races, even for results; state and federal go to Campaigns or Results), then the type.
+
+2.  A governor's or agency's initiative goes to the policy area it targets (an education initiative goes to K-12 schools), with Governor & state agencies as a secondary category.
+
+3.  Race versus housing: if the main point is a racial disparity, use Race & equity; if it is housing conditions or costs, use Housing & homelessness.
+
+4.  Profiles of elected officials go to the office's category (a member of Congress goes to Congress) unless the story is about the campaign.
+
+5.  Electric vehicles go to Energy unless the story is about transit service or roads.
+
+6.  Cannabis: industry and market stories go to Trade & industry; medical use goes to Health care access & insurance; legalization votes go to the contest or legislation category.
+
+7.  School violence: prevention programs and school policy go to K-12 schools; violent incidents go to Emergencies & disasters.
+
+8.  School board candidate pages get School board & local races as primary and K-12 schools as secondary.
+
+9.  Roundups and year-in-review pieces get the category of the subject given the most space (the first one named if unclear), plus the roundup format.
+
+10. CNS-made quizzes get About CNS & the Howard Center as primary, plus the quiz format.
+
+11. Opioid, overdose, and other addiction-epidemic stories go to Mental health & addiction, including a government declaration about them. Disease outbreaks, vaccines, and COVID-19 stay in Public health & COVID-19.
+
+12. Elections timing: a story about a race before votes are cast goes to Campaigns & candidates (or School board & local races, by the level rule). Results, turnout & voter behavior are only for stories that report or analyze votes already cast, or turnout.
+
+13. A hearing, letter, or bill that is only the way a story reaches another topic (a hearing on fraud, a request for disaster aid) goes to that topic's category, with Congress as a secondary category. When the story is about the bill itself or how Congress is handling it (passage, sponsors, votes, fights), Congress is the primary category.
+
+Every story also gets one format: "news story", "brief (under 100 words)", "no body text", "photo gallery", "podcast or audio", "quiz", "candidate profile", "explainer or data graphic", "roundup or year in review", "about, admin, or test".
+
+## Starting from scratch, or from a messy history {#sec-tags-3-4}
+
+If you have no list, the script can propose one. discover asks the model to read a sample of stories and suggest tags, and consolidate and merge near-duplicates into a short list for you to approve. We ran this on 48 stories, and it proposed 42 tags. A person still has to edit the result and add the "includes" and "not" notes. If you have years of tags with names, a separate audit prompt is written but not yet tested, because we could not get our tag names (section -@sec-tags-2-2).
+
+## How we tested it {#sec-tags-3-5}
+
+We labeled stories by hand before looking at any model's answer, then scored the model against those labels. "Same category" means the model's main category matched ours exactly. "Same group" means it landed under the same one of the 16 headings.
+
+| Test | Stories | Model | Same category | Same group |
+|---------------|---------------|---------------|---------------|---------------|
+| Baseline: first list (v2), 40 stories | 40 | Sonnet 5.5 | 21 of 40 (52%) | 30 of 40 (75%) |
+| Baseline: first list (v2), 40 stories | 38 | Haiku 5.5 | 19 of 38 (50%) | 29 of 38 (76%) |
+| New list (v3), the same 40 stories | 40 | Sonnet 5.5 | 23 of 40 (58%) | 30 of 40 (75%) |
+| New list (v3), the same 40 stories | 39 | Haiku 5.5 | 17 of 39 (44%) | 26 of 39 (67%) |
+| New list (v3), 20 stories not used before | 19 | Sonnet 5.5 | 13 of 19 (68%) | 14 of 19 (74%) |
+| New list (v3), 20 stories not used before | 19 | Haiku 5.5 | 12 of 19 (63%) | 13 of 19 (68%) |
+
+Stories the model sent to a person are left out of each count: 2 for Haiku in the baseline, 1 for Haiku on the same 40, and 1 for each model on the 20.
+
+**What we can say.**
+
+- The models never chose a category outside the list, and the script's checks caught malformed answers or those that didn't fit the rules.
+
+- The two models gave the same category on 17 of 19 stories (89%), so they agree with each other far more than with us.
+
+- On blind labels the smaller model, Haiku, came close to Sonnet. In our second-pass review, it did worse: Haiku's picks were judged wrong in six stories, compared to Sonnet's one.
+
+- Format matched on 31 of 32 stories we could judge from the text, and on 16 of 19 for Sonnet and 17 of 19 for Haiku in the fresh set.
+
+**What we cannot say.**
+
+- **The 90% target.** Before testing, we set a 90% agreement target at the group level. The AI model we were working with, Claude, suggested that number, and we had no earlier benchmark to base it on. We did not reach it on our blind labels. With 71 categories, and with our own two rounds of labels disagreeing in places, the target proved hard to reach. Missing it says more about a demanding number chosen without a benchmark than about the tool's strength, so we don't treat it as a verdict on the tool in either direction. The agreement numbers in the table above are what they are: moderate on exact category, and limited in part by how often two reasonable editors would file a story differently. What we can say about the tool's strength comes from the other results in this chapter: it stays within the list, sends uncertain stories to a person, and runs at scale.
+
+- The changes in v3 did not clearly help. Twenty stories can move the result by about 20 points either way.
+
+- Our blind labels are one person's reading of rules that are sometimes unclear. The misses were nearly all stories two reasonable editors could file differently.
+
+**A second pass, because we had no second labeler.** We went back through every story where a model's pick differed from our blind label, reread the story, and judged each pick as wrong, acceptable, or better than our label.
+
+| Set            | Model      | Blind labels   | After our review |
+|----------------|------------|----------------|------------------|
+| 20 new stories | Sonnet 5.5 | 13 of 19 (68%) | 19 of 19 (100%)  |
+| 20 new stories | Haiku 5.5  | 12 of 19 (63%) | 18 of 19 (95%)   |
+| Original 40    | Sonnet 5.5 | 23 of 40 (58%) | 39 of 40 (98%)   |
+| Original 40    | Haiku 5.5  | 17 of 39 (44%) | 34 of 39 (87%)   |
+
+Read the right-hand column as a ceiling, not a score. We judged each pick after seeing the model's answer, which pulled us toward agreement. Of the 52 picks that differed from our labels, we judged 45 better than our own label and 7 wrong. In all 19 stories where both models gave the same answer, we preferred their answer on review. That could mean our blind labels were rushed or unclear, or that we were swayed by seeing the answers, and these data cannot tell us which.
+
+The 7 picks we judged wrong are not a rubber stamp, and they show a real difference between the models. Six were Haiku's: it filed two CNS-made podcasts about other subjects under "About CNS & the Howard Center," chose military for a story about a woman leading the Navy band, chose the legislature for the four-day work week bill, chose Congress for a foreign policy story where a senator was quoted, and chose public health for a mouthguard story. One was Sonnet's, which filed a mayor's tax dispute with the county under local government. Sonnet's picks held up better than Haiku's, which matches the blind-label results.
+
+**Checking the review: a blind relabel, one day later.** To test whether our review was really just swayed by the models' answers, we shuffled 20 stories and relabeled them from scratch, with no earlier labels or model answers in view. Ten were stories where both models agreed, and we judged them better than our first label. Five were stories where we had judged a model wrong. Five stories were where both models matched our first label. We did not know which was which while labeling.
+
+| Group of stories | Stories | Second label matched our first label | Second label matched Sonnet | Second label matched Haiku |
+|---------------|---------------|---------------|---------------|---------------|
+| Review said the models were better than our first label | 10 | 0 | 9 | 9 |
+| Review said a model was wrong | 5 | 4 | 4 | 1 |
+| Both models had matched our first label | 5 | 5 | 5 | 5 |
+| **All 20** | 20 | 9 (13 in the same group) | 18 (90%) | 15 (75%) |
+
+**What this shows.** In 9 of the 10 stories where review had favored the models, we blind-labeled them the way the models had, not the way we first did. That supports the idea that our first labels were shaky, and that the review was swayed. We did not give the first labeling pass enough care. Mark did that labeling, and he believes that more time on the first pass would have made the rest of the process go more smoothly. In the 5 stories where we had called a model wrong, our new label matched our first label four times, and it matched Sonnet in four of the five but Haiku in only one. That fits the earlier finding that Haiku's mistakes were the real ones.
+
+**What it does not show.** We chose these 20 stories on purpose, so none of these percentages reflects the archive's accuracy. One person did all the labeling, so this tests our own consistency, not what other editors would say. We had seen the models' answers for 15 of the 20 stories in the review round a day earlier, and we cannot rule out remembering some of them. Twenty stories is also a small set. The first-round scores in the table above are still our strict result, and they stay below the 90% target described above, which we chose without a benchmark.
+
+## What changed between versions {#sec-tags-3-6}
+
+| Version | What changed | Why |
+|------------------------|------------------------|------------------------|
+| v1 | First list, built from our first read of the archive. | Starting point. |
+| v2 | Added notes on what belongs in each category and ten tie-break rules, plus a roundup format. | Test on the first 80 stories. |
+| v3 | Opioid stories go to mental health and addiction. Races before votes are cast go to campaigns. A hearing or bill that is only the way into another topic goes to that topic. "Redistricting & ethics" split in two. The prompt tells the model to choose based on what the story is about, not who is speaking. | Baseline on 40 stories, and four decisions we made about unclear rules. |
+
+## Running it on the whole archive {#sec-tags-3-7}
+
+The script can send every story to the model in one batch and collect the answers later, checking each one the same way. By our estimate, all 4,718 stories come to about 22.8 million input tokens and fit in one batch of about 94 MB. Batch processing is billed at half the normal price. Our first estimates were about \$1 on Haiku 5.5 and about \$26 on Sonnet 5.5, assuming short answers. After the 2022 test (below) we revised the Sonnet figure down to roughly \$15 to \$25. Check current prices before you run it. Batch data is stored by the provider for 29 days, so think about that before sending unpublished stories.
+
+**What we actually ran.** We tested batch mode on one full year, 2022, which has 469 stories, using Haiku 5.5. We sent a 30-story test first, and it came back clean in about ten minutes. The full 469 then finished in one batch in about fifteen minutes with no errors, and none expired. We could not see our account's billing, so the cost below is our estimate, not a bill. Using the token counts the script printed and Haiku 5.5's published rates, the 469-story batch cost about ten cents, and the 30-story test less than one cent. We priced it at \$0.05 per million input tokens, \$0.25 per million output tokens and half the normal cached-read rate, since batch is billed at half price. Our live test runs (one story at a time, mostly on Sonnet 5.5) came to roughly \$3 to \$4 in total, by our count of about 150 Sonnet stories at around two cents each and about 140 Haiku stories at about a tenth of a cent each. Treat those totals as good to within a factor of two. At the same rates, all 4,718 stories on Haiku in batch mode would come to about a dollar, and on Sonnet about \$15 to \$25.
+
+| What we checked | Result |
+|------------------------------------|------------------------------------|
+| Stories processed | 469 of 469 |
+| Categories outside the list | 0 |
+| Distinct categories used | 56 of 71 |
+| Sent to a person after one retry | 17 of 469 (3.6%) |
+| Why those 17 | 9 empty or placeholder pages; 8 answers the checks rejected, mostly a missing "alternative" category |
+| Confidence | 210 high, 243 medium, 15 low |
+
+The most common category was "School board & local races" (110 stories), and the most common format after news stories was "candidate profile" (102). That fits the pattern in section -@sec-tags-2-4: October 2022 holds a large batch of school board candidate profile pages.
+
+**What this test shows and what it does not.** It shows the tool runs at scale, stays inside the list, and routes doubtful stories to a person for stated reasons. It does not measure accuracy, because we have no hand labels for those 469 stories. As a spot check, we read 15 random stories the tool did not flag, with its answer in view. We judged all 15 fine. Eight of the 15 were school board profiles, which are the easiest stories in the archive, and 15 is too few to rule out a rate far below 100%. Treat it as a smoke test, not a score.
+
+## What is left {#sec-tags-3-8}
+
+- **People and places.** The category list covers topics only, so a story about Trump or about Baltimore has no tag for either. We built a small separate layer for this and tested it on 32 stories (chapter -@sec-tags-4). It is a proof of concept, not part of the main tool, and it has not been run at scale. Names bring their own problems (two people with one name, titles that change, a model inventing a name that is not in the story) and need their own hand-labeled test, which we have not done yet. July 2016 is our evidence that the layer is worth building (section -@sec-tags-2-5).
+
+- **More testers.** One person did all of the labeling, so our relabel (section -@sec-tags-3-5) tested our own consistency, not other editors'. For a newsroom applying our tool, multiple editors can take a pass at the same sample of stories to build a firm foundation for the tool in their archive.
+
+- **A known mistake.** Haiku files CNS-made podcasts under "About CNS & the Howard Center" even when they are about other subjects. The rule for that category needs to say it is for pages about CNS itself. Not yet changed or retested.
+
+- **The full archive run.** We have run one year (section -@sec-tags-3-7), not all ten. A full run costs little, but check the results by year before you trust them, because the archive's tagging changed in 2020.
+
+- **Tag names,** so the old tags can be compared with the new categories.
+
+## Adapting this to your own newsroom {#sec-tags-3-9}
+
+You can follow these steps on any archive. They are the order we would use if we started over.
+
+1.  **Look at your tags before you build anything.** Count how many stories have none, how many different tags exist, and how many appear only once. Look for months with a spike of untagged stories, which usually means a batch of one kind of page. The stats command does this for any export with the right field names.
+
+2.  **Get the tag names.** Ask whoever runs your site for an export of tag numbers and names. We never got ours, and it blocked three analyses.
+
+3.  **Create a closed list from a sample.** Run discover and consolidate on 40 to 50 stories, then edit the result by hand. Keep it under about 80 categories, and write what belongs and what does not for each one.
+
+4.  **Write the tie-break rules before you label anything.** Decide in advance what wins when two categories fit, and keep a written record.
+
+5.  **Label 20 to 40 stories yourself, blind to the model.** Better, have multiple people do it.
+
+6.  **Run the model, score it, and read every disagreement.** Decide whether the model, the rule, or your label was at fault. Fix rules, not individual stories.
+
+7.  **Test any change on stories you have not used before.** Scoring the same stories again flatters the change.
+
+8.  **Run a whole year in batch mode,** read only the medium and low confidence stories, and keep a person in charge of everything the tool sends to the review queue.
+
+9.  **Decide in advance what counts as success,** and report the result against that bar even when you miss it. We missed ours, and this guide says so.

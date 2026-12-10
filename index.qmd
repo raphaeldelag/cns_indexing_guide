@@ -10,4 +10,4 @@ The areas we tested are:
 - **Editor's tool (Casey)**, for examining where a newsroom's coverage goes and finding the places it misses
 - **Tags (Mark)**, for adding new tags or optimizing existing ones so the tool can accurately categorize each article
 
-The Sourcing chapters are done. The Tags section holds a draft copied from our working doc while Mark finishes it.
+The Sourcing chapters are done. Each section is written by the person who ran those tests.

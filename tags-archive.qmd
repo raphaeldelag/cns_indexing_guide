@@ -1,0 +1,58 @@
+# What the tool reads, and what the archive's tags look like {#sec-tags-2}
+
+## What the tool reads {#sec-tags-2-1}
+
+The tool reads the story files you already have. Each story is one object with an id, date, title, link, body (as HTML), author, and a list of tag numbers called wp_tags. Some also carry an enrichment block from an earlier automated pass. The script strips the HTML, uses the title and body, and ignores the rest. You tell it which field is which in a small settings file, so it can read other newsrooms' exports.
+
+## What is missing: the tag names {#sec-tags-2-2}
+
+The wp_tags field holds numbers only, such as 993 or 4038. The names behind those numbers are in a separate list on the website. We could not get that list, so we cannot say what any existing tag means. That blocks three things we wanted to do: audit the old tags for mistakes, compare the model's categories with the editors' own tags, and measure how a tag's meaning drifted over time. If you run this on your own archive, ask whoever runs the site for an export of tag numbers and names first. On a WordPress site it is usually available at /wp-json/wp/v2/tags.
+
+## How many stories have no tag {#sec-tags-2-3}
+
+| Year    | Stories   | Untagged | Share untagged | Median tags per story |
+|---------|-----------|----------|----------------|-----------------------|
+| 2016    | 574       | 130      | 22.6%          | 10.5                  |
+| 2017    | 694       | 25       | 3.6%           | 11                    |
+| 2018    | 398       | 19       | 4.8%           | 13                    |
+| 2019    | 488       | 23       | 4.7%           | 12                    |
+| 2020    | 310       | 28       | 9.0%           | 3                     |
+| 2021    | 416       | 30       | 7.2%           | 5                     |
+| 2022    | 469       | 144      | 30.7%          | 4                     |
+| 2023    | 298       | 24       | 8.1%           | 5                     |
+| 2024    | 570       | 132      | 23.2%          | 4                     |
+| 2025    | 501       | 107      | 21.4%          | 4                     |
+| **All** | **4,718** | **662**  | **14.0%**      |                       |
+
+Two things stand out. About one story in seven has no tag. And in 2020 the number of tags per story fell from 12 or 13 to 3, and has stayed between 3 and 5 since. The same newsroom tagged in two different ways, before and after 2020.
+
+## When the untagged stories happen {#sec-tags-2-4}
+
+The untagged stories are not spread evenly. A few months hold most of them:
+
+| Month   | Untagged | Stories that month |
+|---------|----------|--------------------|
+| 2016-01 | 18       | 35                 |
+| 2016-07 | 49       | 50                 |
+| 2022-10 | 108      | 155                |
+| 2023-08 | 7        | 10                 |
+| 2024-06 | 35       | 48                 |
+| 2025-07 | 26       | 36                 |
+
+In October 2022, 108 of 155 stories had no tag, and 102 of those 108 have titles of three words or fewer, mostly a person's name. That fits a batch of candidate profile pages, not ordinary news stories. Three of the 108 have no body at all. A page with no body leaves the model only a title, which is why the tool treats those pages carefully (section -@sec-tags-2-6).
+
+## Guided tours {#sec-tags-2-5}
+
+Each tour has an answer we know, so you can check that the tool behaves.
+
+**Tour 1. A placeholder page.** Give the tool the story titled "About The Howard Center for Investigative Journalism" (id 93736). Its body is filler text. *Known outcome:* the tool does not guess. It sends the page to a person and says the body is placeholder text. Both Sonnet 5.5 and Haiku 5.5 did this in our test.
+
+**Tour 2. Candidate profiles.** Give it the two 2022 school board profiles titled "Yonelle Moore Lee" and "James Miller." *Known outcome:* both models filed them under "School board & local races," following the rule in section -@sec-tags-3-3. We labeled them "Campaigns & candidates," and we decided to keep the rule, so the models followed the list as written.
+
+**Tour 3. July 2016.** In July 2016, 49 of the 50 stories had no tag, and they covered both the Republican and Democratic national conventions. We ran all 50 through the tool on Sonnet 5.5. *Outcome:* 42 landed under "Campaigns & candidates," which matches the convention coverage. One page, a social media roundup, went to a person for lack of a clear alternative category. The formats came out as 24 news stories, 17 briefs and 9 pages with no body text, and 37 of the 50 answers were medium confidence, partly because so many of these pieces are short.
+
+We read about one third of the titles, and the categories looked right. We did not check all 50. The lesson is the opposite of a failure: the tool tagged a month the old system left blank, but 42 stories under one tag cannot be told apart by topic. A reporter searching for one candidate's convention speech would have to read all 42. That is the clearest case for a names layer, which chapter -@sec-tags-4 describes.
+
+## Short stories and empty ones {#sec-tags-2-6}
+
+About 26% of the stories are under 100 words and about 6% have no body text. The tool labels the first group "brief" and handles the second by working from the title only when the title names a specific subject. Otherwise it sends the story to a person. A short page can also be a video or a podcast, and the text export does not show that. We labeled a few such pages as videos, but the tool cannot tell, so we don't score that part.

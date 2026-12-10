@@ -1,0 +1,204 @@
+# Sorting a story into a fixed category list {#sec-tags-1}
+
+Our examples come from the Capital News Service (CNS), a Maryland news service, so swap in your own region and topics wherever you see them.
+
+## What it's for {#sec-tags-1-1}
+
+This tool sorts stories into a closed list of categories grouped by 16 headings. Each story is assigned a primary category and, when necessary, secondary categories, along with a format, confidence level, and a phrase indicating what the model read to make its decision. The model will not invent new tag categories and, when unsure, will label it “other” to flag a story for human assistance in making the final determination.
+
+We based our experimentation on the Capital News Service archive, provided by our professor. CNS is a high-performing, dedicated newsroom with decades of stories to choose from, but its tagging system leaves much to be desired. Our plan was to build a tagging system that could be applied universally to archived and future stories.
+
+To conduct this experiment, we used 4,718 stories published from 2016 through 2025. Upon initial indexing, 14% of stories had no tags, and the tagged stories had no framework to prevent overstuffing with unfocused tags. This approach can declutter a messy archive from an experienced newsroom or help a newsroom starting from nothing.
+
+**Who this is for, and who it is not for.**
+
+This tool is for a newsroom that wants its archive searchable by densely populated topics without spending hours or days tagging stories by hand. It does not replace an editor’s judgment. As it stands, the main tool tags by category, but not by names and places. We built and tested a small separate layer for names and places on 32 stories (chapter -@sec-tags-4). It is a proof of concept that can be expanded, and the main tool’s current capability already accomplishes our stated goal of fixing a messy archive and providing a framework for an up-and-coming newsroom. It does not draw from video or audio stories, but from story headlines and body text. We tested the tool on hundreds of stories and an entire year’s archive of published stories. We are confident in what the tests showed: the tool stays inside the category list, sends doubtful stories to a person, and runs at the scale of a full year. We have not measured its accuracy across the whole archive, so we recommend that a person review the medium- and low-confidence stories.
+
+## What to ask {#sec-tags-1-2}
+
+Use this prompt for each story. The script fills in the three bracketed parts for you, but the prompt also works in any chat window if you paste in the category list, the tie-break rules, the formats, and the story.
+
+```text
+You are sorting a news story into a fixed category list for [newsroom name]. The list is closed: you may not invent, rename, or combine categories.
+
+GOAL
+
+[goal]
+
+CATEGORIES
+
+Each line gives a category id, its name, what belongs in it, and what does not. Answer with the id of a subcategory (the indented lines), or "other".
+
+[taxonomy]
+
+TIE-BREAK RULES
+
+Apply these when two categories both seem to fit.
+
+[tie breaks]
+
+FORMATS
+
+Pick one: [formats]
+
+RULES
+
+1. Choose one primary category: the subcategory the story is mainly about. Choose by what the story is about, not by who is speaking or acting in it. Choose up to 2 secondary categories only if the story clearly has another significant subject. Never repeat the primary.
+
+2. Read each category's "Includes" and "Not" notes before choosing. Use "other" only when no category fits after reading them.
+
+3. Follow the tie-break rules before using your own judgment.
+
+4. Give a "support" phrase copied word for word from the title or body, 3 to 15 words long, that shows why the primary category fits.
+
+5. Give "confidence": "high" if one category clearly fits, "medium" if another category could also fit, "low" if you are guessing. For medium or low, give the next-best category id as "alternative".
+
+6. If the body is missing, classify from the title only if it names a concrete subject. Otherwise answer "other", set the format to "no body text", and set needs_human to true. Never infer from a vague title. If the story is a test post or placeholder text, answer "other" with the format "about, admin, or test".
+
+7. Every "other" answer must set needs_human to true and give a reason.
+
+8. Format: if the body is missing, use "no body text". If the body is under 100 words and no other format fits, use "brief (under 100 words)". The line "Words in body" gives the count: when the body is present and under 100 words, the format cannot be "news story".
+
+LANGUAGE
+
+Use: category ids exactly as listed; the story's own wording for the support phrase.
+
+Avoid: choosing by a single keyword; guessing motives or causes; picking a category only because it is broad.
+
+OUTPUT
+
+Return only JSON, with no other text, in this shape:
+
+{"primary":"state.legislature","secondary":[],"format":"news story","confidence":"high","alternative":null,"support":"...","needs_human":false,"reason":""}
+
+EXAMPLES (illustrative)
+
+Example A. Title: "Metro sees a spike in rides amidst return-to-work orders". The story is about ridership, and federal employees returning to offices is a second subject.
+
+{"primary":"transport.transit","secondary":["federal.agencies"],"format":"news story","confidence":"high","alternative":null,"support":"Metrorail has seen some of its busiest days since the beginning of the pandemic","needs_human":false,"reason":""}
+
+Example B. A story reports who won a city's mayoral primary. The tie-break rule says the contest level decides first.
+
+{"primary":"elections.local","secondary":["elections.results"],"format":"news story","confidence":"medium","alternative":"elections.results","support":"won the mayoral primary election","needs_human":false,"reason":""}
+
+Example C. Title: "Pushed too far". The body is missing and the title names no subject.
+
+{"primary":"other","secondary":[],"format":"no body text","confidence":"low","alternative":null,"support":"","needs_human":true,"reason":"Body is missing, and the title does not name a concrete subject."}
+
+Example D. A Senate committee holds a hearing where experts describe a rise in online romance scams. The hearing is only how the story reaches its topic, so the topic is primary, and Congress is secondary.
+
+{"primary":"economy.consumers","secondary":["federal.congress"],"format":"news story","confidence":"medium","alternative":"federal.congress","support":"told senators that romance scams have doubled","needs_human":false,"reason":""}
+
+Example E. A 60-word item says a town council approved a new bus shelter on Main Street. The body is present but under 100 words.
+
+{"primary":"transport.transit","secondary":["state.local"],"format":"brief (under 100 words)","confidence":"high","alternative":null,"support":"approved a new bus shelter on Main Street","needs_human":false,"reason":""}
+
+STORY TO CLASSIFY
+
+Title: [title]
+
+Date: [date]
+
+Words in body: [words]
+
+[body note]
+
+Body:
+
+[body]
+```
+
+The \[taxonomy\] part is the category list in section -@sec-tags-3-2. The \[tie breaks\] part is the rules in section -@sec-tags-3-3. The \[formats\] part is the ten formats in section -@sec-tags-3-3.
+
+## What comes back {#sec-tags-1-3}
+
+For each story the model returns one block of JSON like this one, from our test run:
+
+```json
+{
+"primary": "state.legislature",
+"secondary": [
+"health.research"
+],
+"format": "news story",
+"confidence": "high",
+"alternative": null,
+"support": "Legislation in the General Assembly would alter Maryland's standard time to be Eastern Daylight Time year-round",
+"needs_human": false,
+"reason": ""
+}
+```
+
+The table below shows eight stories from a test of 20 stories the model had never seen, run on Claude Sonnet 5.5 on Dec. 8, 2026. The "hand label" column is what one of us chose before seeing the model's answer.
+
+| Story | Category the model chose | Confidence | Our hand label | Phrase it pointed to |
+|---------------|---------------|---------------|---------------|---------------|
+| Deep pass struggles doom Flacco in worst season of career | Sports: Pro sports | high | Sports: Pro sports | Flacco is having the worst season of his career, ranking as one |
+| Maryland would spring forward permanently with Daylight Saving Time bill | State government & politics: General Assembly & legislation | high | State government & politics: General Assembly & legislation | Legislation in the General Assembly would alter Maryland's standard time to be |
+| Silver Spring salon stays open with little relief, lots of resolve | Economy & business: Consumers & retail | high | Health: Public health & COVID-19 | Roxie is one of thousands of small business owners in the service |
+| U.S. Naval Academy Band Creating a New Tradition | Civil rights & immigration: Gender, LGBTQ+ & disability rights | medium | Civil rights & immigration: Gender, LGBTQ+ & disability rights | For the first time in 164 years, the U.S. Navy band's Master |
+| Maryland’s highest court weighs protections for historic Black cemetery | Civil rights & immigration: Race & equity | medium | Crime, courts & public safety: Courts & law | The case is part of a larger nationwide movement to preserve Black |
+| Laura Neuman, the only female Democratic candidate for Maryland governor, leaves race, endorses Peter Franchot | Elections: Campaigns & candidates | high | Elections: Campaigns & candidates | dropped from the race Thursday and endorsed Comptroller Peter Franchot |
+| About The Howard Center for Investigative Journalism | needs a human (other) | \- | Other / doesn't fit | (none) |
+| LGBTQ+ troops kicked out during ‘don’t ask, don’t tell’ get benefits upgrades | Federal government & foreign affairs: Military & veterans | high | Civil rights & immigration: Gender, LGBTQ+ & disability rights | will have their service records upgraded to honorable discharges after being “kicked |
+
+Look at the rows where the two columns differ. The salon story is about both COVID and business, and the model picked business with high confidence. The highest court story is a legal case about a cemetery, and the model picked the subject over the court. These are the kinds of calls two editors could split on, which is why section -@sec-tags-1-4 asks you to check a sample by hand. The Howard Center page was a placeholder with filler text, and the model sent it to a person with that reason.
+
+To run the script on a folder of story files:
+
+```bash
+python3 tagkit.py --config config_v3_fresh20_sonnet.json classify --prompt taxonomy_tagger_v2.txt
+python3 tagkit.py --config config_v3_fresh20_sonnet.json compare --results out_v3_fresh20_sonnet/classify_results.jsonl --labels labels20.csv
+```
+
+The first command writes the answers. The second scores them against your own labels. The API key goes in an environment variable, never in a file.
+
+## How to check it before you trust it {#sec-tags-1-4}
+
+- **Let the script check every answer.** It rejects an answer if the category is not on the list, if the quoted phrase is not in the story, if there are more than two secondary categories, or if a story under 100 words is labeled "news story." It retries once, then sends the story to a person.
+
+- **Treat medium and low confidence as a review queue.** In our 20-story test, the model's high-confidence answers matched our labels in 7 of 9 stories, and its medium answers in 6 of 10.
+
+- **Label a sample yourself first, without looking at the model.** Twenty stories take about 20 minutes. Then run the script and score it.
+
+- **Read each disagreement.** Decide whether the model was wrong, the category definition was unclear, or the story could go two ways. Fix definitions, not individual stories.
+
+- **Do not trust one run.** The same prompt on the same stories gave slightly different answers each time we ran it. Two models, Sonnet 5.5 and Haiku 5.5, picked the same category on 17 of 19 stories.
+
+- **Test changes on stories you have not used before.** If you change a rule after seeing results, scoring the same stories again flatters the change.
+
+## Things to try {#sec-tags-1-5}
+
+- Run the same 20 stories on a smaller and a larger model and compare the two against your labels.
+
+- Rewrite one tie-break rule, then test it on stories you have not scored before.
+
+- Ask a second person to label the same stories and compare their labels with yours. This shows how much of the gap with the model is ordinary disagreement. If nobody is free, go back through every disagreement yourself and report both scores, as in section -@sec-tags-3-5.
+
+- Send a whole year through batch mode (section -@sec-tags-3-7) and read only the medium- and low-confidence stories.
+
+- Try it on a different newsroom's archive. Chapter -@sec-tags-3 shows how to start with no list at all.
+
+## Problems we ran into, and how to avoid them {#sec-tags-1-6}
+
+This section is the one we would have wanted before we started. Most of these cost us hours.
+
+**Your own labels will contradict your own rules.** We labeled stories by hand before writing the final tie-break rules, then made four rule decisions that contradicted our earlier labels. When we scored the model against those labels, some "misses" were really our labels failing to follow our rules. Write the rules first. Then label. Then, if a rule changes, relabel the stories it affects before you score anything.
+
+**Reviewing the model's answers after you see them flatters the model.** When we went back through every disagreement, we judged most of the model's picks to be better than our own labels. That might mean our blind labels were rushed, or that we were persuaded by an answer that looked reasonable. We couldn't tell which, so we report both scores side by side and read the second as a ceiling. We checked this by relabeling a shuffled set of 20 stories blind a day later (section -@sec-tags-3-5). Our second labels sided with the models on 9 of the 10 stories where review had favored them, so review wasn't the only anchor; a second person is still the better check. Two humans agreeing is the realistic limit for any model.
+
+**Two models agreeing does not mean they are right.** Sonnet and Haiku picked the same category on 89% of stories in one test, far more than either agreed with us. That tells you the prompt gives stable answers. It does not tell you the answers are correct.
+
+**A cheaper model is not always an equal one.** On our blind labels, Haiku looked close to Sonnet. In review, Haiku's picks were wrong in 6 stories to Sonnet's 1, including filing CNS-made podcasts about other subjects under a category that was meant only for pages about CNS itself. If you use the smaller model for volume, send its low-confidence answers to a person.
+
+**Strict validation will reject answers you might have accepted.** In the 2022 batch of 469 stories, the script rejected 11 answers because the model gave a medium or low confidence score without naming the 'alternative' category, as required by the rules. Retrying fixed only a small number of those, as the model is prone to making the same omission again. We left the rest in the review queue. If you see a lot of these, then change the prompt, not the validator.
+
+**Empty and placeholder pages are common.** Pages with no body text, test posts, and "lorem ipsum" filler all showed up. The tool is built to send these to a person instead of guessing from a vague title, which is correct, but expect a few percent of any archive to land in that queue.
+
+**Short pages can be hidden videos or podcasts.** A one-sentence page with an embedded video looks like a brief in the export. The tool could not detect video from the text, so we do not score that format.
+
+**A closed list can still clump.** In July 2016, 42 of 50 stories landed in one category, because the month included the two national conventions and a topic list has nothing finer than "campaigns" to separate them (section -@sec-tags-2-5). A bigger list would not fix that. A layer for names is meant to fix this, which is why we built a small pilot of one (chapter -@sec-tags-4).
+
+**Practical mistakes.** Your API key lives in an environment variable, and each new Terminal window forgets it. The batch tool remembers what you submitted, so after a 30-story test, move that output folder aside before running the full set, or the collected results will still be cut off at 30. Spreadsheet drop-down menus didn't work when we first built our labeling sheet because of a small formatting error, so we had to rebuild and resend it. Test the sheet yourself before you hand it to anyone.
+
+**What we still do not know.** We do not know how accurate the tool is across the full archive because we only hand-labeled 60 stories. We do not know how it behaves on years before 2016, and we could not obtain the names behind the old tag numbers, so we never audited the old tags themselves.

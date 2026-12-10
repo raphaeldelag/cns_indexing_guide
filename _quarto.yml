@@ -23,7 +23,10 @@ book:
         - editors-tool.qmd
     - part: "Tags"
       chapters:
-        - tags.qmd
+        - tags-sorting.qmd
+        - tags-archive.qmd
+        - tags-building.qmd
+        - tags-names.qmd
 
 execute:
   freeze: auto

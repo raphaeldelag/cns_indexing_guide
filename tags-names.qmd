@@ -1,0 +1,189 @@
+# Adding people and places: a proof of concept {#sec-tags-4}
+
+We built a small version of this layer and tested it on 32 stories (section -@sec-tags-4-6). It is a proof of concept: it shows the layer can run on the existing tool, inside the same checks, and it is built so a newsroom can expand it. It does not show how accurate the layer is. The rest of the chapter explains why we want it, the rules we used, what the pilot showed, and how to expand it. The counts in section -@sec-tags-4-3 come from a simple text-matching script run on two of our archive files, so treat them as rough. Our examples come from the Capital News Service (CNS), a Maryland news service, so swap in your own region wherever you see them.
+
+## Why a second layer {#sec-tags-4-1}
+
+The category list in chapter -@sec-tags-3 answers one question: what is this story about? It cannot answer who is in it or where it happened. A reporter who needs every story about one governor, or every story from one county, gets nothing from a topic list.
+
+Two things in our own data show the gap.
+
+- **July 2016.** We ran all 50 stories through the tagger, and 42 landed under one category, "Campaigns & candidates," because the month was dominated by the two national conventions. A simple text search of those 50 stories finds Trump named in 27 and Clinton in 23. A name layer would separate them. The topic list cannot.
+
+- **The earlier automated pass.** Each story file carries an enrichment block from an earlier run of a different model. Its fields for people, organizations and locations were empty in every 2022 story (469 of 469) and in all 74 enriched 2016 stories we looked at. It did fill in a topic, a summary and free-form tags. In 2022 it produced 1,351 different tags, and 1,130 of them (84%) appear on only one story. That is what an open list does, and it is why we would not let the model invent names freely.
+
+## What it produces, and why it stays separate {#sec-tags-4-2}
+
+The layer is a second, independent output next to the topic tags, not a change to them. For each story it writes a small record:
+
+- **People:** each person the story is essentially about, using the approved name from a list a person maintains.
+
+- **Places:** each county or city that is essential to the story, using the approved name.
+
+- A short phrase copied from the story that shows why each one is central, the same check we use for categories.
+
+The point is a coverage history. A newsroom should be able to pull up everything it has published about one governor or one county over the years. That means the layer tags only what is essential. A person quoted once among many sources, or a city named in passing, would bury the stories a reader actually wants.
+
+**Why a list, and the alternative.** We started from an approved list for four reasons. One person is written many ways ("Hogan," "Gov. Larry Hogan"), and a list gives each person one name. A shared surname such as Moore needs a decision about which person is meant. The script can reject any name that is not on the list. And a person decides who gets an entry, which protects private individuals. The cost is that the list goes stale. In the pilot (section -@sec-tags-4-6) the models asked us to add 16 to 29 names, and a year has about 100 candidate profile pages about different people (102 in our 2022 batch run). An alternative has two stages. The model first pulls the essential names as written in the story, each with a supporting phrase. A second step then maps each one to a standing entry, merges spellings, and turns any name that matches nothing into a pending entry for a person to approve. A mixed version would keep a curated list for frequent public figures and use open extraction for the long tail. We have not tested either alternative.
+
+The two outputs are joined on the story id. That is the whole connection. Nothing in chapters -@sec-tags-1 to -@sec-tags-3 changes, and the topic tagger does not need to be rerun.
+
+## What we looked at first {#sec-tags-4-3}
+
+We ran a rough text count on all 469 stories from 2022. These are not model results, and we did not check them by hand.
+
+|                                              |                  |
+|:---------------------------------------------|:-----------------|
+| **What we counted**                          | **Result**       |
+| Stories that mention "Maryland"              | 271 (58%)        |
+| Stories that mention "Baltimore"             | 137 (29%)        |
+| Stories that mention "Washington"            | 107 (23%)        |
+| "Prince George" (the county, without the 's) | 50 stories (11%) |
+| "Montgomery County"                          | 38 stories (8%)  |
+| Stories that name Biden, Hogan, Moore, Trump | 63, 58, 37, 35   |
+| Different capitalized two-word phrases       | 4,836            |
+| Of those, in five or more stories            | 194              |
+| Of those, in only one story                  | 3,896            |
+| Stories with a title of three words or fewer | 108 of 469       |
+
+Five lessons from this:
+
+- **"Maryland" is on more than half of the stories,** so tagging it tells a reader nothing. We left it out of the category list for the same reason (section -@sec-tags-3-1). A place layer should start at the county or city level.
+
+- **One person is written many ways.** For Larry Hogan we found bare "Hogan" 124 times, "Gov. Larry Hogan" 32 times, "Republican Gov. Larry Hogan" 22 times, and "Governor Hogan" 5 times. Merging those into one entry is most of the work.
+
+- **One word can be several things.** "Washington" can mean the city, the state, the newspaper, or a person. "Moore" appears 189 times as a bare surname, and the full names we found include Wes Moore, Yonelle Moore Lee and Brian Moore. "Prince George" is a county that is often written without the final 's.
+
+- **Most capitalized phrases are not people.** The most common ones include "Capital News," "United States," "Supreme Court" and "Public Schools." The list of 194 frequent phrases is a starting point for a person to sort, not an answer. Nearly a quarter of 2022 titles are three words or fewer, many of them one person's name on a candidate page. For those pages the person is the subject, so they are the easiest case.
+
+- **A mention is not a subject.** These counts include every mention. Hogan is named in 58 stories, but a tag should apply only where he is essential to the story, which we expect to be far fewer. The pilot in section -@sec-tags-4-6 is a first look at that.
+
+## The rules we wrote before running anything {#sec-tags-4-4}
+
+In chapter -@sec-tags-3 our labels contradicted our rules because we labeled first. This time we wrote the rules first, before the pilot ran and before anyone judged a story.
+
+1.  **Essential people only.** Tag a person when the story is about them: the person is the subject, or their own action, decision, statement, campaign or case is the news. A person named in the headline almost always qualifies, and so does the focus of the opening paragraphs. Public officials and local figures are the main targets, such as a president, governor, or mayor. Do not tag a person who is mentioned in passing, quoted once among many sources, listed among many names, or named as background.
+
+2.  **Private individuals.** Crime victims, witnesses, defendants who are not public figures, and children get no entry unless a person decides otherwise (section -@sec-tags-4-8).
+
+3.  **Names must come from the story or the approved list.** The model may not complete a name from memory. If a story says "Hogan" and the list has one Hogan, the approved list resolves it. The model does not. A story that refers only to a title, such as "the governor," with no name gets no tag for that person, even though the list shows who held the office.
+
+4.  **Two people, one name.** If an alias points to two entries, the model must pick from context, and a low-confidence pick goes to a person. Merging two different people is worse than leaving one person split in two, so when unsure, do not merge.
+
+5.  **Essential places only.** Tag a place when it is the focus of the story, comes up throughout, or is the setting of something important that happened there, such as a bill passed in one county or a ruling in one city. A story about a city's or county's own team, school or community counts. Skip a place that appears only in a dateline, an address, a list of places, or a passing mention. Tag the most specific place that is essential: a Silver Spring story gets Silver Spring, not Montgomery County as well, unless the county's own government or decision is part of the story. A statewide story, or one that lists many counties, gets no place tags for them unless one or two are the real focus. Baltimore City and Baltimore County are different places.
+
+6.  **A story can have no tags.** Most stories need only a few, and none is correct. When it is unclear whether someone or somewhere is essential, leave it out. The pilot used a cap of six. We have not yet tested whether that number is right, as we did with the 80-category limit.
+
+## Build order, and where we are {#sec-tags-4-5}
+
+Each step ends with a check, and we would not move on until it passes.
+
+1.  **Places without a model.** Write a list of your jurisdictions and major towns with their spellings. For Maryland that is the 23 counties plus Baltimore City, and a few dozen cities. Match it against the story text and count. This is cheap, and it shows how far plain matching gets before you need a model. *Check:* read 20 stories by hand and see what the matching missed.
+
+2.  **A starter list of people.** Take the frequent capitalized phrases from your own archive and sort them by hand into people, places, organizations and fragments. Keep the people who appear often, such as governors, legislators, members of Congress, and candidates. *Check:* a second person looks over the list.
+
+3.  **Write the entries.** The tagging script already supports this format. Each entry has a name, a type, a definition, and a list of aliases. For example:\
+    {"name": "Larry Hogan", "type": "entity", "entity_kind": "person",\
+    "definition": "Governor of Maryland, 2015 to 2023.",\
+    "aliases": \["Gov. Hogan", "Gov. Larry Hogan", "Governor Hogan"\]}\
+    The script's own vocabulary check already flags an alias that points to two entries, so a bare "Moore" would be caught before any model runs.
+
+4.  **Run the model against the list.** The existing tag command in tagkit already does this: it gives the model the approved list, asks for a supporting phrase from the story, rejects any answer whose phrase is not in the story or whose name is not on the list, retries once, and sends the rest to a person. Names the model wants to add go to a separate queue of proposed entries. That queue is how the list grows, and nothing is added automatically. *What we know and do not know:* it has no batch mode, so a full archive would run live, one story at a time. A test with a stand-in model confirmed that its number-of-tags rule can be set to allow zero names. We have now run it with real models, and section -@sec-tags-4-6 reports how that went.
+
+5.  **Test it** (section -@sec-tags-4-7), then run a year, then the archive.
+
+**The pilot.** Before any bigger build, we ran a pilot on 32 stories: 22 from 2022, 8 from the July 2016 convention month, and 2 empty or very short pages. The starter list has 12 public figures and 32 places (Maryland's counties, Baltimore City, a few cities, Washington, D.C. and Ukraine). The prompt carries the "essential only" rules above, and it is allowed to return no tags. The pilot checks that the existing script runs this way, that every answer's supporting phrase is really in the story, and what the model proposes that is not on the list. It does not measure accuracy. We ran it on Dec. 10, 2026, and section -@sec-tags-4-6 reports what happened. Where we are: steps 2 to 4 above are done at small scale. Step 1 (matching places without a model) and a proper test are not.
+
+We would not change the instructor's script. The plan uses only a new vocabulary file, a new prompt file and a new settings file, so it stays standalone.
+
+## What the pilot showed {#sec-tags-4-6}
+
+We ran the 32-story pilot from section -@sec-tags-4-5 on Dec. 10, 2026. Haiku 5.5 tagged each story twice, and Sonnet 5.5 tagged each once, using the same prompt and the same starter list. We then read both models' tags side by side and judged whether each set was right. This was a smoke test, not a score. We had seen the answers; the 32 stories are a small random draw (22 from 2022, 8 from July 2016, 2 short pages), and these numbers do not describe the archive.
+
+|                                               |               |                |
+|:-----------------------|:-----------------------|:-----------------------|
+| **What we checked**                           | **Haiku 5.5** | **Sonnet 5.5** |
+| Stories where we judged the set of tags right | 23 of 32      | 24 of 32       |
+| Stories with no tags                          | 11            | 9              |
+| Average tags per story                        | 0.6           | 1.1            |
+| People tags and place tags                    | 15 and 5      | 21 and 13      |
+| Tags that were not on the approved list       | 0             | 0              |
+| Answers the script could not read             | 1             | 1              |
+| Stories sent to a person                      | 8             | 2              |
+| Names the model asked to add to the list      | 16            | 29             |
+
+The two models gave different tags on 10 of the 32 stories. On those 10, we preferred Sonnet on four, Haiku on three, and neither on three. On the 22 stories where they agreed, we judged both fine on 20 and neither on two.
+
+**What we learned.**
+
+- **The structure held.** No answer used a tag outside the list. The script checked every supporting phrase against the story, and it caught unreadable answers and sent them to a person.
+
+- **The main fault was too many people.** On a story about seafood worker visas, both models tagged two senators, and we judged that no person was essential because the story was about the industry. Sonnet also added a losing candidate and the outgoing governor to the story about Wes Moore's win, and the Senate President and House Speaker to a gas tax story. We preferred Haiku's shorter sets both times. The loosest part of our rule is the clause that says a person's own action can be the news. An official who announces something is not always essential to a story about the thing announced.
+
+- **Sonnet did better on places.** It tagged the county on candidate pages and on a book-banning story where Haiku tagged nothing. We want every candidate page to carry the county or city where the person is running. Both models missed Queen Anne's County on one such page, even though it is on the list.
+
+- **The starter list was too small, and the models showed where.** The names they asked to add included Hillary Clinton, Ben Carson, Mike Pence, Adnan Syed, Ketanji Brown Jackson and Harriet Tubman, and we wanted most of them. We also wanted a city (Beltsville) in place of its county, plus items that are organizations or things, such as the FBI and the currency. Those are outside this layer for now. In July 2016 the models tagged Trump in 3 of 8 convention stories, and Clinton could not be tagged because she was not on the list. We have not rerun with a larger list, so we cannot say how much of the July 2016 problem it fixes.
+
+- **Haiku disagreed with itself on borderline stories.** Its two runs differed on 6 of 32 stories (19%), and the script sent those to a person. We judged Haiku's answer wrong or incomplete on three of the six and fine on the other three, so the flag was worth having.
+
+**What it does not show.** We judged the results after seeing both answers, which favors the models. Only one of us did the judging, so there is no second opinion. The sample is small. Several "neither" verdicts come from gaps in our list, not from model mistakes. We did not retest after changing any rule. We couldn't see our account's billing, but a run this size costs cents, by our usual estimate.
+
+**What we would change before a second pilot.**
+
+1.  Tighten the person rule so that announcing or signing something does not by itself make an official essential.
+
+2.  Add a rule that a candidate's page gets the county or city where the person is running.
+
+3.  Grow the list from the models' own proposals, and add the more specific cities.
+
+4.  Run the new prompt on these 32 stories and on 32 fresh ones, and have a second person judge a sample so we can measure how much two people agree.
+
+5.  Try the two-stage or mixed approach from section -@sec-tags-4-2 on the same stories, and compare how many names each one misses and how many wrong names it adds.
+
+## How we would test it {#sec-tags-4-7}
+
+- **Set the bar from people, not from a round number.** In chapter -@sec-tags-3 we picked 90% without a benchmark and missed it, and the number told us little. This time two people label the same 20 stories first, and we measure how often they agree. That number is the realistic ceiling, and we set the tool's target against it before the model runs.
+
+- **Label blind and write the rules first** (section -@sec-tags-3-9, steps 4 and 5).
+
+- **Test the "essential" call itself.** The hardest decision isn't who is named, but who is essential. Both labelers mark, for each story, which names are essential, and the agreement between them on that call is part of the ceiling.
+
+- **Score people and places separately, and report two numbers for each:** how many of the model's names were right, and how many of the real names it found. Wrong names matter more than missed ones, so the bar for the first number should be higher.
+
+- **Test changes on stories you have not used.** Same lesson as chapter -@sec-tags-3.
+
+- **Read every disagreement,** and fix the rule or the list, not the one story.
+
+## What could go wrong {#sec-tags-4-8}
+
+- **The wrong person gets the story.** Two people share a surname, and a story about one is filed under the other. If the story is about a crime or a scandal, this is a serious error. That is why we prefer splitting to merging, and why a person reviews every low-confidence answer.
+
+- **The model invents or completes a name.** A first name that is not in the story, or a plausible person who is not in it at all. The check that the supporting phrase appears in the story catches the second, and the rule that the list resolves names catches the first.
+
+- **An index of names becomes a record of people.** Searching an archive by name makes old stories easy to find. For a private person named in an old arrest or court story, that can cause real harm. Rule 2 above is our first defense. A newsroom would also need a policy for requests to remove or update a name, and that decision belongs to an editor, not the tool.
+
+- **Titles and offices change.** Gov. Hogan became former Gov. Hogan, and Wes Moore went from candidate to governor. The list needs a person to keep it current, or old stories will be tagged with the wrong role.
+
+- **Being strict hides some coverage.** A person central to a story but not named in the headline may be left out, and a model that is unsure leaves a tag out. The "essential only" rule trades missed tags for cleaner ones on purpose. We would check how often it misses before we accept that trade.
+
+- **A list that never gets maintained.** The tool is only as good as its list. If nobody owns it, it drifts the way our archive's tags did.
+
+- **We may be wrong about the effort.** Our numbers below are guesses. The pilot ran quickly, but the people time below is still untested.
+
+## Time and cost {#sec-tags-4-9}
+
+These are estimates, not measurements, and they carry the same uncertainty as our category figures (section -@sec-tags-3-7).
+
+- **Model cost.** The names prompt would be shorter than the 71-category prompt, so we expect the cost to be similar or lower. By our earlier numbers that means roughly ten cents for a year on Haiku 5.5 in batch mode, and about a dollar for the whole archive. Because the existing tag command has no batch mode, a live run would cost more, perhaps half a dollar a year on Haiku. A Sonnet run would be an order of magnitude more.
+
+- **People's time is the real cost.** For one person we would guess roughly one long working day for a first pilot: a couple of hours to build the list and write the rules, a couple more to label a test sample, an hour to run it, and a few hours to read the disagreements and write up what we found. Keeping the list current afterward is a recurring job.
+
+## Expanding this later {#sec-tags-4-10}
+
+This chapter is a starting point. Expanding it means more specific rules and longer testing, and it would not change chapters -@sec-tags-1 to -@sec-tags-3, because the names layer is separate from the category tags.
+
+- **More specific rules.** Write worked examples from the pilot's misses, such as the seafood visa story and the gas tax story, so the person rule says when an official's announcement is not enough. Decide how to treat organizations and things like the FBI, which the pilot left out. Write the policy for private individuals (section -@sec-tags-4-8) before running at scale.
+
+- **Longer testing.** Run the revised prompt on the same 32 stories and on fresh ones, with two people judging so we can measure how much they agree. Then run a full year and score people and places separately (section -@sec-tags-4-7). Only after that, we would run the archive.
+
+- **A larger list and someone to keep it.** Grow the list from the models' proposals, add the more specific cities, and name an owner. Then compare the two-stage and mixed approaches from section -@sec-tags-4-2 against the list on the same stories.
