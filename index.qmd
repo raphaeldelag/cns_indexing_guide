@@ -73,4 +73,4 @@ This guide covers the first phase: digitally published stories from the newsroom
 
 ## Who made this
 
-Casey Glickman, Mark Myers and Raphael Romero Ruiz, for a course on AI in journalism at the University of Maryland. The code, prompts and saved model answers are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide).
+Casey Glickman, Zaka Hossain, Mark Myers and Raphael Romero Ruiz, for a course on AI in journalism at the University of Maryland. The code, prompts and saved model answers are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide).
