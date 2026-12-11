@@ -8,21 +8,21 @@ You don't need to be a programmer to start. Everything in this guide began in a 
 
 A language model reads the text you give it and writes the most likely response. It doesn't look things up unless it's given a tool to do so, and it doesn't know your newsroom's rules unless you write them down. A few things follow from that, and all of them showed up in our tests.
 
-**It copies faithfully, mistakes included.** When we asked Claude to copy each source's name exactly, it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. A tool built on an archive inherits the archive's errors unless you ask it to flag them.
+**It copies faithfully, mistakes included.** [When we asked Claude to copy each source's name exactly](sourcing.qmd#sec-sourcing-copying), it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. A tool built on an archive inherits the archive's errors unless you ask it to flag them.
 
-**It fills in what it can't see.** A local model asked to read a sign in a video frame got the big words right and made up the small line underneath. A transcription model wrote a source's name the way it sounded, "Siobhan Steven," every time. Neither one said it was unsure.
+**It fills in what it can't see.** [A local model asked to read a sign in a video frame](sourcing.qmd#sec-sourcing-frames) got the big words right and made up the small line underneath. [A transcription model wrote a source's name the way it sounded](sourcing.qmd#sec-sourcing-video), "Siobhan Steven," every time. Neither one said it was unsure.
 
-**It isn't consistent from run to run.** The same prompt on the same 35 stories found the same people twice but changed how it labeled 14 of them. Mark found that the same tagging prompt gave slightly different answers each time he ran it. One run is a sample, not a result.
+**It isn't consistent from run to run.** The same prompt on the same 35 stories found the same people twice but [changed how it labeled 14 of them](sourcing.qmd#sec-sourcing-consistency). [Mark found](tags-sorting.qmd#sec-tags-1-4) that the same tagging prompt gave slightly different answers each time he ran it. One run is a sample, not a result.
 
-**It only knows what's in the text.** Several of our hardest cases were stories whose real reporting lives in a video. The text summary says two people "weigh in," and only the video shows that one was interviewed and the other spoke at a press conference. If the evidence isn't in what you give the model, it can't find it.
+**It only knows what's in the text.** Several of our hardest cases were [stories whose real reporting lives in a video](sourcing.qmd#sec-sourcing-video). The text summary says two people "weigh in," and only the video shows that one was interviewed and the other spoke at a press conference. If the evidence isn't in what you give the model, it can't find it.
 
-**Some models think out loud before answering, and they can get stuck.** One local model spent minutes rechecking a single senator's title over and over and never answered. Knowing that this happens, and that you can cap how long a model is allowed to go, saves a lot of waiting.
+**Some models think out loud before answering, and they can get stuck.** [One local model](sourcing.qmd#sec-sourcing-local) spent minutes rechecking a single senator's title over and over and never answered. Knowing that this happens, and that you can cap how long a model is allowed to go, saves a lot of waiting.
 
 ## Write the rule before you look at the answers
 
-The single biggest improvement in any of our tests came from writing a definition into the prompt, not from switching models. When the sourcing prompt asked for "every person whose words the story uses," Claude listed 29 people we wouldn't count as sources. When we wrote our actual rule into the prompt, that only people CNS talked to directly count, the extras dropped to one.
+The single biggest improvement in any of our tests came from writing a definition into the prompt, not from switching models. When the sourcing prompt asked for "every person whose words the story uses," Claude listed 29 people we wouldn't count as sources. When we wrote our actual rule into the prompt, that only people CNS talked to directly count, [the extras dropped to one](sourcing.qmd#sec-sourcing-improved).
 
-The other two sections learned the same lesson in different ways. Casey's county count had no rule for a story that profiles candidates from three counties equally, so the model picked one. Her second prompt added a "multiple Maryland counties" category for ties. Mark labeled stories by hand before writing his tie-break rules, then made rule decisions that contradicted his own labels, so some of the model's "misses" were really his labels breaking his rules.
+The other two sections learned the same lesson in different ways. [Casey's county count](editors-tool.qmd#sec-geo-check) had no rule for a story that profiles candidates from three counties equally, so the model picked one. [Her second prompt](editors-tool.qmd#sec-geo-history) added a "multiple Maryland counties" category for ties. [Mark labeled stories by hand before writing his tie-break rules](tags-sorting.qmd#sec-tags-1-6), then made rule decisions that contradicted his own labels, so some of the model's "misses" were really his labels breaking his rules.
 
 The habit to build: before you run anything, write down in plain sentences what counts and what doesn't, including the edge cases you can already think of. Then label. Then run the model. If you change a rule, go back and fix the labels it affects.
 
@@ -30,11 +30,11 @@ The habit to build: before you run anything, write down in plain sentences what 
 
 You can't tell whether a tool works without something to check it against, and for most newsroom tasks nobody has built that yet. You have to.
 
-It's smaller than it sounds. Mark found that labeling 20 stories takes about 20 minutes. Raphael's sourcing key was 35 stories, 10 picked because they were tricky and 25 picked at random, and it was enough to show that the model caught nearly every source and to find exactly where it struggled.
+It's smaller than it sounds. [Mark found](tags-sorting.qmd#sec-tags-1-4) that labeling 20 stories takes about 20 minutes. [Raphael's sourcing key](sourcing.qmd#sec-sourcing-checking) was 35 stories, 10 picked because they were tricky and 25 picked at random, and it was enough to show that the model caught nearly every source and to find exactly where it struggled.
 
 A few things we'd do from the start:
 
-- **Label blind.** Decide your answer before you see the model's. Mark's numbers show how much seeing the model's answer first pulls you toward agreeing with it.
+- **Label blind.** Decide your answer before you see the model's. [Mark's numbers](tags-building.qmd#sec-tags-3-5) show how much seeing the model's answer first pulls you toward agreeing with it.
 - **Mix random stories with hard ones.** Random stories tell you how the tool does on a typical day. Hard ones, such as video summaries, quizzes and stories about several places, tell you where it breaks.
 - **Get a second person if you can.** Two editors won't always agree on where a story belongs. Knowing how often two people agree tells you how much agreement to expect from a model.
 - **Save the key with the date and your rules,** so you can rerun the same test after you change anything.
@@ -43,8 +43,8 @@ A few things we'd do from the start:
 
 Once you have rules, a lot of checking can be automatic, and that frees a person to look at the cases that need judgment.
 
-- **Ask for evidence you can verify.** Our sourcing prompt asks for the sentence where each person is named and the words that show CNS talked to them. Mark's tagger asks for a supporting phrase from the story. A script can then confirm that every quoted phrase is really in the story. This is how we caught a local model changing quote marks and another one dropping foreign characters into the middle of a quote.
-- **Use a closed list when you can.** Mark's tagger can only pick from a fixed set of categories, and anything else is rejected automatically. Casey's county list works the same way. An open-ended question invites the model to invent.
+- **Ask for evidence you can verify.** Our sourcing prompt asks for the sentence where each person is named and the words that show CNS talked to them. Mark's tagger asks for a supporting phrase from the story. A script can then confirm that every quoted phrase is really in the story. This is how we [caught a local model changing quote marks](sourcing.qmd#sec-sourcing-local) and another one dropping foreign characters into the middle of a quote.
+- **Use a closed list when you can.** [Mark's tagger](tags-building.qmd#sec-tags-3-1) can only pick from a fixed set of categories, and anything else is rejected automatically. Casey's county list works the same way. An open-ended question invites the model to invent.
 - **Ask for structured answers.** A spreadsheet or a fixed set of fields is much easier to check than a paragraph.
 - **Route doubt to a person.** Every tool in this guide marks what it's unsure about, whether through a confidence level, a flag or an "unable to determine" category. Those are the stories a person reads first.
 
@@ -54,7 +54,7 @@ A chat window is the right place to explore: try a prompt, read the answer, chan
 
 A short script that sends one story at a time through a model's API fixes that. It sends the same instructions every time, saves every answer and lets you rerun a test after any change. You don't have to write it from scratch. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide), and an AI model can help you adapt them.
 
-It also costs less than people expect. Our 35-story sourcing run through Claude's API cost about $1.10. Mark estimates that a full year of 469 stories through a smaller model in batch mode, which is slower but half price, cost about ten cents. The bigger cost is your time checking the results, and that's the part you shouldn't cut.
+It also costs less than people expect. [Our 35-story sourcing run through Claude's API](sourcing.qmd#sec-sourcing-improved) cost about $1.10. [Mark estimates](tags-building.qmd#sec-tags-3-7) that a full year of 469 stories through a smaller model in batch mode, which is slower but half price, cost about ten cents. The bigger cost is your time checking the results, and that's the part you shouldn't cut.
 
 Two practical rules: keep your API key in a settings file that never goes into a shared folder or a public repository, and save the raw answer from every run with its date and model name. Models change, and if you can't show what a model said on a given day, you can't defend a number built on it.
 
@@ -62,7 +62,7 @@ Two practical rules: keep your API key in a settings file that never goes into a
 
 Sending an archive to an outside company's model means that company holds your stories, and possibly your searches, for some period. Mark notes, for example, that batch requests are stored by the provider for 29 days. Published stories are already public, but a log of what a newsroom is searching for is not. Read the data policy for any service before you send it anything unpublished.
 
-The alternative is an open-weight model running on your own computer. We tried two on a Mac mini with 16 GB of memory. They worked, and nothing left the machine, but they were slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom can make that trade, but it should make it knowingly, after testing both on its own answer key.
+The alternative is an open-weight model running on your own computer. [We tried two](sourcing.qmd#sec-sourcing-local) on a Mac mini with 16 GB of memory. They worked, and nothing left the machine, but they were slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom can make that trade, but it should make it knowingly, after testing both on its own answer key.
 
 ## Keep a record of what you did
 

@@ -13,6 +13,9 @@ book:
   date: last-modified
   chapters:
     - index.qmd
+    - part: "Before you start"
+      chapters:
+        - training.qmd
     - part: "Sourcing"
       chapters:
         - sourcing-card.qmd
@@ -27,9 +30,8 @@ book:
         - tags-archive.qmd
         - tags-building.qmd
         - tags-names.qmd
-    - part: "What journalists need to know"
+    - part: "Looking ahead"
       chapters:
-        - training.qmd
         - future.qmd
 
 execute:

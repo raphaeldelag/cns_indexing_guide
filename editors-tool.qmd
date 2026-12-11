@@ -102,7 +102,7 @@ county_coverage_2026 |>
 
 ```
 
-### How to check it before you trust it
+### How to check it before you trust it {#sec-geo-check}
 
 To test the results, I reviewed a sample of articles classified using the most-mentioned location method. Of the 98 articles assigned this way, I cross-checked 10. Claude was accurate in 7 of the 10 cases (70%), based on my own categorization.
 
@@ -146,7 +146,7 @@ In "Grant fuels push to investigate Maryland's reform school for Black boys," no
 - Add county population to the spreadsheet so editors can compare coverage levels with population size.
 - Analyze authors' names to understand where individual journalists are reporting and how geographic beats are distributed.
 
-## Historical geographic coverage
+## Historical geographic coverage {#sec-geo-history}
 
 ### What it's for
 

@@ -40,7 +40,7 @@ I ran the prompt twice. The first time, I split the 122 articles into three batc
 - First run, all 122 articles in three batches: <https://claude.ai/share/36041bde-5004-4225-9e6d-afb875e16a46>
 - Second run, the 35 hand-checked articles in a new chat: <https://claude.ai/share/6ca6b1e3-f2bd-4ff6-bb36-994918673ba3>
 
-## How I checked Claude's work
+## How I checked Claude's work {#sec-sourcing-checking}
 
 To check its work, I went through 35 of the 122 articles myself and decided who counted as a source. Ten of those I picked because the sourcing was tricky, like short video summaries, and the other 25 were chosen at random. My line was that a source is someone CNS actually talked to, meaning they were interviewed or sent CNS a statement. People quoted from a debate, a press conference, a hearing or an ad don't count.
 
@@ -231,7 +231,7 @@ Claude listed `r nrow(extra_from_claude)` people I didn't count. Most of them we
 
 The other `r nrow(judgment_calls)` are judgment calls. Claude labeled them as interviewed, as giving a statement, as declining to comment or as unclear, but when I read those stories I didn't count them as people CNS talked to.
 
-## Claude copied the text exactly, mistakes included
+## Claude copied the text exactly, mistakes included {#sec-sourcing-copying}
 
 I also checked every name and first sentence in the second run against the article text, word for word.
 
@@ -266,7 +266,7 @@ That also means it copied the mistakes too. In a story about Flock cameras, Sen.
 
 Earlier I wrote that news writing is formulaic in the way it introduces sources. It turns out to be less formulaic than I gave it credit for. The first time a person is named, the story does not always give their full job title. Maryland women's basketball coach Brenda Frese is first referred to as "Her coach," because the story has just introduced her player, Oluchi Okananwa, a basketball star at the University of Maryland. Her full title does not come until later. Angela Alsobrooks is first listed under "Maryland Democratic Sens." because she is named alongside Chris Van Hollen. This is normal, and reporters write this way all the time since readers pick up who someone is from the surrounding sentences. The problem is that I told Claude to copy only the first reference, and it did exactly that. Someone building a source list by hand would read the whole story and write down "Maryland women's basketball coach."
 
-## Claude was not consistent between runs
+## Claude was not consistent between runs {#sec-sourcing-consistency}
 
 I saved Claude's labels from the first run for these 35 articles, so I could line up the same people across both runs and see whether it described them the same way.
 
@@ -325,7 +325,7 @@ Next time, I would write the definition of a source directly into the prompt: on
 
 Since Claude found no usable sources in almost a third of the 122 articles, mostly short video summaries, adding video transcripts to the archive would fill in a lot of missing names. And a reporter or editor would still need to review the list, especially the people Claude was unsure about, before anyone starts making calls.
 
-## Testing the prompt I would use next
+## Testing the prompt I would use next {#sec-sourcing-improved}
 
 This is the prompt with those changes written in. I kept the rest of it the same as the first one, so the changes are the only thing being tested.
 
@@ -487,7 +487,7 @@ It also did better on job titles. Brenda Frese is now "the university's women's 
 
 I've only run this version once, so I can't say yet whether its answers hold steady between runs the way the labels didn't. I'd still check the "said"-only sources and anything from a video summary by hand before anyone makes a call.
 
-## Adding the video's transcript
+## Adding the video's transcript {#sec-sourcing-video}
 
 The one source the improved prompt missed, Shvonne Stephen, is a person CNS interviewed on camera, and the story's text never says so. So I tried giving Claude what was said in the video too. The script below pulls the audio out of the video and transcribes it with Whisper, a free open model that runs on the same computer as the local models, then adds the transcript under the story's text.
 
@@ -520,7 +520,7 @@ The transcript also can't tell you who she was talking to. First-person quotes l
 
 Every time she's on screen, she's sitting down in an empty room and talking to someone just off camera, which is what a one-on-one interview looks like. There's no caption with her name, so seeing the video wouldn't have fixed "Siobhan Steven" in this case. But it's the piece of evidence the text and the transcript are both missing, and it's the same thing I was looking for when I watched the videos myself.
 
-### A local model can tell an interview from b-roll
+### A local model can tell an interview from b-roll {#sec-sourcing-frames}
 
 Gemma 4, one of the two local models we tested, can also read images, so we gave it the same twelve frames. This script pulls one frame every nine seconds and asks the model what kind of shot each one is, what words are on screen and who, if anyone, is talking. The prompt tells it to describe the scene and never to identify anyone from their face.
 
@@ -587,7 +587,7 @@ The script for the improved prompt is a first version of the part that talks to 
 
 Every job title would carry the date of the story it came from, and older titles could be flagged, since someone quoted in 2010 has likely moved on from that job. The archive itself already lays some of the groundwork. Roughly 4,000 of the stories, from 2016 to September 2025, were tagged by topic in an earlier AI pass, which could let a reporter pull sources for a single beat. That pass doesn't reach the fall 2026 stories I tested, so those would need to be tagged first. It also included a field for the people in each story, but it was left empty in every one of them, so in part this tool would be filling a gap that is already sitting in the archive.
 
-## Running it on models that never leave the computer
+## Running it on models that never leave the computer {#sec-sourcing-local}
 
 Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models through Ollama on a Mac mini with 16 GB of memory: Qwen 3.5 from Alibaba, with about 10 billion parameters, and Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time, which is how the full tool would work anyway.
 
