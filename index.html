@@ -215,7 +215,15 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#about-this-guide" id="toc-about-this-guide" class="nav-link active" data-scroll-target="#about-this-guide">About this guide</a></li>
+  <li><a href="#about-this-guide" id="toc-about-this-guide" class="nav-link active" data-scroll-target="#about-this-guide">About this guide</a>
+  <ul class="collapse">
+  <li><a href="#whats-in-the-guide" id="toc-whats-in-the-guide" class="nav-link" data-scroll-target="#whats-in-the-guide">What’s in the guide</a></li>
+  <li><a href="#how-to-read-a-chapter" id="toc-how-to-read-a-chapter" class="nav-link" data-scroll-target="#how-to-read-a-chapter">How to read a chapter</a></li>
+  <li><a href="#why-it-runs-on-the-newsrooms-own-computers" id="toc-why-it-runs-on-the-newsrooms-own-computers" class="nav-link" data-scroll-target="#why-it-runs-on-the-newsrooms-own-computers">Why it runs on the newsroom’s own computers</a></li>
+  <li><a href="#where-this-could-go-next" id="toc-where-this-could-go-next" class="nav-link" data-scroll-target="#where-this-could-go-next">Where this could go next</a></li>
+  <li><a href="#other-newsrooms-doing-this" id="toc-other-newsrooms-doing-this" class="nav-link" data-scroll-target="#other-newsrooms-doing-this">Other newsrooms doing this</a></li>
+  <li><a href="#who-made-this" id="toc-who-made-this" class="nav-link" data-scroll-target="#who-made-this">Who made this</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -259,17 +267,70 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="about-this-guide" class="level1 unnumbered">
 <h1 class="unnumbered">About this guide</h1>
-<p>This guide walks newsrooms through an AI tool for indexing and searching their own archives, and it shows the tests we ran to see whether the tool actually works. We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026.</p>
-<p>Each chapter covers one way a reporter or editor could use the tool, with the prompt we gave, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.</p>
-<p>The areas we tested are:</p>
+<p>Many newsrooms are sitting on years of their own reporting that they can barely search. This guide walks through an AI tool for indexing a newsroom’s own archive, so reporters and editors can find past sources, see where their coverage goes and keep their tags in order. It also shows the tests we ran to see whether the tool actually works.</p>
+<p>We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026. Each chapter shows the prompt we used, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.</p>
+<section id="whats-in-the-guide" class="level2">
+<h2 class="anchored" data-anchor-id="whats-in-the-guide">What’s in the guide</h2>
+<div class="grid">
+<section id="sourcing" class="level3 g-col-12 g-col-md-4 section-card">
+<h3 class="anchored" data-anchor-id="sourcing"><a href="./sourcing-card.html">Sourcing</a></h3>
+<p>Helping new reporters build a rolodex from people the newsroom has already talked to.</p>
+<p><strong>What we found:</strong> with our source rule written into the prompt, Claude found 62 of the 63 sources we counted by hand in 35 stories. Two free models running on a Mac mini found 59 and 51.</p>
+<p><em>Raphael Romero Ruiz</em></p>
+</section>
+<section id="editors-tool" class="level3 g-col-12 g-col-md-4 section-card">
+<h3 class="anchored" data-anchor-id="editors-tool"><a href="./editors-tool.html">Editor’s tool</a></h3>
+<p>Mapping where a newsroom’s coverage goes and which counties it misses.</p>
+<p><strong>What we found:</strong> Washington, D.C., Anne Arundel and Prince George’s got 62.2% of CNS’s 2026 stories, and nine Maryland counties got none.</p>
+<p><em>Casey Glickman</em></p>
+</section>
+<section id="tags" class="level3 g-col-12 g-col-md-4 section-card">
+<h3 class="anchored" data-anchor-id="tags"><a href="./tags-sorting.html">Tags</a></h3>
+<p>Sorting every story into a fixed list of categories so the archive is searchable by topic.</p>
+<p><strong>What we found:</strong> a full year, all 469 stories from 2022, ran in one batch in about 15 minutes. The model stayed inside the list and sent 17 doubtful stories to a person.</p>
+<p><em>Mark Myers</em></p>
+</section>
+</div>
+</section>
+<section id="how-to-read-a-chapter" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-read-a-chapter">How to read a chapter</h2>
+<p>Every section follows the same pattern, so you can skip to the part you need:</p>
 <ul>
-<li><strong>Sourcing (Raphael)</strong>, for new reporters to get in contact with sources who have been previously quoted in stories</li>
-<li><strong>Editor’s tool (Casey)</strong>, for examining where a newsroom’s coverage goes and finding the places it misses</li>
-<li><strong>Tags (Mark)</strong>, for adding new tags or optimizing existing ones so the tool can accurately categorize each article</li>
+<li><strong>What it’s for:</strong> the job the tool does and who it helps.</li>
+<li><strong>What to ask:</strong> the exact prompt, ready to copy.</li>
+<li><strong>What comes back:</strong> a real answer from our tests.</li>
+<li><strong>How to check it:</strong> what a person still has to verify before trusting the result.</li>
 </ul>
-<p>The Sourcing chapters are done. Each section is written by the person who ran those tests.</p>
+<p>The code that calls each model is shown in full, because the calls are a big part of what we’re teaching. None of it runs when the guide is built, so reading or rebuilding the guide never sends anything to a model. The chapter <a href="./sourcing-data.html">What the tool reads</a> lets you click through the archive itself, pick a story and see what the model looks for in it.</p>
+</section>
+<section id="why-it-runs-on-the-newsrooms-own-computers" class="level2">
+<h2 class="anchored" data-anchor-id="why-it-runs-on-the-newsrooms-own-computers">Why it runs on the newsroom’s own computers</h2>
+<p>We want the tool to run on a newsroom’s own machines, using open-weight models, so the archive never goes to an outside company where it could be exposed, for example by a subpoena. Using only published stories helps, but it doesn’t solve the problem on its own. Even if every story is public, the searches aren’t. A log of someone searching “councilmember X + contractor Y + 2019 zoning” shows what a newsroom is investigating before anything runs, and the same goes for a reporter’s notes and saved folders.</p>
+<p>So we tested both kinds of models. Claude, a frontier model, sets the bar, and two free models running on a Mac mini show how much of that a newsroom keeps when nothing leaves the building.</p>
+</section>
+<section id="where-this-could-go-next" class="level2">
+<h2 class="anchored" data-anchor-id="where-this-could-go-next">Where this could go next</h2>
+<p>This guide covers the first phase: digitally published stories from the newsroom’s own content management system. Two later phases would build on it.</p>
+<ul>
+<li><strong>Older print archives.</strong> Microfilm and back issues that outside vendors such as NewsBank or ProQuest have digitized.</li>
+<li><strong>Published images.</strong> Searching staff photos by describing what’s in them, the way the AP’s <a href="https://www.ap.org/media-center/press-releases/2023/millions-of-ap-images-and-video-now-available-on-single-platform-with-ai-powered-search/">NOMAD search tool</a> does. Two ground rules: no facial recognition, which protects protesters and bystanders, and wire or stock photos only where the license allows.</li>
+</ul>
+</section>
+<section id="other-newsrooms-doing-this" class="level2">
+<h2 class="anchored" data-anchor-id="other-newsrooms-doing-this">Other newsrooms doing this</h2>
+<ul>
+<li>The Philadelphia Inquirer built <a href="https://www.lenfestinstitute.org/?p=19656">“Dewey,”</a> an AI archive research assistant, betting that it could compress archive research from days to hours.</li>
+<li>The New York Times built <a href="https://www.niemanlab.org/?p=253932">“Morgue Bot”</a> to help reporters dig into its archive.</li>
+<li>The Independent uses an <a href="https://pressgazette.co.uk/press-gazette-events/ai-in-the-newsroom/">in-house agentic system</a> to search its 40-year archive.</li>
+<li>Smaller outlets may not have deep enough archives on their own. Some experts <a href="https://gijn.org/stories/newsrooms-using-ai-chatbots-leverage-reporting/">suggest</a> that future tools could link collaborative archives across independent newsrooms.</li>
+</ul>
+</section>
+<section id="who-made-this" class="level2">
+<h2 class="anchored" data-anchor-id="who-made-this">Who made this</h2>
+<p>Casey Glickman, Zaka Hossain, Mark Myers and Raphael Romero Ruiz, for a course on AI in journalism at the University of Maryland. The code, prompts and saved model answers are on <a href="https://github.com/raphaeldelag/cns_indexing_guide">GitHub</a>.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

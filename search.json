@@ -4,7 +4,67 @@
     "href": "index.html",
     "title": "Indexing the CNS Archive",
     "section": "",
-    "text": "About this guide\nThis guide walks newsrooms through an AI tool for indexing and searching their own archives, and it shows the tests we ran to see whether the tool actually works. We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026.\nEach chapter covers one way a reporter or editor could use the tool, with the prompt we gave, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.\nThe areas we tested are:\n\nSourcing (Raphael), for new reporters to get in contact with sources who have been previously quoted in stories\nEditor’s tool (Casey), for examining where a newsroom’s coverage goes and finding the places it misses\nTags (Mark), for adding new tags or optimizing existing ones so the tool can accurately categorize each article\n\nThe Sourcing chapters are done. Each section is written by the person who ran those tests.",
+    "text": "About this guide\nMany newsrooms are sitting on years of their own reporting that they can barely search. This guide walks through an AI tool for indexing a newsroom’s own archive, so reporters and editors can find past sources, see where their coverage goes and keep their tags in order. It also shows the tests we ran to see whether the tool actually works.\nWe ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026. Each chapter shows the prompt we used, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.",
+    "crumbs": [
+      "About this guide"
+    ]
+  },
+  {
+    "objectID": "index.html#whats-in-the-guide",
+    "href": "index.html#whats-in-the-guide",
+    "title": "Indexing the CNS Archive",
+    "section": "What’s in the guide",
+    "text": "What’s in the guide\n\n\nSourcing\nHelping new reporters build a rolodex from people the newsroom has already talked to.\nWhat we found: with our source rule written into the prompt, Claude found 62 of the 63 sources we counted by hand in 35 stories. Two free models running on a Mac mini found 59 and 51.\nRaphael Romero Ruiz\n\n\nEditor’s tool\nMapping where a newsroom’s coverage goes and which counties it misses.\nWhat we found: Washington, D.C., Anne Arundel and Prince George’s got 62.2% of CNS’s 2026 stories, and nine Maryland counties got none.\nCasey Glickman\n\n\nTags\nSorting every story into a fixed list of categories so the archive is searchable by topic.\nWhat we found: a full year, all 469 stories from 2022, ran in one batch in about 15 minutes. The model stayed inside the list and sent 17 doubtful stories to a person.\nMark Myers",
+    "crumbs": [
+      "About this guide"
+    ]
+  },
+  {
+    "objectID": "index.html#how-to-read-a-chapter",
+    "href": "index.html#how-to-read-a-chapter",
+    "title": "Indexing the CNS Archive",
+    "section": "How to read a chapter",
+    "text": "How to read a chapter\nEvery section follows the same pattern, so you can skip to the part you need:\n\nWhat it’s for: the job the tool does and who it helps.\nWhat to ask: the exact prompt, ready to copy.\nWhat comes back: a real answer from our tests.\nHow to check it: what a person still has to verify before trusting the result.\n\nThe code that calls each model is shown in full, because the calls are a big part of what we’re teaching. None of it runs when the guide is built, so reading or rebuilding the guide never sends anything to a model. The chapter What the tool reads lets you click through the archive itself, pick a story and see what the model looks for in it.",
+    "crumbs": [
+      "About this guide"
+    ]
+  },
+  {
+    "objectID": "index.html#why-it-runs-on-the-newsrooms-own-computers",
+    "href": "index.html#why-it-runs-on-the-newsrooms-own-computers",
+    "title": "Indexing the CNS Archive",
+    "section": "Why it runs on the newsroom’s own computers",
+    "text": "Why it runs on the newsroom’s own computers\nWe want the tool to run on a newsroom’s own machines, using open-weight models, so the archive never goes to an outside company where it could be exposed, for example by a subpoena. Using only published stories helps, but it doesn’t solve the problem on its own. Even if every story is public, the searches aren’t. A log of someone searching “councilmember X + contractor Y + 2019 zoning” shows what a newsroom is investigating before anything runs, and the same goes for a reporter’s notes and saved folders.\nSo we tested both kinds of models. Claude, a frontier model, sets the bar, and two free models running on a Mac mini show how much of that a newsroom keeps when nothing leaves the building.",
+    "crumbs": [
+      "About this guide"
+    ]
+  },
+  {
+    "objectID": "index.html#where-this-could-go-next",
+    "href": "index.html#where-this-could-go-next",
+    "title": "Indexing the CNS Archive",
+    "section": "Where this could go next",
+    "text": "Where this could go next\nThis guide covers the first phase: digitally published stories from the newsroom’s own content management system. Two later phases would build on it.\n\nOlder print archives. Microfilm and back issues that outside vendors such as NewsBank or ProQuest have digitized.\nPublished images. Searching staff photos by describing what’s in them, the way the AP’s NOMAD search tool does. Two ground rules: no facial recognition, which protects protesters and bystanders, and wire or stock photos only where the license allows.",
+    "crumbs": [
+      "About this guide"
+    ]
+  },
+  {
+    "objectID": "index.html#other-newsrooms-doing-this",
+    "href": "index.html#other-newsrooms-doing-this",
+    "title": "Indexing the CNS Archive",
+    "section": "Other newsrooms doing this",
+    "text": "Other newsrooms doing this\n\nThe Philadelphia Inquirer built “Dewey,” an AI archive research assistant, betting that it could compress archive research from days to hours.\nThe New York Times built “Morgue Bot” to help reporters dig into its archive.\nThe Independent uses an in-house agentic system to search its 40-year archive.\nSmaller outlets may not have deep enough archives on their own. Some experts suggest that future tools could link collaborative archives across independent newsrooms.",
+    "crumbs": [
+      "About this guide"
+    ]
+  },
+  {
+    "objectID": "index.html#who-made-this",
+    "href": "index.html#who-made-this",
+    "title": "Indexing the CNS Archive",
+    "section": "Who made this",
+    "text": "Who made this\nCasey Glickman, Zaka Hossain, Mark Myers and Raphael Romero Ruiz, for a course on AI in journalism at the University of Maryland. The code, prompts and saved model answers are on GitHub.",
     "crumbs": [
       "About this guide"
     ]

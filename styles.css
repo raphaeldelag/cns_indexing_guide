@@ -10,3 +10,7 @@ mark[title] { cursor: help; }
 .annotated-story { border: 1px solid #ddd; border-radius: 6px; padding: 1rem 1.25rem; margin: 0.75rem 0 1.25rem; background: #fff; line-height: 1.7; }
 .annotated-story h3 { margin-top: 0; }
 .story-meta { color: #666; font-size: 0.9rem; }
+
+/* Section cards on the landing page */
+.section-card { border: 1px solid #ddd; border-radius: 6px; padding: 0.9rem 1rem; background: #fafafa; }
+.section-card h3 { margin-top: 0; }
