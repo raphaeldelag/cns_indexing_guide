@@ -1,13 +1,76 @@
 # About this guide {.unnumbered}
 
-This guide walks newsrooms through an AI tool for indexing and searching their own archives, and it shows the tests we ran to see whether the tool actually works. We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026.
+Many newsrooms are sitting on years of their own reporting that they can barely search. This guide walks through an AI tool for indexing a newsroom's own archive, so reporters and editors can find past sources, see where their coverage goes and keep their tags in order. It also shows the tests we ran to see whether the tool actually works.
 
-Each chapter covers one way a reporter or editor could use the tool, with the prompt we gave, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.
+We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026. Each chapter shows the prompt we used, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.
 
-The areas we tested are:
+## What's in the guide
 
-- **Sourcing (Raphael)**, for new reporters to get in contact with sources who have been previously quoted in stories
-- **Editor's tool (Casey)**, for examining where a newsroom's coverage goes and finding the places it misses
-- **Tags (Mark)**, for adding new tags or optimizing existing ones so the tool can accurately categorize each article
+::: {.grid}
 
-The Sourcing chapters are done. Each section is written by the person who ran those tests.
+::: {.g-col-12 .g-col-md-4 .section-card}
+### [Sourcing](sourcing-card.qmd)
+
+Helping new reporters build a rolodex from people the newsroom has already talked to.
+
+**What we found:** with our source rule written into the prompt, Claude found 62 of the 63 sources we counted by hand in 35 stories. Two free models running on a Mac mini found 59 and 51.
+
+*Raphael Romero Ruiz*
+:::
+
+::: {.g-col-12 .g-col-md-4 .section-card}
+### [Editor's tool](editors-tool.qmd)
+
+Mapping where a newsroom's coverage goes and which counties it misses.
+
+**What we found:** Washington, D.C., Anne Arundel and Prince George's got 62.2% of CNS's 2026 stories, and nine Maryland counties got none.
+
+*Casey Glickman*
+:::
+
+::: {.g-col-12 .g-col-md-4 .section-card}
+### [Tags](tags-sorting.qmd)
+
+Sorting every story into a fixed list of categories so the archive is searchable by topic.
+
+**What we found:** a full year, all 469 stories from 2022, ran in one batch in about 15 minutes. The model stayed inside the list and sent 17 doubtful stories to a person.
+
+*Mark Myers*
+:::
+
+:::
+
+## How to read a chapter
+
+Every section follows the same pattern, so you can skip to the part you need:
+
+- **What it's for:** the job the tool does and who it helps.
+- **What to ask:** the exact prompt, ready to copy.
+- **What comes back:** a real answer from our tests.
+- **How to check it:** what a person still has to verify before trusting the result.
+
+The code that calls each model is shown in full, because the calls are a big part of what we're teaching. None of it runs when the guide is built, so reading or rebuilding the guide never sends anything to a model. The chapter [What the tool reads](sourcing-data.qmd) lets you click through the archive itself, pick a story and see what the model looks for in it.
+
+## Why it runs on the newsroom's own computers
+
+We want the tool to run on a newsroom's own machines, using open-weight models, so the archive never goes to an outside company where it could be exposed, for example by a subpoena. Using only published stories helps, but it doesn't solve the problem on its own. Even if every story is public, the searches aren't. A log of someone searching "councilmember X + contractor Y + 2019 zoning" shows what a newsroom is investigating before anything runs, and the same goes for a reporter's notes and saved folders.
+
+So we tested both kinds of models. Claude, a frontier model, sets the bar, and two free models running on a Mac mini show how much of that a newsroom keeps when nothing leaves the building.
+
+## Where this could go next
+
+This guide covers the first phase: digitally published stories from the newsroom's own content management system. Two later phases would build on it.
+
+- **Older print archives.** Microfilm and back issues that outside vendors such as NewsBank or ProQuest have digitized.
+- **Published images.** Searching staff photos by describing what's in them, the way the AP's [NOMAD search tool](https://www.ap.org/media-center/press-releases/2023/millions-of-ap-images-and-video-now-available-on-single-platform-with-ai-powered-search/) does. Two ground rules: no facial recognition, which protects protesters and bystanders, and wire or stock photos only where the license allows.
+
+## Other newsrooms doing this
+
+- The Philadelphia Inquirer built ["Dewey,"](https://www.lenfestinstitute.org/?p=19656) an AI archive research assistant, betting that it could compress archive research from days to hours.
+- The New York Times built ["Morgue Bot"](https://www.niemanlab.org/?p=253932) to help reporters dig into its archive.
+- The Independent uses an [in-house agentic system](https://pressgazette.co.uk/press-gazette-events/ai-in-the-newsroom/) to search its 40-year archive.
+- Smaller outlets may not have deep enough archives on their own. Some experts [suggest](https://gijn.org/stories/newsrooms-using-ai-chatbots-leverage-reporting/) that future tools could link collaborative archives across independent newsrooms.
+
+## Who made this
+
+Casey Glickman, Mark Myers and Raphael Romero Ruiz, for a course on AI in journalism at the University of Maryland. The code, prompts and saved model answers are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide).
