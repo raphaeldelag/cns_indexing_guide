@@ -27,6 +27,10 @@ book:
         - tags-archive.qmd
         - tags-building.qmd
         - tags-names.qmd
+    - part: "What journalists need to know"
+      chapters:
+        - training.qmd
+        - future.qmd
 
 execute:
   freeze: auto
