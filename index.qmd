@@ -11,7 +11,7 @@ If you're new to using AI for this kind of work, start with [Becoming a good use
 ::: {.grid}
 
 ::: {.g-col-12 .g-col-md-4 .section-card}
-### [Sourcing](sourcing-card.qmd)
+### [Sourcing](sourcing.qmd)
 
 Helping new reporters build a rolodex from people the newsroom has already talked to.
 

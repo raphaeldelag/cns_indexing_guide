@@ -103,7 +103,17 @@ The flags caught a typo in a senator's state, "N..J.," even though it showed up 
 
 **Check the job titles and dates.** A title is only as current as the story it came from, and someone quoted years ago may have moved on. The improved prompt got the titles our first prompt missed: Brenda Frese is now "the university's women's basketball coach" instead of "Her coach."
 
+**Treat anything the model wasn't sure about as a lead, not a source.** That includes people it marks unclear or possible match, and sources from very short stories.
+
 **Don't trust the text alone for video stories.** Short summaries of video stories often hide the interview, which is covered under [When the reporting is in the video](#sec-sourcing-video).
+
+## Things to try
+
+- Narrow it to one beat or one stretch of time, like every person the newsroom interviewed about the General Assembly last session.
+- Ask which sources the newsroom has talked to most often, or which ones haven't been quoted in a few years and might have a new job by now.
+- Sort the list into people who work for the government and people who work for advocacy groups.
+- Run the same prompt twice in two new chats and compare the lists. Anyone who shows up in one and not the other is worth a second look.
+- Add transcripts for video stories, the way we did for one story below, and see who turns up.
 
 ## Problems we ran into, and how to avoid them {#sec-sourcing-problems}
 

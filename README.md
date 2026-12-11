@@ -8,7 +8,7 @@ By Casey Glickman, Zaka Hossain, Mark Myers and Raphael Romero Ruiz.
 
 ## What's here
 
-- `index.qmd` and the chapter files (`sourcing-card.qmd`, `sourcing-data.qmd`, `sourcing.qmd`) are the guide itself, written in Quarto. Each team member's area gets its own chapters.
+- `index.qmd` and the chapter files are the guide itself, written in Quarto. Each team member's area gets its own chapters.
 - `prompts/` has the prompts and the answer format the scripts send to the models.
 - `scripts/` has the code that calls the models. None of it runs when the guide is built, so building it never sends anything anywhere.
   - `run_improved_prompt.R` sends stories to Claude through its API.

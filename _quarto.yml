@@ -18,7 +18,6 @@ book:
         - training.qmd
     - part: "Sourcing"
       chapters:
-        - sourcing-card.qmd
         - sourcing-data.qmd
         - sourcing.qmd
     - part: "Editor's tool"
