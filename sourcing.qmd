@@ -33,7 +33,7 @@ We tested all of this on Capital News Service stories, so the examples below com
 
 ## What to ask {#sec-sourcing-ask}
 
-Before writing a prompt, decide who counts as a source. That sounds obvious, but it was the biggest lesson of this whole test. My line is that a source is someone the newsroom actually talked to: they were interviewed, they sent a statement or they answered questions the newsroom sent them, like a candidate survey. People quoted from a debate, a press conference, a hearing, an ad or another outlet don't count, because a new reporter can't call them up and say "you talked to us before."
+Before writing a prompt, decide who counts as a source. I didn't settle on this until I'd gone through the articles myself, and it changed the results more than anything else I tried. My line is that a source is someone the newsroom actually talked to: they were interviewed, they sent a statement or they answered questions the newsroom sent them, like a candidate survey. People quoted from a debate, a press conference, a hearing, an ad or another outlet don't count, because a new reporter can't call them up and say "you talked to us before."
 
 This is the prompt that worked best in our tests. It's written for CNS, so swap in your newsroom's name and the number of stories you're sending.
 
@@ -42,7 +42,7 @@ This is the prompt that worked best in our tests. It's written for CNS, so swap 
 A few choices in that prompt do most of the work:
 
 - **The rule is written in.** Without it, the model lists everyone quoted, and most of the extras are people from public events.
-- **It asks for the story's own words, not a label.** Instead of picking "interviewed" or "gave a statement," the model copies the phrase that shows how the newsroom reached the person, like "told Capital News Service." Labels drift from run to run. The story's words don't.
+- **It asks for the story's own words, not a label.** Instead of picking "interviewed" or "gave a statement," the model copies the phrase that shows how the newsroom reached the person, like "told Capital News Service." The labels changed between runs. The story's words stay the same, so copying them should give steadier answers.
 - **It asks for the most complete job title anywhere in the story,** not the first reference, which is often something like "Her coach."
 - **It asks the model to flag typos and names spelled two ways** instead of copying them silently.
 
@@ -67,7 +67,7 @@ It also explains how it decided who counted:
 
 On the 35 stories I checked by hand, this prompt found `r nrow(improved_matches)` of my `r nrow(hand_coded_sources)` sources and listed only `r if (nrow(improved_extras) == 1) "one person" else paste(nrow(improved_extras), "people")` I didn't count. It put `r nrow(latest_api_answer$left_out)` other people in a separate left-out list with a reason for each, which is where the debate and press conference quotes went.
 
-The evidence column is what makes the list usable. It sorts every source by how strong the case is that the newsroom actually talked to them:
+The evidence column sorts every source by how strong the case is that the newsroom actually talked to them:
 
 ```{r}
 #| echo: false
@@ -81,7 +81,7 @@ A reporter could start with the `r sum(improved_evidence$evidence_kind == "story
 
 ## How to check it before you trust it
 
-The model is good at this, but a source list goes straight into a reporter's phone, so it's worth checking before anyone makes a call.
+The model is good at this. But a reporter is going to call these people, so it's worth checking the list first.
 
 **Check every quote against the story.** Because the prompt asks for copied sentences, a script can confirm each one is really in the story. In our run, `r sum(improved_text_check$evidence_in_article)` of the `r nrow(improved_text_check)` evidence quotes were word for word. The one that wasn't, for Chris Van Hollen, strings together two real phrases from the story instead of copying a full sentence.
 
@@ -205,7 +205,7 @@ frame_descriptions
 
 ```
 
-Gemma called `r sum(frame_descriptions$shot_type == "sit-down interview")` of the `r nrow(frame_descriptions)` frames a sit-down interview and said each time that the person was talking to someone just off camera, and it called the rest b-roll. That matches the frames above. It read the big words on the Food Project's signs correctly and found no name caption, which is right. But on one sign it made up the small line of text at the bottom, writing "COMMUNITY GARDEN EDUCATION VOLUNTEER SOLUTIONS" for what looks like "Identifying needs, creating solutions." A model that can't quite read something will sometimes fill it in, so on-screen text still needs a person to check it. Each frame took it about 25 seconds on the Mac mini. For a story like this one, that's the missing piece. The transcript says what she said, and the frames show she said it to a reporter.
+Gemma called `r sum(frame_descriptions$shot_type == "sit-down interview")` of the `r nrow(frame_descriptions)` frames a sit-down interview and said each time that the person was talking to someone just off camera, and it called the rest b-roll. That matches the frames above. It read the big words on the Food Project's signs correctly and found no name caption, which is right. But on one sign it made up the small line of text at the bottom, writing "COMMUNITY GARDEN EDUCATION VOLUNTEER SOLUTIONS" for what looks like "Identifying needs, creating solutions." A model that can't quite read something will sometimes fill it in, so on-screen text still needs a person to check it. Each frame took it about 25 seconds on the Mac mini. For this story, the frames supplied what the transcript couldn't: that she was talking to a reporter.
 
 ### Claude, with the transcript
 
@@ -222,7 +222,7 @@ transcript_test_answer$sources |>
 
 With the transcript, Claude found her. It used the spelling from the story, flagged "Siobhan Steven" as a likely transcription error that someone should confirm, and left the CNS reporter who signs off the video off the list. It also said plainly that the interview is inferred from the video's format, since nothing in the text says "told CNS."
 
-The college sports story didn't work the same way. The only matching video on CNS's YouTube channel is a different, later explainer where a narrator talks about Oluchi Okananwa and Brenda Frese and neither of them speaks, not the interview I watched on the story's page. That's its own lesson. A transcript only helps if it's the right video, and a narrator describing someone doesn't make them a source.
+The college sports story didn't work the same way. The only matching video on CNS's YouTube channel is a different, later explainer where a narrator talks about Oluchi Okananwa and Brenda Frese and neither of them speaks, not the interview I watched on the story's page. So a transcript only helps when it's the video the story came from, and in this case it wasn't.
 
 ## Running it without sending stories out {#sec-sourcing-local}
 
@@ -269,7 +269,7 @@ local_text_check |>
 
 The bigger differences were time and how carefully each model copied. Qwen thinks before it answers, and it took `r local_timing |> filter(model == "qwen3.5:9b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes for the 35 stories, most of it spent thinking. Gemma got stuck thinking in circles. With thinking on, it never answered the first story, and on a test of the second it rechecked one senator's title over and over, misspelling her name as "Alsobroocs" while it did, so we ran it with thinking turned off. Its answers took `r local_timing |> filter(model == "gemma4:12b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes, or `r gemma_minutes_with_retries` counting the times it got stuck and had to be asked again. Those stuck answers are why the script now caps how much a model can write and asks again when it hits the cap. Claude did all 35 stories in one request.
 
-Claude copied every first sentence word for word. Qwen did that for `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "qwen3.5:9b")`, and `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "same words, quote marks changed")` more have the same words with the double quote marks swapped for single ones. That's small, but a search for the exact quote would miss them. Gemma copied `r sum(local_text_check$model == "gemma4:12b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "gemma4:12b")` word for word, and one of the others has Arabic characters dropped into the middle of a quote, "an emergingيرة technology," the kind of glitch nobody would catch without checking. Every link was right in the full runs, though on an early test Qwen dropped a word from one story's link.
+Claude copied every first sentence word for word. Qwen did that for `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "qwen3.5:9b")`, and `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "same words, quote marks changed")` more have the same words with the double quote marks swapped for single ones. That's small, but a search for the exact quote would miss them. Gemma copied `r sum(local_text_check$model == "gemma4:12b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "gemma4:12b")` word for word, and one of the others has Arabic characters dropped into the middle of a quote, "an emergingيرة technology." Every link was right in the full runs, though on an early test Qwen dropped a word from one story's link.
 
 If I were setting this up for CNS on its own computers, I'd use Qwen for a first pass with these checks built in: the cap and retries for stuck answers and the word-for-word check on every quote. I'd still want a person to look at anything the model wasn't sure about, and to watch the video for any story that's mostly a video summary.
 
