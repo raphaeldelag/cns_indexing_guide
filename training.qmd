@@ -82,9 +82,23 @@ If you're new to this, here's an order that would have saved us time:
 
 ## Places to keep learning
 
-- [Quarto](https://quarto.org), the free tool we used to build this guide, which mixes writing with code and charts.
-- [Ollama](https://ollama.com), which runs open-weight models on your own computer.
-- [whisper.cpp](https://github.com/ggml-org/whisper.cpp), a local version of the Whisper transcription model we used on CNS videos.
-- [Google Pinpoint](https://journaliststudio.google.com/pinpoint/), a free research tool for journalists that Casey compared against Claude.
-- [Anthropic's documentation](https://platform.claude.com/docs), for anyone ready to move from the chat window to the API.
-- The newsroom projects listed on our [landing page](index.qmd), which show what larger newsrooms have already built.
+These are the tools and reading that helped us most, grouped by what you'd use them for.
+
+**Trying AI on documents without writing code**
+
+- [Google Pinpoint](https://journaliststudio.google.com/pinpoint/) is a free research tool for journalists. You upload documents and search or ask questions across them. Casey checked one of Claude's county calls against it.
+
+**Running models on your own computer**
+
+- [Ollama](https://ollama.com) runs open-weight models on a laptop or desktop, so stories never leave the machine. It's what we used for the two local models in this guide.
+- [whisper.cpp](https://github.com/ggml-org/whisper.cpp) transcribes audio and video on your own computer. We used it on a CNS video, and it's a good first step for any newsroom with a video archive.
+
+**Moving from the chat window to a script**
+
+- [Anthropic's documentation](https://platform.claude.com/docs) explains how to send prompts through the API, which is what our sourcing script does.
+- [Our scripts on GitHub](https://github.com/raphaeldelag/cns_indexing_guide) can be copied and adapted. An AI model can help you change them for your own archive.
+
+**Seeing how others work**
+
+- [Simon Willison's blog](https://simonwillison.net/) is one of the most practical places to follow how these tools change. He also shares the prompts he uses on his own writing.
+- The newsroom projects on our [landing page](index.qmd) show what larger newsrooms have already built for their archives.
