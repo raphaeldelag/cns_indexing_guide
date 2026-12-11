@@ -1,5 +1,13 @@
 # Building a source rolodex from past coverage
 
+```{r}
+#| include: false
+
+# Every number in this chapter comes from this script, which scores the saved runs against my hand count. It's shown in full at the end of the chapter.
+source("scripts/score_sourcing.R")
+
+```
+
 Having a healthy source rolodex is one of the most important facets of a reporter's work. Without good sourcing there really is no journalism. Emerging reporters typically start from scratch or inherit some names, phone numbers and email addresses from mentors or team members covering the same desk.
 
 But not every reporter is so lucky. A reporter "owns" their own sources, meaning that when a particularly well-sourced journalist leaves a news organization, they take their sources with them.
@@ -8,486 +16,137 @@ This practice is not inherently wrong. But it does leave new reporters, especial
 
 A good editor will help that reporter develop sources by looking at past coverage. That process is usually time consuming and not uniform, which creates blind spots and opportunities for solid sources to be lost to paywalls and SEO-heavy search results that potentially hide stories with richer sourcing. This is exactly the kind of problem we would aim to tackle with our indexing.
 
+## What it's for
+
 In part, we are looking to create a tool that helps reporters mine through past coverage for the names (and if the news writing is any good, job titles) of people the newsroom has talked to, so a reporter can begin building their own source rolodex.
 
 The operation is roughly as follows. We provide an archive of news material, which at the moment mostly looks like text articles, and a model identifies all of the sources interviewed in each story. The model captures the full name of each person and the descriptor for what they do. This is usually the first reference to a source in the story. Luckily news writing is formulaic in that way. That is repeated over and over again across the entire archive until a master source list is created.
 
-For a reporter new to the politics beat, sample prompts we would give our AI tool might include:
+Once that list exists, a reporter new to the politics beat could ask things like:
 
-- List every person CNS interviewed about the General Assembly in the past year, with their job title.
-- Which sources has CNS talked to most often?
+- List every person the newsroom interviewed about the General Assembly in the past year, with their job title.
+- Which sources has the newsroom talked to most often?
 - Which sources work for the government and which work for advocacy groups?
 - Which sources have not been quoted in a few years and might have a new job by now?
 
-## The prompt I gave Claude
+We tested all of this on Capital News Service stories, so the examples below come from CNS. The same steps work on any newsroom's archive.
 
-I tested this on the 122 most recent posts in the CNS archive, which run from Sept. 10 to Nov. 3, 2026. This is the prompt I gave Claude in a regular chat.
+## What to ask {#sec-sourcing-ask}
 
-> I'd like you to do some indexing work with this file of CNS articles. I want to build a source list that a new reporter could use to contact people CNS has talked to before. Please read each article, not just search for keywords, and list every person whose words or information the story uses.
->
-> That includes people who are quoted, paraphrased or who told the reporter something. For each person, give me:
->
-> 1. Their full name, spelled the way the article first names them
-> 2. Their job title or description from the first time they're named, copied exactly. If there isn't one, leave the cell blank. Don't add anything that isn't in the article.
-> 3. How they show up in the story: interviewed by CNS, spoke at a public event or hearing, gave a statement, quoted from a document or another news outlet, or declined to comment
-> 4. The sentence where they're first named, copied exactly
-> 5. The article number, headline, date and link.
->
-> Leave out people who are only mentioned, CNS reporters and anonymous sources. After the table, list the people you left out because they were only mentioned. Also list any articles with no sources. If the same name shows up in more than one article, only combine them if it's clearly the same person. Keep the job title and date from each article. If you're not sure, list them separately and mark them "possible match." Put the results in a spreadsheet. Then tell me how you decided who counted as a source and how you did the work. Start with articles 1 through 40 and stop. I'll ask you to continue.
+Before writing a prompt, decide who counts as a source. That sounds obvious, but it was the biggest lesson of this whole test. My line is that a source is someone the newsroom actually talked to: they were interviewed, they sent a statement or they answered questions the newsroom sent them, like a candidate survey. People quoted from a debate, a press conference, a hearing, an ad or another outlet don't count, because a new reporter can't call them up and say "you talked to us before."
 
-I ran the prompt twice. The first time, I split the 122 articles into three batches as a precaution, in case Claude's answer got too long. The second time, in a new chat, I gave it just the 35 articles I'd checked by hand, all at once. It handled those in one go without a problem, so the batches may not have been necessary.
-
-- First run, all 122 articles in three batches: <https://claude.ai/share/36041bde-5004-4225-9e6d-afb875e16a46>
-- Second run, the 35 hand-checked articles in a new chat: <https://claude.ai/share/6ca6b1e3-f2bd-4ff6-bb36-994918673ba3>
-
-## How I checked Claude's work {#sec-sourcing-checking}
-
-To check its work, I went through 35 of the 122 articles myself and decided who counted as a source. Ten of those I picked because the sourcing was tricky, like short video summaries, and the other 25 were chosen at random. My line was that a source is someone CNS actually talked to, meaning they were interviewed or sent CNS a statement. People quoted from a debate, a press conference, a hearing or an ad don't count.
-
-Below I line up my list against Claude's second run, person by person. The code reruns every time this guide is built, so the numbers come straight from the two spreadsheets and not from me retyping them.
-
-## Load Libraries
-
-```{r}
-
-library(tidyverse)
-library(readxl)
-
-```
-
-## My answer key has 63 sources across 35 articles
-
-```{r}
-
-# CHUNK 1: my hand-coded sources and the 35 articles they come from
-original_hand_coded_sources <- read_excel("data/cns_handcode_sheet.xlsx", sheet = "Sources") |>
-  rename(
-    article = `Article number`,
-    name = `Full name`,
-    title = `Job title or description (exact)`,
-    how = `How they show up`,
-    sentence = `First sentence they're named (exact)`
-  )
-
-# Sources I added after going back to a video, with the reason for each, kept separate so the original key stays as I first coded it
-hand_code_corrections <- read_csv("data/hand_code_corrections.csv", show_col_types = FALSE)
-
-hand_code_corrections
-
-hand_coded_sources <- original_hand_coded_sources |>
-  bind_rows(hand_code_corrections |> select(article, name, title, how, sentence))
-
-hand_coded_articles <- read_excel("data/cns_handcode_sheet.xlsx", sheet = "Articles")
-
-# CHUNK 2: the second run's spreadsheet, renamed to match
-second_run_sources <- read_excel("data/claude_35_article_run.xlsx", sheet = "Sources") |>
-  rename(
-    article = `Article #`,
-    name = `Full name (as first named)`,
-    title = `Title / description at first naming (exact)`,
-    how = `How they appear`,
-    sentence = `Sentence where first named (exact)`
-  )
-
-```
-
-I hand-coded `r nrow(original_hand_coded_sources)` sources across `r nrow(hand_coded_articles)` articles. I added one more later, Oluchi Okananwa, after watching the CNS video her story summarizes, which brings the key to `r nrow(hand_coded_sources)`. Claude's second run listed `r nrow(second_run_sources)` people for those same articles.
-
-## Names had to be cleaned up before the lists could be compared
-
-The two spreadsheets don't always write a name the same way, sometimes it's as small as a curly apostrophe versus a straight one. So I count a person as found when the same article has the same name, or if that fails, the same last name. Claude also worded its labels for how someone showed up a little differently than I did, so I sorted both into the same handful of groups before comparing them.
-
-```{r}
-
-# CHUNK 3: helpers for cleaning names and grouping the "how" labels
-clean_text <- function(text) {
-  text |>
-    str_replace_all("[‘’]", "'") |>
-    str_replace_all("[“”]", '"') |>
-    str_squish() |>
-    replace_na("")
-}
-
-# Anything after a comma is a title, like "Sen. Chris Van Hollen, D-Md.", so it comes off before taking the last word
-last_name <- function(name) {
-  name |>
-    clean_text() |>
-    str_remove(",.*$") |>
-    str_to_lower() |>
-    str_remove_all("[^a-z\\- ]") |>
-    word(-1)
-}
-
-# The order matters here: a label like "Interviewed by CNS; Spoke at public event" counts as interviewed
-how_group <- function(label) {
-  label <- str_to_lower(clean_text(label))
-  case_when(
-    str_detect(label, "declin") ~ "declined",
-    str_detect(label, "interview") ~ "interviewed",
-    str_detect(label, "event|hearing") ~ "event or hearing",
-    str_detect(label, "statement") ~ "statement",
-    str_detect(label, "document|outlet") ~ "document or outlet",
-    label == "" ~ "(blank)",
-    TRUE ~ label
-  )
-}
-
-```
-
-```{r}
-
-# CHUNK 4: give every row an id so each of Claude's rows gets used only once
-hand_coded_people <- hand_coded_sources |>
-  mutate(
-    hand_id = row_number(),
-    clean_name = str_to_lower(clean_text(name)),
-    last = last_name(name)
-  )
-
-second_run_people <- second_run_sources |>
-  mutate(
-    claude_id = row_number(),
-    clean_name = str_to_lower(clean_text(name)),
-    last = last_name(name)
-  )
-
-# CHUNK 5: match a Claude list to my key, first on full name within the same article, then on last name for whoever is left
-match_to_my_key <- function(claude_people) {
-  exact_name_matches <- hand_coded_people |>
-    inner_join(
-      claude_people |> select(article, clean_name, claude_id),
-      by = c("article", "clean_name")
-    ) |>
-    distinct(hand_id, .keep_all = TRUE) |>
-    mutate(matched_on = "full name")
-
-  last_name_matches <- hand_coded_people |>
-    filter(!hand_id %in% exact_name_matches$hand_id) |>
-    inner_join(
-      claude_people |>
-        filter(!claude_id %in% exact_name_matches$claude_id) |>
-        select(article, last, claude_id),
-      by = c("article", "last")
-    ) |>
-    distinct(hand_id, .keep_all = TRUE) |>
-    mutate(matched_on = "last name")
-
-  bind_rows(exact_name_matches, last_name_matches)
-}
-
-# CHUNK 6: match the second run
-matched_people <- match_to_my_key(second_run_people)
-
-matched_people |>
-  count(matched_on)
-
-```
-
-That matches `r nrow(matched_people)` of my `r nrow(hand_coded_sources)` sources to someone on Claude's list.
-
-## Claude found every source I did
-
-```{r}
-
-# CHUNK 7: anyone in my key that Claude didn't list
-missed_by_claude <- hand_coded_people |>
-  filter(!hand_id %in% matched_people$hand_id) |>
-  select(article, name, how)
-
-missed_by_claude
-
-```
-
-The table above is empty because Claude didn't miss anyone. Giving it fewer articles at once in the second run didn't change how many it caught.
-
-## Claude listed more people than I would, mostly because of my rule
-
-```{r}
-
-# CHUNK 8: the people Claude listed that aren't in my key, sorted by why
-extra_from_claude <- second_run_people |>
-  filter(!claude_id %in% matched_people$claude_id) |>
-  mutate(
-    how_grouped = how_group(how),
-    why_extra = if_else(
-      how_grouped %in% c("event or hearing", "document or outlet"),
-      "event or document quote, which my rule leaves out",
-      "judgment call"
-    )
-  )
-
-extra_from_claude |>
-  count(why_extra)
-
-judgment_calls <- extra_from_claude |>
-  filter(why_extra == "judgment call") |>
-  select(article, name, how)
-
-judgment_calls
-
-```
-
-Claude listed `r nrow(extra_from_claude)` people I didn't count. Most of them were quoted from a debate, a hearing, a press conference or a document, which my rule leaves out. To be fair, Claude did what I asked. My prompt asked for everyone quoted, not just the people CNS talked to, and I did not realize that was the line I wanted to draw until I went through the articles myself.
-
-The other `r nrow(judgment_calls)` are judgment calls. Claude labeled them as interviewed, as giving a statement, as declining to comment or as unclear, but when I read those stories I didn't count them as people CNS talked to.
-
-## Claude copied the text exactly, mistakes included {#sec-sourcing-copying}
-
-I also checked every name and first sentence in the second run against the article text, word for word.
-
-```{r}
-
-# CHUNK 9: split the 35-article file back into one row per article
-article_file_text <- read_file("data/cns_handcode_sample.txt")
-
-hand_coded_article_text <- tibble(
-  article = str_match_all(article_file_text, "=== ARTICLE (\\d+) ===")[[1]][, 2] |>
-    as.numeric(),
-  body = str_split(article_file_text, "=== ARTICLE \\d+ ===\n")[[1]][-1]
-) |>
-  mutate(body = clean_text(body))
-
-# CHUNK 10: is each name and sentence in its article word for word?
-text_check <- second_run_people |>
-  left_join(hand_coded_article_text, by = "article") |>
-  mutate(
-    name_in_article = str_detect(body, fixed(clean_text(name))),
-    sentence_in_article = str_detect(body, fixed(clean_text(sentence)))
-  )
-
-text_check |>
-  count(name_in_article, sentence_in_article)
-
-```
-
-All `r sum(text_check$name_in_article & text_check$sentence_in_article)` of the `r nrow(text_check)` names and sentences are in the articles exactly as Claude wrote them.
-
-That also means it copied the mistakes too. In a story about Flock cameras, Sen. Cory Booker's state is written "N..J." with two periods, and another story spells Rep. Jamie Raskin's first name "Jaime." Two people's names are even spelled two different ways within the same story. A source list built straight from the archive would carry those errors over, so someone would need to clean it up before a reporter uses it.
-
-Earlier I wrote that news writing is formulaic in the way it introduces sources. It turns out to be less formulaic than I gave it credit for. The first time a person is named, the story does not always give their full job title. Maryland women's basketball coach Brenda Frese is first referred to as "Her coach," because the story has just introduced her player, Oluchi Okananwa, a basketball star at the University of Maryland. Her full title does not come until later. Angela Alsobrooks is first listed under "Maryland Democratic Sens." because she is named alongside Chris Van Hollen. This is normal, and reporters write this way all the time since readers pick up who someone is from the surrounding sentences. The problem is that I told Claude to copy only the first reference, and it did exactly that. Someone building a source list by hand would read the whole story and write down "Maryland women's basketball coach."
-
-## Claude was not consistent between runs {#sec-sourcing-consistency}
-
-I saved Claude's labels from the first run for these 35 articles, so I could line up the same people across both runs and see whether it described them the same way.
-
-```{r}
-
-# CHUNK 11: the first run's people and labels for the 35 articles
-first_run_people <- read_excel("data/scorecard_all35.xlsx", sheet = "Checklist") |>
-  transmute(
-    article = Article,
-    name = Person,
-    first_run_how = `Claude's how`,
-    clean_name = str_to_lower(clean_text(name)),
-    last = last_name(name)
-  )
-
-# CHUNK 12: match each first-run person to the second run on full name, then last name
-runs_by_full_name <- first_run_people |>
-  inner_join(
-    second_run_people |> select(article, clean_name, second_run_how = how),
-    by = c("article", "clean_name")
-  )
-
-runs_by_last_name <- first_run_people |>
-  anti_join(runs_by_full_name, by = c("article", "clean_name")) |>
-  inner_join(
-    second_run_people |> select(article, last, second_run_how = how),
-    by = c("article", "last")
-  )
-
-people_in_both_runs <- bind_rows(runs_by_full_name, runs_by_last_name) |>
-  distinct(article, name, .keep_all = TRUE)
-
-# CHUNK 13: whose label changed between runs
-label_changes <- people_in_both_runs |>
-  filter(how_group(first_run_how) != how_group(second_run_how)) |>
-  select(article, name, first_run_how, second_run_how)
-
-label_changes
-
-# CHUNK 14: people the first run listed that the second run dropped
-dropped_in_second_run <- first_run_people |>
-  anti_join(people_in_both_runs, by = c("article", "name")) |>
-  select(article, name, first_run_how)
-
-dropped_in_second_run
-
-```
-
-Of the `r nrow(first_run_people)` people from the first run, `r nrow(dropped_in_second_run)` didn't show up again in the second: Donald Trump in one story and Anthony Brown in two. I hadn't counted either of them as a source, so dropping them didn't change anything for my count. It found the same people, but it changed how it labeled `r nrow(label_changes)` of them. For example, 11 school board candidates who answered a written survey were "interviewed by CNS" the first time and "quoted from a document" the second. That matters because a reporter looking only for people CNS interviewed could get a different list depending on the run.
-
-On the hardest cases, the second run marked two people as "unclear" instead of guessing, including Shvonne Stephen, who appears only in a short summary of a video story. It also flagged a possible attribution mistake in a story about the Chesapeake Bay, where a quote credited to one expert comes right after a paraphrase of someone else making the same point. That is the kind of thing a good editor would want to know.
-
-## What I would change
-
-Next time, I would write the definition of a source directly into the prompt: only people CNS talked to directly, not people quoted from debates, press conferences, hearings or ads. Instead of having Claude pick a label for how each person was quoted, I would ask it to copy the exact words that show it, like "told CNS." The labels changed between runs, but the story's own words do not. I would also ask for the best job title anywhere in the story rather than just the first one, so a coach does not end up listed as "Her coach," and have Claude flag possible typos and names spelled more than one way instead of copying them silently.
-
-Since Claude found no usable sources in almost a third of the 122 articles, mostly short video summaries, adding video transcripts to the archive would fill in a lot of missing names. And a reporter or editor would still need to review the list, especially the people Claude was unsure about, before anyone starts making calls.
-
-## Testing the prompt I would use next {#sec-sourcing-improved}
-
-This is the prompt with those changes written in. I kept the rest of it the same as the first one, so the changes are the only thing being tested.
+This is the prompt that worked best in our tests. It's written for CNS, so swap in your newsroom's name and the number of stories you're sending.
 
 {{< include prompts/sourcing_prompt_v2.md >}}
 
-This time I didn't use a chat. I sent the prompt and the same 35 articles to Claude through its API with a short script, which saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. The script runs on its own, not when this guide is built, so rebuilding the guide never sends anything to Claude.
+A few choices in that prompt do most of the work:
 
-This is the whole script, including the call to Claude in step 4.
+- **The rule is written in.** Without it, the model lists everyone quoted, and most of the extras are people from public events.
+- **It asks for the story's own words, not a label.** Instead of picking "interviewed" or "gave a statement," the model copies the phrase that shows how the newsroom reached the person, like "told Capital News Service." Labels drift from run to run. The story's words don't.
+- **It asks for the most complete job title anywhere in the story,** not the first reference, which is often something like "Her coach."
+- **It asks the model to flag typos and names spelled two ways** instead of copying them silently.
 
-```{r}
-#| eval: false
-#| code-fold: false
-#| file: scripts/run_improved_prompt.R
-```
+You can paste this into a regular chat with your stories, or send it through a model's API with a short script so every answer is saved. The script we used, including the call to Claude, is in [How we tested it](#sec-sourcing-checking). Our 35-story run cost about $1.10.
 
-```{r}
-#| eval: !expr length(list.files("data/api_runs", pattern = "^improved_prompt_.*json$")) > 0
+## What comes back {#sec-sourcing-improved}
 
-# CHUNK 15: the most recent API run, and what model, date and size it was
-latest_api_run_file <- list.files("data/api_runs", pattern = "^improved_prompt_.*json$", full.names = TRUE) |>
-  sort() |>
-  last()
-
-latest_api_run <- jsonlite::fromJSON(latest_api_run_file, simplifyVector = FALSE)
-
-latest_api_answer <- latest_api_run$content |>
-  keep(\(block) block$type == "text") |>
-  map_chr(\(block) block$text) |>
-  str_c(collapse = "") |>
-  jsonlite::fromJSON()
-
-tibble(
-  run_file = basename(latest_api_run_file),
-  model = latest_api_run$model,
-  tokens_in = latest_api_run$usage$input_tokens,
-  tokens_out = latest_api_run$usage$output_tokens
-)
-
-```
+For each person, the model sends back a record like this one, the first source from our run, exactly as Claude returned it:
 
 ```{r}
-#| eval: !expr file.exists("data/improved_prompt_run.csv")
+#| echo: false
 
-# CHUNK 16: the improved prompt's sources, with the same cleanup as before
-improved_run_people <- read_csv("data/improved_prompt_run.csv", show_col_types = FALSE) |>
-  rename(
-    article = Article,
-    name = Name,
-    title = `Job title`,
-    title_sentence = `Job title sentence`,
-    evidence = `Evidence CNS talked to them`,
-    sentence = `First sentence`,
-    flags = Flags
-  ) |>
-  mutate(
-    claude_id = row_number(),
-    clean_name = str_to_lower(clean_text(name)),
-    last = last_name(name)
-  )
-
-improved_matches <- match_to_my_key(improved_run_people)
-
-# CHUNK 17: who it missed and who it listed that I didn't
-improved_missed <- hand_coded_people |>
-  filter(!hand_id %in% improved_matches$hand_id) |>
-  select(article, name, how)
-
-improved_extras <- improved_run_people |>
-  filter(!claude_id %in% improved_matches$claude_id) |>
-  select(article, name, evidence)
-
-improved_missed
-
-improved_extras
-
-```
-
-The improved prompt found `r nrow(improved_matches)` of my `r nrow(hand_coded_sources)` sources and listed only `r if (nrow(improved_extras) == 1) "one person" else paste(nrow(improved_extras), "people")` I didn't count, down from `r nrow(extra_from_claude)` in the second run. Writing my rule into the prompt did most of that work. The people quoted from debates, hearings and press conferences are off the list, and Claude put `r nrow(latest_api_answer$left_out)` people in its left-out list with a reason for each instead.
-
-The one source it missed is Shvonne Stephen, who appears only in a short summary of a video story. I watched the video, and CNS did interview her, so that's a real miss. Its one extra is Brenda Frese, in another video summary that only says she and Oluchi Okananwa "weigh in." Claude flagged both of them as weak evidence and said to confirm them against the video. When I did, Okananwa was interviewed by CNS and Frese's part came from a press conference. So Claude was right to keep Okananwa, which I'd missed in my own count because the text gives no way to tell.
-
-This is what one person looks like in what Claude sent back, before any of my code touches it.
-
-```{r}
-#| eval: !expr length(list.files("data/api_runs", pattern = "^improved_prompt_.*json$")) > 0
-
-# CHUNK 18: the first source in Claude's answer, exactly as it came back
 latest_api_answer$sources |>
   head(1) |>
   pivot_longer(everything(), names_to = "field", values_to = "what_claude_sent", values_transform = as.character)
 
 ```
 
-And this is how Claude said it decided who counted:
+It also explains how it decided who counted:
 
-> `r if (exists("latest_api_answer")) latest_api_answer$how_decided else "TK"`
+> `r latest_api_answer$how_decided`
+
+On the 35 stories I checked by hand, this prompt found `r nrow(improved_matches)` of my `r nrow(hand_coded_sources)` sources and listed only `r if (nrow(improved_extras) == 1) "one person" else paste(nrow(improved_extras), "people")` I didn't count. It put `r nrow(latest_api_answer$left_out)` other people in a separate left-out list with a reason for each, which is where the debate and press conference quotes went.
+
+The evidence column is what makes the list usable. It sorts every source by how strong the case is that the newsroom actually talked to them:
 
 ```{r}
-#| eval: !expr file.exists("data/improved_prompt_run.csv")
-
-# CHUNK 19: split off the note Claude adds before the quotes when a story only says "said"
-improved_evidence <- improved_run_people |>
-  left_join(hand_coded_article_text, by = "article") |>
-  mutate(
-    evidence_kind = case_when(
-      str_detect(evidence, "^(Only|No) ") ~ "story only says said, or less",
-      str_detect(evidence, "survey") ~ "answered a candidate survey",
-      TRUE ~ "story says CNS talked to them"
-    ),
-    # The note comes before "Sentence:", "Sentences:", "Attribution:" or "The only language is:", and the quotes come after
-    evidence_quotes = if_else(
-      str_detect(evidence, "(Sentences?|Attribution|The only language is): "),
-      str_remove(evidence, "^.*?(Sentences?|Attribution|The only language is): "),
-      evidence
-    )
-  )
+#| echo: false
 
 improved_evidence |>
-  count(evidence_kind)
-
-# CHUNK 20: is every quoted sentence, job title sentence and first sentence in its article word for word?
-improved_text_check <- improved_evidence |>
-  mutate(
-    evidence_in_article = map2_lgl(
-      evidence_quotes,
-      body,
-      \(quotes, article_body) all(str_detect(article_body, fixed(clean_text(str_split_1(quotes, " / ")))))
-    ),
-    title_sentence_in_article = str_detect(body, fixed(clean_text(title_sentence))),
-    sentence_in_article = str_detect(body, fixed(clean_text(sentence)))
-  )
-
-improved_text_check |>
-  count(evidence_in_article, title_sentence_in_article, sentence_in_article)
-
-improved_text_check |>
-  filter(!evidence_in_article) |>
-  select(article, name, evidence)
+  count(evidence_kind, name = "sources")
 
 ```
 
-Copying the story's own words worked better than picking labels. For `r sum(improved_evidence$evidence_kind == "story only says said, or less")` of the `r nrow(improved_run_people)` sources the story only has a bare "said," and Claude said so each time instead of guessing. Another `r sum(improved_evidence$evidence_kind == "answered a candidate survey")` are the school board candidates who answered the Local News Network survey, which Claude kept and flagged because the story doesn't say CNS sent it. That's the call I made by hand too. The rest have something stronger in the story, like "told Capital News Service" or a statement sent to CNS. Once the notes are set aside, `r sum(improved_text_check$evidence_in_article)` of the `r nrow(improved_text_check)` evidence quotes are in the articles word for word. The one that isn't, for Chris Van Hollen, strings together two phrases from the story, "said in a statement to Capital News Service" and "Van Hollen told CNS," instead of copying a full sentence. Both phrases are in the story. A reporter could start with the `r sum(improved_evidence$evidence_kind == "story says CNS talked to them")` where the story says outright that CNS talked to the person and work down from there.
+A reporter could start with the `r sum(improved_evidence$evidence_kind == "story says CNS talked to them")` where the story says outright that CNS talked to the person and work down from there. To click through the stories with every source highlighted, see [What the tool reads](sourcing-data.qmd).
+
+## How to check it before you trust it
+
+The model is good at this, but a source list goes straight into a reporter's phone, so it's worth checking before anyone makes a call.
+
+**Check every quote against the story.** Because the prompt asks for copied sentences, a script can confirm each one is really in the story. In our run, `r sum(improved_text_check$evidence_in_article)` of the `r nrow(improved_text_check)` evidence quotes were word for word. The one that wasn't, for Chris Van Hollen, strings together two real phrases from the story instead of copying a full sentence.
+
+**Read the "said"-only sources.** For `r sum(improved_evidence$evidence_kind == "story only says said, or less")` of the `r nrow(improved_run_people)` sources the story only has a bare "said." A fresh quote with "said" usually means an interview, but not always, and the model flags each one so you can decide.
+
+**Read the flags.** The model's notes caught real problems in the archive:
 
 ```{r}
-#| eval: !expr file.exists("data/improved_prompt_run.csv")
-
-# CHUNK 21: the two job titles that came out wrong last time, and every typo or spelling it flagged
-improved_run_people |>
-  filter(last %in% c("frese", "alsobrooks")) |>
-  select(article, name, title)
+#| echo: false
 
 improved_run_people |>
   filter(!is.na(flags), flags != "", !str_detect(flags, "^None noted")) |>
-  select(article, name, flags)
+  select(article, name, flags) |>
+  head(8)
 
 ```
 
-It also did better on job titles. Brenda Frese is now "the university's women's basketball coach" in the story where she was "Her coach" before, and Angela Alsobrooks gets a title with her name in it instead of "Maryland Democratic Sens." The flags caught the "N..J." typo, even though it showed up in a different story than the one Claude was reading at the time, and they raised the same possible misattribution in the Chesapeake Bay story that the second chat run did.
+The flags caught a typo in a senator's state, "N..J.," even though it showed up in a different story than the one Claude was reading at the time, and a possible misattribution in a story about the Chesapeake Bay, where a quote credited to one expert comes right after a paraphrase of someone else making the same point. That is the kind of thing a good editor would want to know.
 
-I've only run this version once, so I can't say yet whether its answers hold steady between runs the way the labels didn't. I'd still check the "said"-only sources and anything from a video summary by hand before anyone makes a call.
+**Check the job titles and dates.** A title is only as current as the story it came from, and someone quoted years ago may have moved on. The improved prompt got the titles our first prompt missed: Brenda Frese is now "the university's women's basketball coach" instead of "Her coach."
 
-## Adding the video's transcript {#sec-sourcing-video}
+**Don't trust the text alone for video stories.** Short summaries of video stories often hide the interview, which is covered under [When the reporting is in the video](#sec-sourcing-video).
+
+## Problems we ran into, and how to avoid them {#sec-sourcing-problems}
+
+These are the mistakes that cost us the most time. Most of them came from my first prompt, which is in [How we tested it](#sec-sourcing-checking).
+
+### We asked for the wrong thing first
+
+My first prompt asked for every person whose words the story uses. Claude did exactly that and listed `r nrow(extra_from_claude)` people I wouldn't count, most of them quoted from a debate, a hearing, a press conference or a document. To be fair, Claude did what I asked. I did not realize that was the line I wanted to draw until I went through the articles myself. **How to avoid it:** decide who counts before you write the prompt, and write the rule into it.
+
+### Labels change from run to run {#sec-sourcing-consistency}
+
+I ran my first prompt twice. It found the same people, but it changed how it labeled `r nrow(label_changes)` of them. For example, 11 school board candidates who answered a written survey were "interviewed by CNS" the first time and "quoted from a document" the second.
+
+```{r}
+#| echo: false
+
+label_changes
+
+```
+
+That matters because a reporter looking only for people the newsroom interviewed could get a different list depending on the run. **How to avoid it:** ask the model to copy the story's own words instead of choosing a label, and don't treat one run as the answer.
+
+### The first reference isn't the best title
+
+The first time a person is named, the story does not always give their full job title. Maryland women's basketball coach Brenda Frese is first referred to as "Her coach," because the story has just introduced her player, Oluchi Okananwa, a basketball star at the University of Maryland. Her full title does not come until later. Angela Alsobrooks is first listed under "Maryland Democratic Sens." because she is named alongside Chris Van Hollen. This is normal, and reporters write this way all the time since readers pick up who someone is from the surrounding sentences. The problem is that I told Claude to copy only the first reference, and it did exactly that. Earlier I wrote that news writing is formulaic in the way it introduces sources. It turns out to be less formulaic than I gave it credit for. **How to avoid it:** ask for the most complete title anywhere in the story.
+
+### The archive's mistakes come along {#sec-sourcing-copying}
+
+Claude copied names and sentences exactly as they were written, which means it copied the mistakes too. In a story about Flock cameras, Sen. Cory Booker's state is written "N..J." with two periods, and another story spells Rep. Jamie Raskin's first name "Jaime." Two people's names are even spelled two different ways within the same story. A source list built straight from the archive would carry those errors over, so someone would need to clean it up before a reporter uses it. **How to avoid it:** ask the model to flag possible typos and names spelled more than one way, and have a person fix them before the list is shared.
+
+### Some of the reporting is only in the video
+
+Claude found no usable sources in almost a third of the 122 stories in our first run, mostly short summaries of video stories. The interviews are in the video, and the text gives no way to tell. That's also why my own hand count was wrong once: I only learned that CNS interviewed Oluchi Okananwa by watching the video, and I added her to my answer key afterward. **How to avoid it:** add transcripts, and if you can, look at the video itself, as in the next section.
+
+### Chat windows don't scale
+
+In a chat window I had to split 122 stories into batches, type "continue" and download results batch after batch, and nothing guaranteed the answers came back in the same layout. **How to avoid it:** once the prompt works, move to a short script, covered in [Scaling it up](#sec-sourcing-scale).
+
+### Small local models cut corners
+
+The free models we ran on our own computer worked, but they changed quote marks, dropped stray characters into a quote, read the rule more strictly than I meant and sometimes got stuck. Those problems are covered in [Running it without sending stories out](#sec-sourcing-local).
+
+## When the reporting is in the video {#sec-sourcing-video}
 
 The one source the improved prompt missed, Shvonne Stephen, is a person CNS interviewed on camera, and the story's text never says so. So I tried giving Claude what was said in the video too. The script below pulls the audio out of the video and transcribes it with Whisper, a free open model that runs on the same computer as the local models, then adds the transcript under the story's text.
 
@@ -500,9 +159,8 @@ The one source the improved prompt missed, Shvonne Stephen, is a person CNS inte
 This is the transcript for the SNAP story, exactly as Whisper wrote it.
 
 ```{r}
-#| eval: !expr file.exists("data/transcripts/article_41.txt")
+#| echo: false
 
-# CHUNK 22: the machine transcript of the article 41 video
 read_lines("data/transcripts/article_41.txt") |>
   str_trim() |>
   discard(\(line) line == "") |>
@@ -531,37 +189,20 @@ Gemma 4, one of the two local models we tested, can also read images, so we gave
 ```
 
 ```{r}
-#| eval: !expr file.exists("data/video_frames/frame_descriptions_gemma4-12b.csv")
-
-# CHUNK 23: what Gemma said about each frame of the SNAP video
-frame_descriptions <- read_csv("data/video_frames/frame_descriptions_gemma4-12b.csv", show_col_types = FALSE) |>
-  arrange(frame) |>
-  select(frame, shot_type, someone_talking, talking_to, on_screen_text)
+#| echo: false
 
 frame_descriptions
 
-frame_descriptions |>
-  count(shot_type)
-
 ```
 
-Gemma called `r if (exists("frame_descriptions")) sum(frame_descriptions$shot_type == "sit-down interview") else "TK"` of the `r if (exists("frame_descriptions")) nrow(frame_descriptions) else "TK"` frames a sit-down interview and said each time that the person was talking to someone just off camera, and it called the rest b-roll. That matches the frames above. It read the big words on the Food Project's signs correctly and found no name caption, which is right. But on one sign it made up the small line of text at the bottom, writing "COMMUNITY GARDEN EDUCATION VOLUNTEER SOLUTIONS" for what looks like "Identifying needs, creating solutions." A model that can't quite read something will sometimes fill it in, so on-screen text still needs a person to check it. Each frame took it about 25 seconds on the Mac mini. For a story like this one, that's the missing piece. The transcript says what she said, and the frames show she said it to a reporter.
+Gemma called `r sum(frame_descriptions$shot_type == "sit-down interview")` of the `r nrow(frame_descriptions)` frames a sit-down interview and said each time that the person was talking to someone just off camera, and it called the rest b-roll. That matches the frames above. It read the big words on the Food Project's signs correctly and found no name caption, which is right. But on one sign it made up the small line of text at the bottom, writing "COMMUNITY GARDEN EDUCATION VOLUNTEER SOLUTIONS" for what looks like "Identifying needs, creating solutions." A model that can't quite read something will sometimes fill it in, so on-screen text still needs a person to check it. Each frame took it about 25 seconds on the Mac mini. For a story like this one, that's the missing piece. The transcript says what she said, and the frames show she said it to a reporter.
+
+### Claude, with the transcript
 
 I sent the story and its transcript to Claude with the same improved prompt and the same script as before, just pointed at the new file.
 
 ```{r}
-#| eval: !expr length(list.files("data/api_runs", pattern = "^transcript_test_.*json$")) > 0
-
-# CHUNK 24: what Claude sent back for the SNAP story once it had the transcript
-transcript_test_file <- list.files("data/api_runs", pattern = "^transcript_test_.*json$", full.names = TRUE) |>
-  sort() |>
-  last()
-
-transcript_test_answer <- jsonlite::fromJSON(transcript_test_file, simplifyVector = FALSE)$content |>
-  keep(\(block) block$type == "text") |>
-  map_chr(\(block) block$text) |>
-  str_c(collapse = "") |>
-  jsonlite::fromJSON()
+#| echo: false
 
 transcript_test_answer$sources |>
   select(name, evidence, flags) |>
@@ -573,21 +214,7 @@ With the transcript, Claude found her. It used the spelling from the story, flag
 
 The college sports story didn't work the same way. The only matching video on CNS's YouTube channel is a different, later explainer where a narrator talks about Oluchi Okananwa and Brenda Frese and neither of them speaks, not the interview I watched on the story's page. That's its own lesson. A transcript only helps if it's the right video, and a narrator describing someone doesn't make them a source.
 
-## Turning this into a scripted tool
-
-Doing this in a chat window has its limits. A scripted version would be a small program that sends stories to Claude one at a time and asks it the same set of questions every time. That would let us work through the entire archive of roughly 17,000 stories without someone uploading files, typing "continue" and downloading results batch after batch, and the answers would always come back in the same layout.
-
-Part of that program already exists in this chapter. The code above handles the repetitive work, checking every name and sentence against the story and lining Claude's list up against mine. The 35 stories I checked by hand are already working as a test. Every time we change the instructions, we can run those 35 again and see right away whether Claude found more or fewer of the right sources, which is how the improved prompt above gets scored. Comparing the two runs is also a rough version of another check we'd build in, asking Claude about each story twice and flagging any story where the two answers do not match so a person can take a look.
-
-The script for the improved prompt is a first version of the part that talks to Claude, and it already saves every answer so a new run never overwrites an old one. It sends all 35 stories in one request, though, which works for a test but not for 17,000 stories. From here we would:
-
-- Send each story to Claude through its API one at a time, the way the local model script in the next section already does.
-- Combine people who show up in more than one story, keeping the job title and date from each.
-- Run the program on new stories as they are published, so the source list stays current rather than being a one-time pull.
-
-Every job title would carry the date of the story it came from, and older titles could be flagged, since someone quoted in 2010 has likely moved on from that job. The archive itself already lays some of the groundwork. Roughly 4,000 of the stories, from 2016 to September 2025, were tagged by topic in an earlier AI pass, which could let a reporter pull sources for a single beat. That pass doesn't reach the fall 2026 stories I tested, so those would need to be tagged first. It also included a field for the people in each story, but it was left empty in every one of them, so in part this tool would be filling a gap that is already sitting in the archive.
-
-## Running it on models that never leave the computer {#sec-sourcing-local}
+## Running it without sending stories out {#sec-sourcing-local}
 
 Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models through Ollama on a Mac mini with 16 GB of memory: Qwen 3.5 from Alibaba, with about 10 billion parameters, and Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time, which is how the full tool would work anyway.
 
@@ -599,181 +226,138 @@ This is the whole script, including the call to the local model in step 4. The o
 #| file: scripts/run_local_model.R
 ```
 
-```{r}
-#| eval: !expr length(Sys.glob("data/local_runs/*/sources.csv")) > 0
-
-# CHUNK 25: the most recent finished run for each local model
-finished_local_runs <- tibble(folder = dirname(Sys.glob("data/local_runs/*/sources.csv"))) |>
-  mutate(model_folder = str_remove(basename(folder), "_\\d{4}-\\d{2}-\\d{2}_\\d{4}$")) |>
-  group_by(model_folder) |>
-  slice_max(folder, n = 1) |>
-  ungroup()
-
-# CHUNK 26: how long each model took and how much it wrote, from the raw answers Ollama saved
-read_local_timing <- function(run_folder) {
-  list.files(run_folder, pattern = "^article_.*json$", full.names = TRUE) |>
-    map(\(answer_file) jsonlite::fromJSON(answer_file)) |>
-    map(\(local_answer) tibble(
-      model = local_answer$model,
-      seconds = local_answer$total_duration / 1e9,
-      tokens_out = local_answer$eval_count
-    )) |>
-    list_rbind()
-}
-
-local_timing <- finished_local_runs$folder |>
-  map(read_local_timing) |>
-  list_rbind()
-
-local_timing |>
-  group_by(model) |>
-  summarise(
-    articles = n(),
-    total_minutes = round(sum(seconds) / 60),
-    slowest_article_minutes = round(max(seconds) / 60, 1),
-    tokens_out = sum(tokens_out)
-  )
-
-```
+How each model did on the same 35 stories:
 
 ```{r}
-#| eval: !expr length(Sys.glob("data/local_runs/*/sources.csv")) > 0
+#| echo: false
 
-# CHUNK 27: every local model's sources in one table, cleaned the same way as Claude's
-read_local_sources <- function(run_folder) {
-  read_csv(file.path(run_folder, "sources.csv"), show_col_types = FALSE) |>
-    rename(
-      article = Article,
-      name = Name,
-      title = `Job title`,
-      title_sentence = `Job title sentence`,
-      evidence = `Evidence CNS talked to them`,
-      sentence = `First sentence`,
-      link = Link,
-      flags = Flags
-    ) |>
-    mutate(
-      model = first(read_local_timing(run_folder)$model),
-      claude_id = row_number(),
-      clean_name = str_to_lower(clean_text(name)),
-      last = last_name(name)
-    )
-}
+local_scorecard
 
-local_run_people <- finished_local_runs$folder |>
-  map(read_local_sources) |>
-  list_rbind()
-
-# CHUNK 28: match each model's list to my key on its own
-local_matches <- local_run_people |>
-  group_by(model) |>
-  group_map(\(model_people, model_name) match_to_my_key(model_people) |> mutate(model = model_name$model)) |>
-  list_rbind()
-
-local_missed <- hand_coded_people |>
-  cross_join(distinct(local_run_people, model)) |>
-  anti_join(local_matches, by = c("model", "hand_id")) |>
-  select(model, article, name, how)
-
-local_extras <- local_run_people |>
-  anti_join(local_matches, by = c("model", "claude_id")) |>
-  select(model, article, name, evidence)
-
-# CHUNK 29: how each model did next to Claude on the same prompt
-local_run_people |>
-  count(model, name = "people_listed") |>
-  left_join(count(local_matches, model, name = "my_sources_found"), by = "model") |>
-  left_join(count(local_missed, model, name = "my_sources_missed"), by = "model") |>
-  left_join(count(local_extras, model, name = "extras"), by = "model") |>
-  mutate(across(where(is.numeric), \(count) replace_na(count, 0)))
-
-local_missed
-
-# CHUNK 30: sort the extras, since most of them can be settled without going back to the stories
-claude_left_out <- as_tibble(latest_api_answer$left_out) |>
-  mutate(last = last_name(name)) |>
-  distinct(article, last, .keep_all = TRUE) |>
-  select(article, last, claude_reason = reason)
-
-local_extras_sorted <- local_run_people |>
-  anti_join(local_matches, by = c("model", "claude_id")) |>
-  left_join(claude_left_out, by = c("article", "last")) |>
-  left_join(
-    local_matches |> distinct(model, article, last) |> mutate(already_found = TRUE),
-    by = c("model", "article", "last")
-  ) |>
-  mutate(
-    how_settled = case_when(
-      already_found ~ "listed the same person twice",
-      str_detect(str_to_lower(name), "spokesperson|unnamed|anonymous") ~ "unnamed, which my rule leaves out",
-      !is.na(claude_reason) ~ "Claude left them out too, with a reason",
-      TRUE ~ "needs a call from me"
-    )
-  )
-
-local_extras_sorted |>
-  count(model, how_settled)
-
-local_extras_sorted |>
-  select(model, article, name, how_settled, claude_reason)
-
-# CHUNK 31: articles a model had to be asked about more than once because it got stuck repeating itself
-finished_local_runs$folder |>
-  keep(\(run_folder) file.exists(file.path(run_folder, "tries.csv"))) |>
-  map(\(run_folder) read_csv(file.path(run_folder, "tries.csv"), show_col_types = FALSE) |> mutate(model = first(read_local_timing(run_folder)$model))) |>
-  list_rbind() |>
-  filter(tries > 1)
+local_timing_summary
 
 ```
 
 For comparison, Claude found `r nrow(improved_matches)` of my `r nrow(hand_coded_sources)` sources with `r if (nrow(improved_extras) == 1) "one extra" else paste(nrow(improved_extras), "extras")` on the same prompt. Qwen came close, finding `r sum(local_matches$model == "qwen3.5:9b")` of them, and none of its extras needed a call from me. Each one was either someone Claude had already left out with a reason or an unnamed spokesperson, which my rule leaves out.
 
+```{r}
+#| echo: false
+
+local_extras_sorted |>
+  count(model, how_settled)
+
+```
+
 Gemma found `r sum(local_matches$model == "gemma4:12b")`, and most of its misses come from two stories. On article 80, one of the longer stories, it got stuck repeating itself all three times it was asked and never gave an answer, which cost it seven sources at once. On article 5, it left out all three experts because the story "only uses the word 'said,'" which is a stricter reading of the prompt than mine. Two of its extras are the same person listed twice in one story. Both local models also missed Shvonne Stephen and Oluchi Okananwa, the two people only the video shows CNS interviewed.
 
 ```{r}
-#| eval: !expr length(Sys.glob("data/local_runs/*/sources.csv")) > 0
-
-# CHUNK 32: the real link for each article, straight from the article file
-real_article_links <- tibble(
-  article = str_match_all(article_file_text, "=== ARTICLE (\\d+) ===")[[1]][, 2] |>
-    as.numeric(),
-  real_link = str_match_all(article_file_text, "Link: (\\S+)")[[1]][, 2]
-)
-
-# CHUNK 33: are each model's names, first sentences and links really in the articles? A sentence that only fails because its quote marks changed gets its own label
-without_quote_marks <- function(text) {
-  text |>
-    clean_text() |>
-    str_remove_all("[\"']")
-}
-
-local_text_check <- local_run_people |>
-  left_join(hand_coded_article_text, by = "article") |>
-  left_join(real_article_links, by = "article") |>
-  mutate(
-    name_in_article = str_detect(body, fixed(clean_text(name))),
-    sentence_check = case_when(
-      str_detect(body, fixed(clean_text(sentence))) ~ "word for word",
-      str_detect(without_quote_marks(body), fixed(without_quote_marks(sentence))) ~ "same words, quote marks changed",
-      TRUE ~ "words changed"
-    ),
-    link_is_right = link == real_link
-  )
+#| echo: false
 
 local_text_check |>
   count(model, sentence_check)
 
-local_text_check |>
-  count(model, name_in_article, link_is_right)
-
-local_text_check |>
-  filter(sentence_check == "words changed") |>
-  select(model, article, name, sentence)
-
 ```
 
-The bigger differences were time and how carefully each model copied. Qwen thinks before it answers, and it took `r local_timing |> filter(model == "qwen3.5:9b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes for the 35 stories, most of it spent thinking. Gemma got stuck thinking in circles. With thinking on, it never answered the first story, and on a test of the second it rechecked one senator's title over and over, misspelling her name as "Alsobroocs" while it did, so we ran it with thinking turned off. Its answers took `r local_timing |> filter(model == "gemma4:12b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes, or `r round(sum(read_csv("data/local_runs/gemma4-12b_2026-11-30_1308/wall_clock_seconds.csv", show_col_types = FALSE)$seconds_including_retries) / 60)` counting the times it got stuck and had to be asked again. Those stuck answers are why the script now caps how much a model can write and asks again when it hits the cap. Claude did all 35 stories in one request.
+The bigger differences were time and how carefully each model copied. Qwen thinks before it answers, and it took `r local_timing |> filter(model == "qwen3.5:9b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes for the 35 stories, most of it spent thinking. Gemma got stuck thinking in circles. With thinking on, it never answered the first story, and on a test of the second it rechecked one senator's title over and over, misspelling her name as "Alsobroocs" while it did, so we ran it with thinking turned off. Its answers took `r local_timing |> filter(model == "gemma4:12b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes, or `r gemma_minutes_with_retries` counting the times it got stuck and had to be asked again. Those stuck answers are why the script now caps how much a model can write and asks again when it hits the cap. Claude did all 35 stories in one request.
 
 Claude copied every first sentence word for word. Qwen did that for `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "qwen3.5:9b")`, and `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "same words, quote marks changed")` more have the same words with the double quote marks swapped for single ones. That's small, but a search for the exact quote would miss them. Gemma copied `r sum(local_text_check$model == "gemma4:12b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "gemma4:12b")` word for word, and one of the others has Arabic characters dropped into the middle of a quote, "an emergingيرة technology," the kind of glitch nobody would catch without checking. Every link was right in the full runs, though on an early test Qwen dropped a word from one story's link.
 
 If I were setting this up for CNS on its own computers, I'd use Qwen for a first pass with these checks built in: the cap and retries for stuck answers and the word-for-word check on every quote. I'd still want a person to look at anything the model wasn't sure about, and to watch the video for any story that's mostly a video summary.
+
+## Scaling it up {#sec-sourcing-scale}
+
+Doing this in a chat window has its limits. A scripted version would be a small program that sends stories to Claude one at a time and asks it the same set of questions every time. That would let us work through the entire archive of roughly 17,000 stories without someone uploading files, typing "continue" and downloading results batch after batch, and the answers would always come back in the same layout.
+
+Part of that program already exists. The scoring script at the end of this chapter handles the repetitive work, checking every name and sentence against the story and lining a model's list up against mine. The 35 stories I checked by hand are already working as a test. Every time we change the instructions, we can run those 35 again and see right away whether Claude found more or fewer of the right sources, which is how the improved prompt was scored. Comparing two runs is also a rough version of another check we'd build in, asking Claude about each story twice and flagging any story where the two answers do not match so a person can take a look.
+
+The script for the improved prompt is a first version of the part that talks to Claude, and it already saves every answer so a new run never overwrites an old one. It sends all 35 stories in one request, though, which works for a test but not for 17,000 stories. From here we would:
+
+- Send each story to Claude through its API one at a time, the way the local model script already does.
+- Combine people who show up in more than one story, keeping the job title and date from each.
+- Run the program on new stories as they are published, so the source list stays current rather than being a one-time pull.
+
+Every job title would carry the date of the story it came from, and older titles could be flagged, since someone quoted in 2010 has likely moved on from that job. The archive itself already lays some of the groundwork. Roughly 4,000 of the stories, from 2016 to September 2025, were tagged by topic in an earlier AI pass, which could let a reporter pull sources for a single beat. That pass doesn't reach the fall 2026 stories I tested, so those would need to be tagged first. It also included a field for the people in each story, but it was left empty in every one of them, so in part this tool would be filling a gap that is already sitting in the archive.
+
+## How we tested it {#sec-sourcing-checking}
+
+### The answer key
+
+To check Claude's work, I went through 35 of the 122 most recent CNS stories, from Sept. 10 to Nov. 3, 2026, and decided who counted as a source. Ten of those I picked because the sourcing was tricky, like short video summaries, and the other 25 were chosen at random. I hand-coded `r nrow(original_hand_coded_sources)` sources across `r nrow(hand_coded_articles)` articles. I added one more later, Oluchi Okananwa, after watching the CNS video her story summarizes, which brings the key to `r nrow(hand_coded_sources)`. The correction is kept in its own file with the reason, so the original key stays as I first coded it.
+
+```{r}
+#| echo: false
+
+hand_code_corrections
+
+```
+
+### My first prompt
+
+This is the prompt I started with, in a regular Claude chat. The problems section above is mostly about what was wrong with it.
+
+> I'd like you to do some indexing work with this file of CNS articles. I want to build a source list that a new reporter could use to contact people CNS has talked to before. Please read each article, not just search for keywords, and list every person whose words or information the story uses.
+>
+> That includes people who are quoted, paraphrased or who told the reporter something. For each person, give me:
+>
+> 1. Their full name, spelled the way the article first names them
+> 2. Their job title or description from the first time they're named, copied exactly. If there isn't one, leave the cell blank. Don't add anything that isn't in the article.
+> 3. How they show up in the story: interviewed by CNS, spoke at a public event or hearing, gave a statement, quoted from a document or another news outlet, or declined to comment
+> 4. The sentence where they're first named, copied exactly
+> 5. The article number, headline, date and link.
+>
+> Leave out people who are only mentioned, CNS reporters and anonymous sources. After the table, list the people you left out because they were only mentioned. Also list any articles with no sources. If the same name shows up in more than one article, only combine them if it's clearly the same person. Keep the job title and date from each article. If you're not sure, list them separately and mark them "possible match." Put the results in a spreadsheet. Then tell me how you decided who counted as a source and how you did the work. Start with articles 1 through 40 and stop. I'll ask you to continue.
+
+I ran the prompt twice. The first time, I split the 122 articles into three batches as a precaution, in case Claude's answer got too long. The second time, in a new chat, I gave it just the 35 articles I'd checked by hand, all at once. It handled those in one go without a problem, so the batches may not have been necessary.
+
+- First run, all 122 articles in three batches: <https://claude.ai/share/36041bde-5004-4225-9e6d-afb875e16a46>
+- Second run, the 35 hand-checked articles in a new chat: <https://claude.ai/share/6ca6b1e3-f2bd-4ff6-bb36-994918673ba3>
+
+### How the first prompt scored
+
+The two spreadsheets don't always write a name the same way, sometimes it's as small as a curly apostrophe versus a straight one. So I count a person as found when the same article has the same name, or if that fails, the same last name.
+
+The second run listed `r nrow(second_run_sources)` people. It matched `r nrow(matched_people)` of my `r nrow(hand_coded_sources)` sources, so Claude found every source I did. Giving it fewer articles at once didn't change how many it caught. Of the `r nrow(extra_from_claude)` people it listed that I didn't count, most were quoted from events or documents, and the other `r nrow(judgment_calls)` are judgment calls. Claude labeled them as interviewed, as giving a statement, as declining to comment or as unclear, but when I read those stories I didn't count them as people CNS talked to.
+
+```{r}
+#| echo: false
+
+extra_from_claude |>
+  count(why_extra)
+
+judgment_calls
+
+```
+
+All `r sum(text_check$name_in_article & text_check$sentence_in_article)` of the `r nrow(text_check)` names and sentences in the second run are in the articles exactly as Claude wrote them. Of the `r nrow(first_run_people)` people from the first run, `r nrow(dropped_in_second_run)` didn't show up again in the second: Donald Trump in one story and Anthony Brown in two. I hadn't counted either of them as a source, so dropping them didn't change anything for my count.
+
+### The improved prompt and the API
+
+The improved prompt above went to Claude through its API instead of a chat, with a short script that saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. The script runs on its own, not when this guide is built, so rebuilding the guide never sends anything to Claude. This is the whole script, including the call to Claude in step 4.
+
+```{r}
+#| eval: false
+#| code-fold: false
+#| file: scripts/run_improved_prompt.R
+```
+
+```{r}
+#| echo: false
+
+tibble(
+  run_file = basename(latest_api_run_file),
+  model = latest_api_run$model,
+  tokens_in = latest_api_run$usage$input_tokens,
+  tokens_out = latest_api_run$usage$output_tokens
+)
+
+```
+
+I've only run this version once, so I can't say yet whether its answers hold steady between runs the way the labels didn't.
+
+### The scoring code
+
+This is the script that produces every number in this chapter. It reads the saved answers, matches each model's list to my key and checks every name, sentence and quote against the story text.
+
+```{r}
+#| eval: false
+#| file: scripts/score_sourcing.R
+```

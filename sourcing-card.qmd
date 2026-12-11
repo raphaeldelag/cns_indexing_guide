@@ -4,11 +4,11 @@ This is the short version of the sourcing chapter, for a reporter who wants to u
 
 ## What it's for
 
-A new reporter on a beat usually starts with a thin rolodex. The tool reads the newsroom's past stories and pulls out the people CNS has actually talked to, with their job title and the story they appeared in, so a reporter has a list of people to call on day one.
+A new reporter on a beat usually starts with a thin rolodex. The tool reads the newsroom's past stories and pulls out the people the newsroom has actually talked to, with their job title and the story they appeared in, so a reporter has a list of people to call on day one.
 
 ## What to ask
 
-This is the version of the prompt that did best in our tests. On the 35 stories we checked by hand, it found all but one of the sources and listed only one person we wouldn't count. Swap in your own file of stories and change the last line if you're giving it more or fewer articles.
+This is the version of the prompt that did best in our tests. It's written for Capital News Service, so swap in your own newsroom's name. On the 35 stories we checked by hand, it found all but one of the sources and listed only one person we wouldn't count. Swap in your own file of stories and change the last line if you're giving it more or fewer articles.
 
 {{< include prompts/sourcing_prompt_v2.md >}}
 
@@ -51,8 +51,8 @@ example_sources
 
 ## Things to try
 
-- List every person CNS interviewed about the General Assembly in the past year, with their job title.
-- Which sources has CNS talked to most often?
+- List every person the newsroom interviewed about the General Assembly in the past year, with their job title.
+- Which sources has the newsroom talked to most often?
 - Which sources work for the government and which work for advocacy groups?
 - Which sources have not been quoted in a few years and might have a new job by now?
 - Run the same prompt twice in two new chats and compare the lists. Anyone who shows up in one and not the other is worth a second look.

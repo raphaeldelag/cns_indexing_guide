@@ -1,6 +1,6 @@
-# Indexing the CNS Archive
+# Indexing a Newsroom Archive with AI
 
-A working guide to an AI tool for indexing and searching a newsroom's own archive, and the tests behind it. We tested it on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026.
+A guide for journalists to using AI to index and search a newsroom's own archive, and the tests behind it. We tested it on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026.
 
 Read the guide at https://raphaeldelag.github.io/cns_indexing_guide/
 

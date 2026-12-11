@@ -3,8 +3,8 @@ project:
   output-dir: _book
 
 book:
-  title: "Indexing the CNS Archive"
-  subtitle: "A working guide to the tool and the tests behind it"
+  title: "Indexing a Newsroom Archive with AI"
+  subtitle: "A guide for journalists, tested on the Capital News Service archive"
   author:
     - Casey Glickman
     - Zaka Hossain
