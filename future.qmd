@@ -10,7 +10,7 @@ An archive that knows who it quoted, where it reported and what each story was a
 
 **Where does coverage go, year by year?** Casey's county count found that three places received most of CNS's 2026 stories and nine Maryland counties received none. It also found the newsroom's top place shifted from Anne Arundel County to Washington, D.C., around 2020. Getting that by hand would take months of counting. Run every year, a count like this could catch a news desert as it forms instead of after.
 
-**What did an official say before?** Once an archive is tagged by topic and by person, a reporter could pull up every time an official has been quoted on one subject over a decade. That's the raw material for accountability stories about promises, reversals and records, and today it usually depends on one reporter's memory or a lucky search.
+**What did an official say before?** Once an archive is tagged by topic and by person, a reporter could pull up every time an official has been quoted on one subject over a decade. That is the raw material for accountability stories about what officials promised and what they did. Today that work usually depends on one reporter's memory or a lucky search.
 
 **Going back to the people in old stories.** A dated source list makes it possible to find people quoted years ago and ask what happened next. One story in our sample followed a student who joined a school board in less than four years, and that's the kind of person a follow-up could check in on. Follow-up journalism is valuable and often skipped because finding those people is so much work.
 
@@ -37,7 +37,7 @@ We think these risks are as real as the benefits, and several of them showed up 
 
 **Old mistakes become new facts.** An index built from an archive carries forward the archive's errors: misspelled names, outdated titles, a quote credited to the wrong person. Once those sit in a searchable database, they're more likely to be repeated in new stories.
 
-**An index of names becomes a record of people.** Searching an archive by person makes it easy to find everything a newsroom ever wrote about someone. For a public official, that's the point. For a private person named once in an old arrest story, it can follow them for years. Mark's rule of no entries for private individuals unless an editor decides otherwise is a start. A newsroom building this would also need a policy for removal requests, and that's a decision for editors, not software.
+**An index of names becomes a record of people.** Searching an archive by person makes it easy to find everything a newsroom ever wrote about someone. For a public official, that's the point. For a private person named once in an old arrest story, it can follow them for years. Mark's rule of no entries for private individuals unless an editor decides otherwise is a start. A newsroom building this would also need a policy for removal requests. Editors should make that decision.
 
 **A source list that outlives its purpose.** A shared rolodex is a list of who talked to reporters, about what and when. If it's stored with an outside service or subpoenaed, it could expose sources, which is one reason we argue for running these tools on the newsroom's own computers.
 

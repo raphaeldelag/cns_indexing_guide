@@ -1,6 +1,6 @@
 # Becoming a good user of AI
 
-When we started this project in September, most of what we knew about AI came from typing questions into a chat window. Four months later, the most useful things we learned are habits. Most of them are things journalists already do, like defining terms and checking sources. This chapter collects what we think a journalist needs to learn to use these tools well, whatever the task.
+When we started this project in September, most of what we knew about AI came from typing questions into a chat window. Four months later, the most useful things we learned are habits. Most of them are habits journalists already have from reporting. This chapter collects what we think a journalist needs to learn to use these tools well, whatever the task.
 
 You don't need to be a programmer to start. Everything in this guide began in a regular chat window. But a little comfort with scripts goes a long way once you want to run the same task on more than a handful of stories, and we'll say where that line is.
 
@@ -10,7 +10,7 @@ A language model reads the text you give it and writes the most likely response.
 
 **It copies faithfully, mistakes included.** [When we asked Claude to copy each source's name exactly](sourcing.qmd#sec-sourcing-copying), it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. A tool built on an archive inherits the archive's errors unless you ask it to flag them.
 
-**It fills in what it can't see.** [A local model asked to read a sign in a video frame](sourcing.qmd#sec-sourcing-frames) got the big words right and made up the small line underneath. [A transcription model wrote a source's name the way it sounded](sourcing.qmd#sec-sourcing-video), "Siobhan Steven," every time. Neither one said it was unsure.
+**It fills in what it can't see.** [A local model asked to read a sign in a video frame](sourcing.qmd#sec-sourcing-frames) got the big words right and made up the small line underneath. [A transcription model wrote a source's name the way it sounded](sourcing.qmd#sec-sourcing-video), "Siobhan Steven," every time. In both cases, the model gave no sign that it was unsure.
 
 **It isn't consistent from run to run.** The same prompt on the same 35 stories found the same people twice but [changed how it labeled 14 of them](sourcing.qmd#sec-sourcing-consistency). [Mark found](tags-sorting.qmd#sec-tags-1-4) that the same tagging prompt gave slightly different answers each time he ran it.
 
@@ -54,7 +54,7 @@ A chat window is the right place to explore: try a prompt, read the answer, chan
 
 A short script that sends one story at a time through a model's API fixes that. It sends the same instructions every time, saves every answer and lets you rerun a test after any change. You don't have to write it from scratch. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide), and an AI model can help you adapt them.
 
-The cost was small. [Our 35-story sourcing run through Claude's API](sourcing.qmd#sec-sourcing-improved) cost about $1.10. [Mark estimates](tags-building.qmd#sec-tags-3-7) that a full year of 469 stories through a smaller model in batch mode, which is slower but half price, cost about ten cents. The bigger cost is your time checking the results.
+The cost was small. [Our 35-story sourcing run through Claude's API](sourcing.qmd#sec-sourcing-improved) cost about $1.10. [Mark estimates](tags-building.qmd#sec-tags-3-7) that a full year of 469 stories cost about ten cents on a smaller model in batch mode. Batch mode is slower but costs half as much. The bigger cost is the time a person spends checking the results.
 
 Two practical rules. Keep your API key in a settings file that never goes into a shared folder or a public repository. And save the raw answer from every run with its date and model name. Models change. Saving each answer is how you show where a number came from.
 
@@ -62,7 +62,7 @@ Two practical rules. Keep your API key in a settings file that never goes into a
 
 Sending an archive to an outside company's model means that company holds your stories, and possibly your searches, for some period. Mark notes, for example, that batch requests are stored by the provider for 29 days. Published stories are already public, but a log of what a newsroom is searching for is not. Read the data policy for any service before you send it anything unpublished.
 
-The alternative is an open-weight model running on your own computer. [We tried two](sourcing.qmd#sec-sourcing-local) on a Mac mini with 16 GB of memory. They worked, and nothing left the machine, but they were slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom can make that trade, but it should make it knowingly, after testing both on its own answer key.
+The alternative is an open-weight model running on your own computer. [We tried two](sourcing.qmd#sec-sourcing-local) on a Mac mini with 16 GB of memory. They worked, and nothing left the machine. They were also slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom can make that trade, but it should make it knowingly, after testing both on its own answer key.
 
 ## Keep a record of what you did
 

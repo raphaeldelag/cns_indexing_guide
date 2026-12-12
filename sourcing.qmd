@@ -65,7 +65,7 @@ It also explains how it decided who counted:
 
 > `r latest_api_answer$how_decided`
 
-On the 35 stories I checked by hand, this prompt found `r nrow(improved_matches)` of my `r nrow(hand_coded_sources)` sources and listed only `r if (nrow(improved_extras) == 1) "one person" else paste(nrow(improved_extras), "people")` I didn't count. It put `r nrow(latest_api_answer$left_out)` other people in a separate left-out list with a reason for each, which is where the debate and press conference quotes went.
+On the 35 stories I checked by hand, this prompt found `r nrow(improved_matches)` of my `r nrow(hand_coded_sources)` sources and listed only `r if (nrow(improved_extras) == 1) "one person" else paste(nrow(improved_extras), "people")` I didn't count. It put `r nrow(latest_api_answer$left_out)` other people in a separate left-out list with a reason for each. The debate and press conference quotes are in that list.
 
 The evidence column sorts every source by how strong the case is that the newsroom actually talked to them:
 
@@ -103,9 +103,9 @@ The flags caught a typo in a senator's state, "N..J.," even though it showed up 
 
 **Check the job titles and dates.** A title is only as current as the story it came from, and someone quoted years ago may have moved on. The improved prompt got the titles our first prompt missed: Brenda Frese is now "the university's women's basketball coach" instead of "Her coach."
 
-**Treat anything the model wasn't sure about as a lead, not a source.** That includes people it marks unclear or possible match, and sources from very short stories.
+**Treat anything the model wasn't sure about as a lead to check.** That includes people it marks unclear or possible match, and sources from very short stories.
 
-**Don't trust the text alone for video stories.** Short summaries of video stories often hide the interview, which is covered under [When the reporting is in the video](#sec-sourcing-video).
+**Don't trust the text alone for video stories.** Short summaries of video stories often hide the interview. [When the reporting is in the video](#sec-sourcing-video) covers what to do about it.
 
 ## Things to try
 
@@ -117,7 +117,7 @@ The flags caught a typo in a senator's state, "N..J.," even though it showed up 
 
 ## Problems we ran into, and how to avoid them {#sec-sourcing-problems}
 
-These are the mistakes that cost us the most time. Most of them came from my first prompt, which is in [How we tested it](#sec-sourcing-checking).
+These are the mistakes that cost us the most time. Most of them came from my first prompt. That prompt is in [How we tested it](#sec-sourcing-checking).
 
 ### We asked for the wrong thing first
 
@@ -186,7 +186,7 @@ The transcript also can't tell you who she was talking to. First-person quotes l
 
 ![One frame every nine seconds from the CNS video for the SNAP story. Every shot of Shvonne Stephen is the same setup, seated in an empty room and looking just off camera at a reporter, with b-roll of the Food Project in between.](images/article_41_frames.jpg)
 
-Every time she's on screen, she's sitting down in an empty room and talking to someone just off camera, which is what a one-on-one interview looks like. There's no caption with her name, so seeing the video wouldn't have fixed "Siobhan Steven" in this case. But it's the piece of evidence the text and the transcript are both missing, and it's the same thing I was looking for when I watched the videos myself.
+Every time she's on screen, she's sitting down in an empty room and talking to someone just off camera. That is how a one-on-one interview is usually shot. There's no caption with her name, so seeing the video wouldn't have fixed "Siobhan Steven" in this case. But it's the piece of evidence the text and the transcript are both missing, and it's the same thing I was looking for when I watched the videos myself.
 
 ### A local model can tell an interview from b-roll {#sec-sourcing-frames}
 
@@ -205,7 +205,7 @@ frame_descriptions
 
 ```
 
-Gemma called `r sum(frame_descriptions$shot_type == "sit-down interview")` of the `r nrow(frame_descriptions)` frames a sit-down interview and said each time that the person was talking to someone just off camera, and it called the rest b-roll. That matches the frames above. It read the big words on the Food Project's signs correctly and found no name caption, which is right. But on one sign it made up the small line of text at the bottom, writing "COMMUNITY GARDEN EDUCATION VOLUNTEER SOLUTIONS" for what looks like "Identifying needs, creating solutions." A model that can't quite read something will sometimes fill it in, so on-screen text still needs a person to check it. Each frame took it about 25 seconds on the Mac mini. For this story, the frames supplied what the transcript couldn't: that she was talking to a reporter.
+Gemma called `r sum(frame_descriptions$shot_type == "sit-down interview")` of the `r nrow(frame_descriptions)` frames a sit-down interview and said each time that the person was talking to someone just off camera, and it called the rest b-roll. That matches the frames above. It read the big words on the Food Project's signs correctly. It also correctly reported that there was no name caption. But on one sign it made up the small line of text at the bottom, writing "COMMUNITY GARDEN EDUCATION VOLUNTEER SOLUTIONS" for what looks like "Identifying needs, creating solutions." A model that can't quite read something will sometimes fill it in, so on-screen text still needs a person to check it. Each frame took it about 25 seconds on the Mac mini. For this story, the frames supplied what the transcript couldn't: that she was talking to a reporter.
 
 ### Claude, with the transcript
 
@@ -222,11 +222,11 @@ transcript_test_answer$sources |>
 
 With the transcript, Claude found her. It used the spelling from the story, flagged "Siobhan Steven" as a likely transcription error that someone should confirm, and left the CNS reporter who signs off the video off the list. It also said plainly that the interview is inferred from the video's format, since nothing in the text says "told CNS."
 
-The college sports story didn't work the same way. The only matching video on CNS's YouTube channel is a different, later explainer where a narrator talks about Oluchi Okananwa and Brenda Frese and neither of them speaks, not the interview I watched on the story's page. So a transcript only helps when it's the video the story came from, and in this case it wasn't.
+The college sports story didn't work the same way. The only matching video on CNS's YouTube channel is a different, later explainer where a narrator talks about Oluchi Okananwa and Brenda Frese and neither of them speaks. It is a different video from the interview I watched on the story's page. So a transcript only helps when it's the video the story came from, and in this case it wasn't.
 
 ## Running it without sending stories out {#sec-sourcing-local}
 
-Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models through Ollama on a Mac mini with 16 GB of memory: Qwen 3.5 from Alibaba, with about 10 billion parameters, and Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time, which is how the full tool would work anyway.
+Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models. Both ran through Ollama on a Mac mini with 16 GB of memory. One was Qwen 3.5 from Alibaba, with about 10 billion parameters. The other was Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time. A full archive tool would work the same way.
 
 This is the whole script, including the call to the local model in step 4. The only address it talks to is the computer it's running on.
 
@@ -267,9 +267,9 @@ local_text_check |>
 
 ```
 
-The bigger differences were time and how carefully each model copied. Qwen thinks before it answers, and it took `r local_timing |> filter(model == "qwen3.5:9b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes for the 35 stories, most of it spent thinking. Gemma got stuck thinking in circles. With thinking on, it never answered the first story, and on a test of the second it rechecked one senator's title over and over, misspelling her name as "Alsobroocs" while it did, so we ran it with thinking turned off. Its answers took `r local_timing |> filter(model == "gemma4:12b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes, or `r gemma_minutes_with_retries` counting the times it got stuck and had to be asked again. Those stuck answers are why the script now caps how much a model can write and asks again when it hits the cap. Claude did all 35 stories in one request.
+The bigger differences were time and how carefully each model copied. Qwen thinks before it answers, and it took `r local_timing |> filter(model == "qwen3.5:9b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes for the 35 stories, most of it spent thinking. Gemma got stuck thinking in circles. With thinking on, it never answered the first story. On a test of the second story, it rechecked one senator's title over and over and misspelled her name as "Alsobroocs." After that, we ran it with thinking turned off. Its answers took `r local_timing |> filter(model == "gemma4:12b") |> summarise(round(sum(seconds) / 60)) |> pull()` minutes, or `r gemma_minutes_with_retries` counting the times it got stuck and had to be asked again. Those stuck answers are why the script now caps how much a model can write and asks again when it hits the cap. Claude did all 35 stories in one request.
 
-Claude copied every first sentence word for word. Qwen did that for `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "qwen3.5:9b")`, and `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "same words, quote marks changed")` more have the same words with the double quote marks swapped for single ones. That's small, but a search for the exact quote would miss them. Gemma copied `r sum(local_text_check$model == "gemma4:12b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "gemma4:12b")` word for word, and one of the others has Arabic characters dropped into the middle of a quote, "an emergingيرة technology." Every link was right in the full runs, though on an early test Qwen dropped a word from one story's link.
+Claude copied every first sentence word for word. Qwen did that for `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "qwen3.5:9b")`, and `r sum(local_text_check$model == "qwen3.5:9b" & local_text_check$sentence_check == "same words, quote marks changed")` more have the same words with the double quote marks swapped for single ones. That's small, but a search for the exact quote would miss them. Gemma copied `r sum(local_text_check$model == "gemma4:12b" & local_text_check$sentence_check == "word for word")` of its `r sum(local_text_check$model == "gemma4:12b")` word for word. One of the others has Arabic characters dropped into the middle of a quote: "an emergingيرة technology." Every link was right in the full runs, though on an early test Qwen dropped a word from one story's link.
 
 If I were setting this up for CNS on its own computers, I'd use Qwen for a first pass with these checks built in: the cap and retries for stuck answers and the word-for-word check on every quote. I'd still want a person to look at anything the model wasn't sure about, and to watch the video for any story that's mostly a video summary.
 
@@ -277,7 +277,7 @@ If I were setting this up for CNS on its own computers, I'd use Qwen for a first
 
 Doing this in a chat window has its limits. A scripted version would be a small program that sends stories to Claude one at a time and asks it the same set of questions every time. That would let us work through the entire archive of roughly 17,000 stories without someone uploading files, typing "continue" and downloading results batch after batch, and the answers would always come back in the same layout.
 
-Part of that program already exists. The scoring script at the end of this chapter handles the repetitive work, checking every name and sentence against the story and lining a model's list up against mine. The 35 stories I checked by hand are already working as a test. Every time we change the instructions, we can run those 35 again and see right away whether Claude found more or fewer of the right sources, which is how the improved prompt was scored. Comparing two runs is also a rough version of another check we'd build in, asking Claude about each story twice and flagging any story where the two answers do not match so a person can take a look.
+Part of that program already exists. The scoring script at the end of this chapter handles the repetitive work, checking every name and sentence against the story and lining a model's list up against mine. The 35 stories I checked by hand are already working as a test. Every time we change the instructions, we can run those 35 again and see right away whether Claude found more or fewer of the right sources. That is how the improved prompt was scored. Comparing two runs is also a rough version of another check we'd build in, asking Claude about each story twice and flagging any story where the two answers do not match so a person can take a look.
 
 The script for the improved prompt is a first version of the part that talks to Claude, and it already saves every answer so a new run never overwrites an old one. It sends all 35 stories in one request, though, which works for a test but not for 17,000 stories. From here we would:
 
@@ -341,7 +341,7 @@ All `r sum(text_check$name_in_article & text_check$sentence_in_article)` of the 
 
 ### The improved prompt and the API
 
-The improved prompt above went to Claude through its API instead of a chat, with a short script that saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. The script runs on its own, not when this guide is built, so rebuilding the guide never sends anything to Claude. This is the whole script, including the call to Claude in step 4.
+The improved prompt above went to Claude through its API instead of a chat, with a short script that saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. The script runs separately from the guide. Rebuilding the guide never sends anything to Claude. This is the whole script, including the call to Claude in step 4.
 
 ```{r}
 #| eval: false

@@ -221,7 +221,7 @@ cat("```json\n", read_file("data/example_post.json"), "\n```\n", sep = "")
 
 ```
 
-The `wp_tags` are numbers, not words, and the export doesn't come with the list that says which number means which tag. That's one of the gaps Mark's chapter on tags deals with.
+The `wp_tags` are numbers. The export doesn't come with the list that says which number means which tag. That's one of the gaps Mark's chapter on tags deals with.
 
 ## Pick a story and see what the model looks for
 
