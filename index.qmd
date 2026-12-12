@@ -2,7 +2,7 @@
 
 Many newsrooms are sitting on years of their own reporting that they can barely search. This guide walks through an AI tool for indexing a newsroom's own archive, so reporters and editors can find past sources, see where their coverage goes and keep their tags in order. It also shows the tests we ran to see whether the tool works.
 
-We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026. Each chapter shows the prompt we used, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.
+We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026. Each chapter shows the prompt we used, what came back and how we checked it. Where we had our own hand count to check against, the numbers come straight from the saved files instead of being typed in by hand.
 
 ## What's in the guide
 
@@ -51,7 +51,7 @@ Every section follows the same pattern, so you can skip to the part you need:
 - **What comes back:** a real answer from our tests.
 - **How to check it:** what a person still has to verify before trusting the result.
 
-The code that calls each model is shown in full, because the calls are a big part of what we're teaching. None of it runs when the guide is built, so reading or rebuilding the guide never sends anything to a model. The chapter [What the tool reads](sourcing-data.qmd) lets you click through the archive itself, pick a story and see what the model looks for in it.
+The code that calls each model is shown in full, because the calls are a big part of what we're teaching. The chapter [What the tool reads](sourcing-data.qmd) lets you click through the archive itself, pick a story and see what the model looks for in it.
 
 ## Why it runs on the newsroom's own computers
 

@@ -341,7 +341,7 @@ All `r sum(text_check$name_in_article & text_check$sentence_in_article)` of the 
 
 ### The improved prompt and the API
 
-The improved prompt above went to Claude through its API instead of a chat, with a short script that saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. The script runs separately from the guide. Rebuilding the guide never sends anything to Claude. This is the whole script, including the call to Claude in step 4. The table after it shows the run's size in tokens, the small chunks of text a model reads and writes, which is what API pricing is based on.
+The improved prompt above went to Claude through its API instead of a chat, with a short script that saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. This is the whole script, including the call to Claude in step 4. The table after it shows the run's size in tokens, the small chunks of text a model reads and writes, which is what API pricing is based on.
 
 ```{r}
 #| eval: false
