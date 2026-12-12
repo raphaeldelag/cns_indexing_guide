@@ -180,7 +180,7 @@ read_lines("data/transcripts/article_41.txt") |>
 
 The transcript has the interview in it, in her own words. It also spells her name "Siobhan Steven" every time. For a source list, getting the name right matters more than anything else. Whisper writes down what a name sounds like, and nothing in the audio tells it how she spells hers.
 
-The transcript also can't tell you who she was talking to. First-person quotes look the same on paper whether someone said them to a CNS reporter, at a rally or at a press conference. The video shows who she was talking to. This is the CNS video the story summarizes, and below it is one frame every nine seconds.
+The transcript also can't tell you who she was talking to. First-person quotes look the same on paper whether someone said them to a CNS reporter, at a rally or at a press conference. The video settles it right away. This is the CNS video the story summarizes, and below it is one frame every nine seconds.
 
 {{< video https://www.youtube.com/embed/7ornMTw7Cgw >}}
 

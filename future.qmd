@@ -6,7 +6,7 @@ This chapter is our best guess, based on four months of testing. We tested three
 
 An archive that knows who it quoted, where it reported and what each story was about can answer questions that today take weeks of reading old stories.
 
-**Who does a newsroom quote?** With a source list for every story, an editor could see which people the newsroom quotes most. It could also show which communities rarely show up at all. Our sourcing test also found that a story's own words can show how a source was reached, whether in an interview, by statement or at a press conference. With that, an editor could measure how much of a beat's coverage comes from people reporters talked to and how much comes from events and press releases.
+**Who does a newsroom quote?** With a source list for every story, an editor could see which people the newsroom quotes most. It could also show which communities rarely show up at all. Our sourcing test also found that a story's own words can show how a source was reached, whether in an interview, by statement or at a press conference. That opens a further question: how much of a beat's coverage comes from people reporters actually talked to, and how much from events and press releases?
 
 **Where does coverage go, year by year?** Casey's county count found that three places received most of CNS's 2026 stories and nine Maryland counties received none. It also found the newsroom's top place shifted from Anne Arundel County to Washington, D.C., around 2020. Getting that by hand would take months of counting. Run every year, a count like this could catch a news desert as it forms instead of after.
 
@@ -27,21 +27,21 @@ These are things we'd want a newsroom tool to do that we didn't build, or only s
 - **A consistency check before publication.** Our tools caught names spelled two ways in the same story and a quote that may have been credited to the wrong expert. A check that flags those in a draft, before it goes live, would prevent corrections.
 - **Search by what's in a photo or video,** such as "a rally outside the State House at night," without facial recognition.
 - **A version small enough for one computer.** A tool a two-person newsroom could run on a laptop, with no outside service and no monthly bill.
-- **A regular coverage report,** showing places, topics and voices over time, delivered on a schedule like any other newsroom metric.
+- **A coverage report an editor actually reads,** showing places, topics and voices over time, delivered on a schedule like any other newsroom metric.
 
 ## What could go wrong
 
-Several of these risks showed up on a small scale in our own tests.
+We think these risks are as real as the benefits, and several of them showed up in miniature in our own tests.
 
 **Confident mistakes at scale.** Casey's spot check found the model's "most mentioned" county was right in 7 of 10 stories. That's useful as a first pass, but run across thousands of stories it means hundreds of wrong labels that look exactly like the right ones. A finished-looking chart or spreadsheet can make those errors harder to notice.
 
 **Old mistakes become new facts.** An index built from an archive carries forward the archive's errors: misspelled names, outdated titles, a quote credited to the wrong person. Once those sit in a searchable database, they're more likely to be repeated in new stories.
 
-**An index of names becomes a record of people.** Searching an archive by person makes it easy to find everything a newsroom ever wrote about someone. That is useful for covering a public official. A private person named once in an old arrest story could also be found that way years later. Mark's rule of no entries for private individuals unless an editor decides otherwise is a start. A newsroom building this would also need a policy for removal requests. Editors should make that decision.
+**An index of names becomes a record of people.** Searching an archive by person makes it easy to find everything a newsroom ever wrote about someone. For a public official, that's the point. For a private person named once in an old arrest story, it can follow them for years. Mark's rule of no entries for private individuals unless an editor decides otherwise is a start. A newsroom building this would also need a policy for removal requests. Editors should make that decision.
 
 **A source list that outlives its purpose.** A shared rolodex is a list of who talked to reporters, about what and when. If it's stored with an outside service or subpoenaed, it could expose sources. That is one reason we argue for running these tools on the newsroom's own computers.
 
-**Metrics that steer the journalism.** A coverage map is meant to start a conversation about what a newsroom is missing. Turned into a quota, it could push reporters toward easy stories in under-covered places instead of important ones. It could also make "every county equal" a goal that has nothing to do with the news. A closed category list can also shape coverage by leaving no place for a topic nobody thought of when the list was written.
+**Metrics that steer the journalism.** A coverage map is meant to start a conversation about what a newsroom is missing. Turned into a quota, it could push reporters toward easy stories in under-covered places instead of important ones. It could also make "every county equal" a goal that has nothing to do with the news. A closed category list can also quietly shape coverage by leaving no place for a topic nobody thought of when the list was written.
 
 **Losing the skills the tool replaces.** Reading old clips is how many reporters learn a beat. If a new reporter only ever sees the tool's summary of past coverage, they lose the context that comes from reading the stories themselves. The same goes for editors who trust a dashboard over their own sense of their coverage.
 
@@ -63,4 +63,4 @@ If a newsroom asked us what to do before building any of this, we'd say:
 - A policy for private individuals and removal requests, decided by editors before the first name goes into the index.
 - A decision about which stories and searches may be sent to outside services.
 
-In our tests, these tools handled the first pass on repetitive archive work well, and they flagged their own doubt when we asked them to. Every result we would stand behind also needed rules written by a journalist and checking by a person.
+In our tests, these tools were good at the first pass on tedious, repetitive archive work, and they flagged their own doubt when we asked them to. Everything we'd stand behind also took a journalist's rules and a journalist's checking.

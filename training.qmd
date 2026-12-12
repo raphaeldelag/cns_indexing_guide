@@ -1,22 +1,22 @@
 # Becoming a good user of AI
 
-When we started this project in September, most of what we knew about AI came from typing questions into a chat window. The most useful things we learned since then are habits, and most of them are habits journalists already use in reporting. This chapter covers what we think a journalist needs to know to use these tools well on any task.
+When we started this project in September, most of what we knew about AI came from typing questions into a chat window. Four months later, the most useful things we learned are habits. Most of them are habits journalists already have from reporting. This chapter collects what we think a journalist needs to learn to use these tools well, whatever the task.
 
-You don't need to be a programmer to start. Everything in this guide began in a regular chat window. Once you want to run the same task on more than a handful of stories, a short script helps. The section on moving from a chat window to a script explains when to make that switch.
+You don't need to be a programmer to start. Everything in this guide began in a regular chat window. But a little comfort with scripts goes a long way once you want to run the same task on more than a handful of stories, and we'll say where that line is.
 
-## Understand what the model is doing
+## Understand what the model is actually doing
 
 A language model reads the text you give it and writes the most likely response. It doesn't look things up unless it's given a tool to do so, and it doesn't know your newsroom's rules unless you write them down. Each of the following showed up in our tests.
 
-**It copies faithfully, mistakes included.** [When we asked Claude to copy each source's name and title exactly](sourcing.qmd#sec-sourcing-copying), it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. Unless you ask the model to flag errors like these, they go straight into the source list.
+**It copies faithfully, mistakes included.** [When we asked Claude to copy each source's name and title exactly](sourcing.qmd#sec-sourcing-copying), it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. A tool built on an archive inherits the archive's errors unless you ask it to flag them.
 
 **It fills in what it can't see.** [A local model asked to read a sign in a video frame](sourcing.qmd#sec-sourcing-frames) got the big words right and made up the small line underneath. [A transcription model wrote a source's name the way it sounded](sourcing.qmd#sec-sourcing-video), "Siobhan Steven," every time. In both cases, the model gave no sign that it was unsure.
 
 **It isn't consistent from run to run.** The same prompt on the same 35 stories found the same people twice but [changed how it labeled 14 of them](sourcing.qmd#sec-sourcing-consistency). [Mark found](tags-sorting.qmd#sec-tags-1-4) that the same tagging prompt gave slightly different answers each time he ran it.
 
-**It only knows what's in the text.** Several of our hardest cases were [stories whose interviews are only in a video](sourcing.qmd#sec-sourcing-video). The text summary says two people "weigh in," and only the video shows that one was interviewed and the other spoke at a press conference. The model only had the text, so it had no way to know.
+**It only knows what's in the text.** Several of our hardest cases were [stories whose real reporting lives in a video](sourcing.qmd#sec-sourcing-video). The text summary says two people "weigh in," and only the video shows that one was interviewed and the other spoke at a press conference. The model only had the text, so it had no way to know.
 
-**Some models think out loud before answering, and they can get stuck.** [One local model](sourcing.qmd#sec-sourcing-local) spent minutes rechecking a single senator's title over and over and never answered. A script can cap how much a model writes for each story, so a stuck answer ends instead of running until the request times out.
+**Some models think out loud before answering, and they can get stuck.** [One local model](sourcing.qmd#sec-sourcing-local) spent minutes rechecking a single senator's title over and over and never answered. Knowing that this happens, and that you can cap how long a model is allowed to go, saves a lot of waiting.
 
 ## Write the rule before you look at the answers
 
@@ -24,7 +24,7 @@ The single biggest improvement in any of our tests came from writing a definitio
 
 The other two sections learned the same lesson in different ways. [Casey's county count](editors-tool.qmd#sec-geo-check) had no rule for a story that profiles candidates from three counties equally, so the model picked one. [Her second prompt](editors-tool.qmd#sec-geo-history) added a "multiple Maryland counties" category for ties. [Mark labeled stories by hand before writing his tie-break rules](tags-sorting.qmd#sec-tags-1-6), then made rule decisions that contradicted his own labels, so some of the model's "misses" were really his labels breaking his rules.
 
-Before you run anything, write down in plain sentences what counts and what doesn't, including the edge cases you can already think of. Label your stories next, and run the model after that. If you change a rule, go back and fix the labels it affects.
+The habit to build: before you run anything, write down in plain sentences what counts and what doesn't, including the edge cases you can already think of. Then label. Then run the model. If you change a rule, go back and fix the labels it affects.
 
 ## Build a small answer key yourself
 
@@ -50,13 +50,13 @@ Once you have rules, a lot of checking can be automatic, and that frees a person
 
 ## Know when to move from a chat window to a script
 
-A chat window is good for trying out a prompt and adjusting it. Running the same task on hundreds or thousands of stories there is slow and hard to check. You end up uploading files, typing "continue" and downloading results batch after batch, and nothing guarantees the answers come back in the same shape.
+A chat window is the right place to explore: try a prompt, read the answer, change the prompt. It's the wrong place to run the same task on hundreds or thousands of stories. You end up uploading files, typing "continue" and downloading results batch after batch, and nothing guarantees the answers come back in the same shape.
 
 A short script that sends one story at a time through a model's API fixes that. It sends the same instructions every time, saves every answer and lets you rerun a test after any change. You don't have to write it from scratch. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide), and an AI model can help you adapt them.
 
 The cost was small. [Our 35-story sourcing run through Claude's API](sourcing.qmd#sec-sourcing-improved) cost about $1.10. [Mark estimates](tags-building.qmd#sec-tags-3-7) that a full year of 469 stories cost about ten cents on a smaller model in batch mode. Batch mode is slower but costs half as much. The bigger cost is the time a person spends checking the results.
 
-Keep your API key in a settings file that never goes into a shared folder or a public repository. Save the raw answer from every run with its date and model name. Models are updated over time, and a saved answer shows where a number came from.
+Two practical rules. Keep your API key in a settings file that never goes into a shared folder or a public repository. And save the raw answer from every run with its date and model name. Models change. Saving each answer is how you show where a number came from.
 
 ## Understand your privacy options before you choose a model
 
@@ -66,7 +66,7 @@ The alternative is an open-weight model running on your own computer. [We tried 
 
 ## Keep a record of what you did
 
-We wrote down each step as we went: the prompt, the model, the date, what we changed and why. When a number looked wrong, those notes let us find the run that produced it. This guide is built from those notes. If an editor asks how you know something, you should be able to show them.
+The habit that saved us the most time was writing everything down as we went: the prompt, the model, the date, what we changed and why. It let us trace a surprising number back to the run that produced it, and it's what made this guide possible. If an editor asks how you know something, you should be able to show them.
 
 ## Where to start
 
@@ -100,5 +100,5 @@ These are the tools and reading that helped us most, grouped by what you'd use t
 
 **Seeing how others work**
 
-- [Simon Willison's blog](https://simonwillison.net/) covers how he uses these tools day to day, including the prompts he uses on his own writing.
+- [Simon Willison's blog](https://simonwillison.net/) is one of the most practical places to follow how these tools change. He also shares the prompts he uses on his own writing.
 - The newsroom projects on our [landing page](index.qmd) show what larger newsrooms have already built for their archives.
