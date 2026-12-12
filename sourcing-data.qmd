@@ -211,7 +211,7 @@ archive_measure === "Posts per year"
 
 ## This is what one story looks like to a computer
 
-The tool doesn't see the web page. It reads a record like this one, the SNAP story from the next chapter, exactly as the export has it. The `content` field is all the text there is. For this story it's two sentences, because the real reporting lives in the video.
+The tool doesn't see the web page. It reads a record like this one, the SNAP story from the next chapter, exactly as the export has it. The `content` field is all the text there is. For this story it's two sentences, because the interview is in the video.
 
 ```{r}
 #| echo: false
