@@ -15,7 +15,7 @@ If you're new to using AI for this kind of work, start with [Becoming a good use
 
 Helping new reporters build a rolodex from people the newsroom has already talked to.
 
-**What we found:** with our source rule written into the prompt, Claude found 62 of the 63 sources we counted by hand in 35 stories. Two free models running on a Mac mini found 59 and 51.
+**What we found:** with our source rule written into the prompt, Claude found 62 of the 63 sources we counted by hand in 35 stories. Two free local models running on an ordinary computer found 59 and 51.
 
 *Raphael Romero Ruiz*
 :::
@@ -57,7 +57,7 @@ The code that calls each model is shown in full, because the calls are a big par
 
 We want the tool to run on a newsroom's own machines, using open-weight models. That way the archive never goes to an outside company, where it could be exposed by a subpoena. Using only published stories helps, but it doesn't solve the problem on its own. The searches themselves are private information. A log of someone searching "councilmember X + contractor Y + 2019 zoning" shows what a newsroom is investigating before anything runs. The same goes for a reporter's notes and saved folders.
 
-We tested both kinds of models. Claude, a frontier model, is the comparison point. Two free models running on a Mac mini show how close a newsroom can get without sending anything outside.
+We tested both kinds of models. Claude, a frontier model, is the comparison point. Two free local models, running on a computer with about as much memory as many laptops, show how close a newsroom can get without sending anything outside.
 
 ## Where this could go next
 

@@ -62,7 +62,7 @@ Keep your API key in a settings file that never goes into a shared folder or a p
 
 Sending an archive to an outside company's model means that company holds your stories, and possibly your searches, for some period. Mark notes, for example, that batch requests are stored by the provider for 29 days. Published stories are already public. A log of what a newsroom searches for is not, and it can reveal what reporters are working on. Read the data policy for any service before you send it anything unpublished.
 
-The alternative is an open-weight model running on your own computer. [We tried two](sourcing.qmd#sec-sourcing-local) on a Mac mini with 16 GB of memory. They worked, and nothing left the machine. They were also slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom choosing between the two should test both on its own answer key first.
+The alternative is an open-weight model running on your own computer. [We tried two](sourcing.qmd#sec-sourcing-local) on a computer with 16 GB of memory, about what many laptops have. They worked, and nothing left the machine. They were also slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom choosing between the two should test both on its own answer key first.
 
 ## Keep a record of what you did
 
