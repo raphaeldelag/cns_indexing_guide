@@ -8,7 +8,7 @@ You don't need to be a programmer to start. Everything in this guide began in a 
 
 A language model reads the text you give it and writes the most likely response. It doesn't look things up unless it's given a tool to do so, and it doesn't know your newsroom's rules unless you write them down. A few things follow from that, and all of them showed up in our tests.
 
-**It copies faithfully, mistakes included.** [When we asked Claude to copy each source's name exactly](sourcing.qmd#sec-sourcing-copying), it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. A tool built on an archive inherits the archive's errors unless you ask it to flag them.
+**It copies faithfully, mistakes included.** [When we asked Claude to copy each source's name and title exactly](sourcing.qmd#sec-sourcing-copying), it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. A tool built on an archive inherits the archive's errors unless you ask it to flag them.
 
 **It fills in what it can't see.** [A local model asked to read a sign in a video frame](sourcing.qmd#sec-sourcing-frames) got the big words right and made up the small line underneath. [A transcription model wrote a source's name the way it sounded](sourcing.qmd#sec-sourcing-video), "Siobhan Steven," every time. In both cases, the model gave no sign that it was unsure.
 
@@ -44,7 +44,7 @@ A few things we'd do from the start:
 Once you have rules, a lot of checking can be automatic, and that frees a person to look at the cases that need judgment.
 
 - **Ask for evidence you can verify.** Our sourcing prompt asks for the sentence where each person is named and the words that show CNS talked to them. Mark's tagger asks for a supporting phrase from the story. A script can then confirm that every quoted phrase is really in the story. This is how we [caught a local model changing quote marks](sourcing.qmd#sec-sourcing-local) and another one dropping foreign characters into the middle of a quote.
-- **Use a closed list when you can.** [Mark's tagger](tags-building.qmd#sec-tags-3-1) can only pick from a fixed set of categories, and anything else is rejected automatically. Casey's county list works the same way. With an open question, nothing stops the model from making up a category.
+- **Use a closed list when you can.** [Mark's tagger](tags-building.qmd#sec-tags-3-1) can only pick from a fixed set of categories, and anything else is rejected automatically. Casey's prompt also gave the model a fixed list of places to choose from. With an open question, nothing stops the model from making up a category.
 - **Ask for structured answers.** A spreadsheet or a fixed set of fields is much easier to check than a paragraph.
 - **Route doubt to a person.** Every tool in this guide marks what it's unsure about, whether through a confidence level, a flag or an "unable to determine" category. Those are the stories a person reads first.
 

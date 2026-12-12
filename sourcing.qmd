@@ -103,7 +103,7 @@ The flags caught a typo in a senator's state, "N..J.," even though it showed up 
 
 **Check the job titles and dates.** A title is only as current as the story it came from, and someone quoted years ago may have moved on. The improved prompt got the titles our first prompt missed: Brenda Frese is now "the university's women's basketball coach" instead of "Her coach."
 
-**Treat anything the model wasn't sure about as a lead to check.** That includes people it marks unclear or possible match, and sources from very short stories.
+**Treat anything the model wasn't sure about as a lead to check.** That includes people it flags as weak evidence or says to confirm, and sources from very short stories.
 
 **Don't trust the text alone for video stories.** Short summaries of video stories often hide the interview. [When the reporting is in the video](#sec-sourcing-video) covers what to do about it.
 
@@ -150,7 +150,7 @@ Claude found no usable sources in almost a third of the 122 stories in our first
 
 ### Chat windows don't scale
 
-In a chat window I had to split 122 stories into batches, type "continue" and download results batch after batch, and nothing guaranteed the answers came back in the same layout. **How to avoid it:** once the prompt works, move to a short script, covered in [Scaling it up](#sec-sourcing-scale).
+In a chat window, I split 122 stories into batches as a precaution, typed "continue" and downloaded results batch after batch. Nothing guaranteed the answers came back in the same layout. **How to avoid it:** once the prompt works, move to a short script, covered in [Scaling it up](#sec-sourcing-scale).
 
 ### Small local models cut corners
 
