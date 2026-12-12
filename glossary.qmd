@@ -1,108 +1,302 @@
-# Glossary {#sec-glossary}
+# Glossary {.unnumbered #sec-glossary}
 
-These are the terms used in this guide that a journalist new to AI might not know. Each one is defined the way we use it here.
+These are the terms in this guide that a journalist new to AI might not know, grouped by what they're about. Each one is defined the way we use it here. Type in the box to find a term.
 
-Answer key
-:   A set of stories a person has labeled by hand, used to check a model's answers. In the [sourcing chapter](sourcing.qmd#sec-sourcing-checking) it's the 63 sources counted by hand in 35 stories. Mark calls his "hand labels."
+```{=html}
+<input id="glossary-search" class="glossary-search" type="search" placeholder="Search terms and definitions" aria-label="Search the glossary">
+<p id="glossary-none" class="glossary-none" hidden>No terms match that search.</p>
+```
 
-API
-:   The connection a program uses to send prompts to a model and get answers back directly, without a chat window. Running a task through the API is what lets a script handle hundreds of stories the same way every time.
+::: {.glossary-group .glossary-ai}
 
-API key
-:   A password that lets a script use a company's API and bills the account it belongs to. Keep it in a settings file that never goes into a shared folder or a public repository.
+## AI basics {.unnumbered}
 
-Batch mode
-:   A way to send many requests through an API at once and collect the answers later instead of right away. It costs half the usual price. Mark used it to tag a full year of stories.
+[The words you'll see on almost every page.]{.glossary-blurb}
 
-Blind labeling
-:   Labeling stories yourself before you see the model's answers. Seeing the model's answer first tends to pull you toward agreeing with it.
+::: {.glossary-grid}
 
-Chat window
-:   The regular way most people use AI, typing a prompt into a website or app like claude.ai and reading the reply. Good for trying out a prompt, but slow for running the same task on many stories.
+::: {.glossary-card}
+[Language model]{.glossary-term}
 
-Claude
-:   A family of models made by Anthropic. Opus is the largest and most capable, Sonnet is mid-sized and Haiku is the smallest and cheapest. This guide used all three.
+The kind of AI behind tools like Claude and ChatGPT. It reads the text you give it and writes the most likely response. Also called a large language model, or LLM.
+:::
 
-Closed list
-:   A fixed set of answers the model has to choose from, such as Mark's category list or Casey's list of Maryland counties. A closed list keeps the model from inventing new categories. Mark also calls his a taxonomy.
+::: {.glossary-card}
+[Prompt]{.glossary-term}
 
-Confidence level
-:   The model's own rating of how sure it is about an answer, such as high, medium or low. In Mark's tagger, medium and low answers go to a person for review.
+The instructions you give a model. In this guide, the prompts that worked best wrote the rules out in plain sentences, like who counts as a source.
+:::
 
-CSV
-:   A plain-text spreadsheet file, with one row per line and commas between the columns. Any spreadsheet program can open it.
+::: {.glossary-card}
+[Chat window]{.glossary-term}
 
-Enrichment pass
-:   An earlier automated run, done before this project, that added a topic, summary and tags to about 4,000 CNS stories from 2016 to September 2025. Its fields for people and places were left empty.
+The regular way most people use AI, typing a prompt into a website or app like claude.ai and reading the reply. Good for trying out a prompt, but slow for running the same task on many stories.
+:::
 
-Evidence quote
-:   In the sourcing prompt, the exact words from the story that show the newsroom talked to a person, such as "told Capital News Service." Asking for the story's own words makes the answer easy to check.
+::: {.glossary-card}
+[Run]{.glossary-term}
 
-Flag
-:   A note the model adds when something needs a person's attention, such as a possible typo, a name spelled two ways or weak evidence.
+One pass of a prompt over a set of stories. The same prompt can give slightly different answers from one run to the next, so we save every run with its date and model.
+:::
 
-Frontier model
-:   One of the most capable models available, run by the company that makes it on its own servers. Claude is the frontier model used in this guide.
+::: {.glossary-card}
+[Thinking]{.glossary-term}
 
-Gemma and Qwen
-:   The two free open-weight models we ran on our own computer. Gemma 4 is made by Google and Qwen 3.5 by Alibaba.
+A step some models take before answering, where they reason through the task in text you usually don't see. It can improve answers but takes longer, and a small model can get stuck in it.
+:::
 
-JSON
-:   A plain-text format for structured data, written as labeled fields in curly brackets. Models can be told to answer in JSON so a script can read the answer.
+::: {.glossary-card}
+[Made-up answers]{.glossary-term}
 
-Language model
-:   The kind of AI behind tools like Claude and ChatGPT. It reads the text you give it and writes the most likely response. Also called a large language model, or LLM.
+Text a model presents as fact that isn't in the material it was given. In our tests, a local model made up a line of text on a sign it couldn't quite read. Asking for quotes you can check against the source is the best defense.
+:::
 
-Local model
-:   A model running on your own computer instead of a company's servers. Nothing you give it leaves the machine.
+:::
 
-Made-up answers
-:   Text a model presents as fact that isn't in the material it was given. In our tests, a local model made up a line of text on a sign it couldn't quite read. Asking for quotes you can check against the source is the best defense.
+:::
 
-Most-mentioned method
-:   Casey's rule for placing a story with no dateline or place in the headline: use the county named the most times in the story. In her spot check it was right in 7 of 10 stories.
+::: {.glossary-group .glossary-models}
 
-Ollama
-:   A free program for running open-weight models on your own computer.
+## Kinds of models {.unnumbered}
 
-Open-weight model
-:   A model whose files anyone can download and run on their own computer, without an internet connection to the company that made it.
+[Which models we used and where they run.]{.glossary-blurb}
 
-Parameters
-:   A rough measure of a model's size. Larger models usually do better but need more memory and run slower. The two local models in this guide have about 10 billion and 12 billion parameters.
+::: {.glossary-grid}
 
-Prompt
-:   The instructions you give a model. In this guide, the prompts that worked best wrote the rules out in plain sentences, like who counts as a source.
+::: {.glossary-card}
+[Claude]{.glossary-term}
 
-Review queue
-:   The stories a tool sends to a person instead of answering on its own, because the model was unsure or its answer failed a check.
+A family of models made by Anthropic. Opus is the largest and most capable, Sonnet is mid-sized and Haiku is the smallest and cheapest. This guide used all three.
+:::
 
-Run
-:   One pass of a prompt over a set of stories. The same prompt can give slightly different answers from one run to the next, so we save every run with its date and model.
+::: {.glossary-card}
+[Frontier model]{.glossary-term}
 
-Script
-:   A short program that does a task the same way every time, such as sending each story to a model and saving the answer. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide).
+One of the most capable models available, run by the company that makes it on its own servers. Claude is the frontier model used in this guide.
+:::
 
-Structured answer
-:   An answer in a fixed shape, such as a spreadsheet row or a set of labeled fields, instead of a paragraph. It's much easier to check. JSON is a common format for structured answers.
+::: {.glossary-card}
+[Open-weight model]{.glossary-term}
 
-Thinking
-:   A step some models take before answering, where they reason through the task in text you usually don't see. It can improve answers but takes longer, and a small model can get stuck in it.
+A model whose files anyone can download and run on their own computer, without an internet connection to the company that made it.
+:::
 
-Tie-break rule
-:   A written rule that decides which answer wins when two could fit, such as Casey's "multiple Maryland counties" category for stories that name several counties equally.
+::: {.glossary-card}
+[Local model]{.glossary-term}
 
-Tokens
-:   The small chunks of text a model reads and writes, roughly a word or part of a word each. API pricing is based on the number of tokens.
+A model running on your own computer instead of a company's servers. Nothing you give it leaves the machine.
+:::
 
-Transcription
-:   Turning speech in audio or video into text. We used Whisper, a free model that runs on your own computer, on a CNS video.
+::: {.glossary-card}
+[Gemma and Qwen]{.glossary-term}
 
-Vision
-:   A model's ability to read images. Gemma 4 can look at still frames from a video and describe what kind of shot each one is.
+The two free open-weight models we ran on our own computer. Gemma 4 is made by Google and Qwen 3.5 by Alibaba.
+:::
 
-WordPress export
-:   The file a WordPress news site can produce with every post's text, date, link and tag numbers. The CNS archive in this guide came as one export file per year.
+::: {.glossary-card}
+[Parameters]{.glossary-term}
 
-wp_tags
-:   The tag field in a WordPress export. It holds tag numbers only, so you need a separate list from the site to know what each number means.
+A rough measure of a model's size. Larger models usually do better but need more memory and run slower. The two local models in this guide have about 10 billion and 12 billion parameters.
+:::
+
+::: {.glossary-card}
+[Vision]{.glossary-term}
+
+A model's ability to read images. Gemma 4 can look at still frames from a video and describe what kind of shot each one is.
+:::
+
+::: {.glossary-card}
+[Transcription]{.glossary-term}
+
+Turning speech in audio or video into text. We used Whisper, a free model that runs on your own computer, on a CNS video.
+:::
+
+:::
+
+:::
+
+::: {.glossary-group .glossary-scale}
+
+## Running a task at scale {.unnumbered}
+
+[What you need once a chat window isn't enough.]{.glossary-blurb}
+
+::: {.glossary-grid}
+
+::: {.glossary-card}
+[API]{.glossary-term}
+
+The connection a program uses to send prompts to a model and get answers back directly, without a chat window. Running a task through the API is what lets a script handle hundreds of stories the same way every time.
+:::
+
+::: {.glossary-card}
+[API key]{.glossary-term}
+
+A password that lets a script use a company's API and bills the account it belongs to. Keep it in a settings file that never goes into a shared folder or a public repository.
+:::
+
+::: {.glossary-card}
+[Tokens]{.glossary-term}
+
+The small chunks of text a model reads and writes, roughly a word or part of a word each. API pricing is based on the number of tokens.
+:::
+
+::: {.glossary-card}
+[Batch mode]{.glossary-term}
+
+A way to send many requests through an API at once and collect the answers later instead of right away. It costs half the usual price. Mark used it to tag a full year of stories.
+:::
+
+::: {.glossary-card}
+[Script]{.glossary-term}
+
+A short program that does a task the same way every time, such as sending each story to a model and saving the answer. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide).
+:::
+
+::: {.glossary-card}
+[Ollama]{.glossary-term}
+
+A free program for running open-weight models on your own computer.
+:::
+
+::: {.glossary-card}
+[Structured answer]{.glossary-term}
+
+An answer in a fixed shape, such as a spreadsheet row or a set of labeled fields, instead of a paragraph. It's much easier to check. JSON is a common format for structured answers.
+:::
+
+::: {.glossary-card}
+[JSON]{.glossary-term}
+
+A plain-text format for structured data, written as labeled fields in curly brackets. Models can be told to answer in JSON so a script can read the answer.
+:::
+
+::: {.glossary-card}
+[CSV]{.glossary-term}
+
+A plain-text spreadsheet file, with one row per line and commas between the columns. Any spreadsheet program can open it.
+:::
+
+:::
+
+:::
+
+::: {.glossary-group .glossary-check}
+
+## Checking the work {.unnumbered}
+
+[How we tested whether the answers were right.]{.glossary-blurb}
+
+::: {.glossary-grid}
+
+::: {.glossary-card}
+[Answer key]{.glossary-term}
+
+A set of stories a person has labeled by hand, used to check a model's answers. In the [sourcing chapter](sourcing.qmd#sec-sourcing-checking) it's the 63 sources counted by hand in 35 stories. Mark calls his "hand labels."
+:::
+
+::: {.glossary-card}
+[Blind labeling]{.glossary-term}
+
+Labeling stories yourself before you see the model's answers. Seeing the model's answer first tends to pull you toward agreeing with it.
+:::
+
+::: {.glossary-card}
+[Closed list]{.glossary-term}
+
+A fixed set of answers the model has to choose from, such as Mark's category list or Casey's list of Maryland counties. A closed list keeps the model from inventing new categories. Mark also calls his a taxonomy.
+:::
+
+::: {.glossary-card}
+[Tie-break rule]{.glossary-term}
+
+A written rule that decides which answer wins when two could fit, such as Casey's "multiple Maryland counties" category for stories that name several counties equally.
+:::
+
+::: {.glossary-card}
+[Confidence level]{.glossary-term}
+
+The model's own rating of how sure it is about an answer, such as high, medium or low. In Mark's tagger, medium and low answers go to a person for review.
+:::
+
+::: {.glossary-card}
+[Flag]{.glossary-term}
+
+A note the model adds when something needs a person's attention, such as a possible typo, a name spelled two ways or weak evidence.
+:::
+
+::: {.glossary-card}
+[Review queue]{.glossary-term}
+
+The stories a tool sends to a person instead of answering on its own, because the model was unsure or its answer failed a check.
+:::
+
+::: {.glossary-card}
+[Evidence quote]{.glossary-term}
+
+In the sourcing prompt, the exact words from the story that show the newsroom talked to a person, such as "told Capital News Service." Asking for the story's own words makes the answer easy to check.
+:::
+
+::: {.glossary-card}
+[Most-mentioned method]{.glossary-term}
+
+Casey's rule for placing a story with no dateline or place in the headline: use the county named the most times in the story. In her spot check it was right in 7 of 10 stories.
+:::
+
+:::
+
+:::
+
+::: {.glossary-group .glossary-archive}
+
+## The archive {.unnumbered}
+
+[Terms that come from the CNS export.]{.glossary-blurb}
+
+::: {.glossary-grid}
+
+::: {.glossary-card}
+[WordPress export]{.glossary-term}
+
+The file a WordPress news site can produce with every post's text, date, link and tag numbers. The CNS archive in this guide came as one export file per year.
+:::
+
+::: {.glossary-card}
+[wp_tags]{.glossary-term}
+
+The tag field in a WordPress export. It holds tag numbers only, so you need a separate list from the site to know what each number means.
+:::
+
+::: {.glossary-card}
+[Enrichment pass]{.glossary-term}
+
+An earlier automated run, done before this project, that added a topic, summary and tags to about 4,000 CNS stories from 2016 to September 2025. Its fields for people and places were left empty.
+:::
+
+:::
+
+:::
+
+```{=html}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('glossary-search');
+  const none = document.getElementById('glossary-none');
+  box.addEventListener('input', () => {
+    const query = box.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('.glossary-group').forEach(group => {
+      let inGroup = 0;
+      group.querySelectorAll('.glossary-card').forEach(card => {
+        const match = !query || card.textContent.toLowerCase().includes(query);
+        card.hidden = !match;
+        if (match) inGroup++;
+      });
+      group.hidden = inGroup === 0;
+      shown += inGroup;
+    });
+    none.hidden = shown > 0;
+  });
+});
+</script>
+```

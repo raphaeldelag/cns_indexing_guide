@@ -32,7 +32,6 @@ book:
     - part: "Looking ahead"
       chapters:
         - future.qmd
-  appendices:
     - glossary.qmd
 
 execute:
