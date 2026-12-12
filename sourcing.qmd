@@ -226,7 +226,7 @@ The college sports story didn't work the same way. The only matching video on CN
 
 ## Running it without sending stories out {#sec-sourcing-local}
 
-Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models. Both ran through Ollama on a computer with 16 GB of memory, about what many laptops have. One was Qwen 3.5 from Alibaba, with about 10 billion parameters. The other was Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time. A full archive tool would work the same way.
+Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models. Both ran through Ollama on a computer with 16 GB of memory. One was Qwen 3.5 from Alibaba, with about 10 billion parameters. The other was Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time. A full archive tool would work the same way.
 
 This is the whole script, including the call to the local model in step 4. The only address it talks to is the computer it's running on.
 
