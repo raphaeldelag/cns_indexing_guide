@@ -2,7 +2,7 @@
 
 When we started this project in September, most of what we knew about AI came from typing questions into a chat window. Four months later, the most useful things we learned are habits. Most of them are habits journalists already have from reporting. This chapter collects what we think a journalist needs to learn to use these tools well, whatever the task.
 
-You don't need to be a programmer to start. Everything in this guide began in a regular chat window. But a little comfort with scripts goes a long way once you want to run the same task on more than a handful of stories, and we'll say where that line is.
+You don't need to be a programmer to start, and the [glossary](glossary.qmd) at the end defines the technical terms. Everything in this guide began in a regular chat window. But a little comfort with scripts goes a long way once you want to run the same task on more than a handful of stories, and we'll say where that line is.
 
 ## Understand what the model is actually doing
 

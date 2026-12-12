@@ -6,7 +6,7 @@ We ran those tests on the Capital News Service archive, a WordPress export of 16
 
 ## What's in the guide
 
-If you're new to using AI for this kind of work, start with [Becoming a good user of AI](training.qmd). It covers the habits every chapter after it depends on. The guide ends with [Where this takes newsrooms](future.qmd), our informed guesses about what these tools could make possible and what could go wrong.
+If you're new to using AI for this kind of work, start with [Becoming a good user of AI](training.qmd). It covers the habits every chapter after it depends on. The guide ends with [Where this takes newsrooms](future.qmd), our informed guesses about what these tools could make possible and what could go wrong. If you run into a term you don't know, the [glossary](glossary.qmd) defines it.
 
 ::: {.grid}
 

@@ -1,0 +1,108 @@
+# Glossary {#sec-glossary}
+
+These are the terms used in this guide that a journalist new to AI might not know. Each one is defined the way we use it here.
+
+Answer key
+:   A set of stories a person has labeled by hand, used to check a model's answers. In the [sourcing chapter](sourcing.qmd#sec-sourcing-checking) it's the 63 sources counted by hand in 35 stories. Mark calls his "hand labels."
+
+API
+:   The connection a program uses to send prompts to a model and get answers back directly, without a chat window. Running a task through the API is what lets a script handle hundreds of stories the same way every time.
+
+API key
+:   A password that lets a script use a company's API and bills the account it belongs to. Keep it in a settings file that never goes into a shared folder or a public repository.
+
+Batch mode
+:   A way to send many requests through an API at once and collect the answers later instead of right away. It costs half the usual price. Mark used it to tag a full year of stories.
+
+Blind labeling
+:   Labeling stories yourself before you see the model's answers. Seeing the model's answer first tends to pull you toward agreeing with it.
+
+Chat window
+:   The regular way most people use AI, typing a prompt into a website or app like claude.ai and reading the reply. Good for trying out a prompt, but slow for running the same task on many stories.
+
+Claude
+:   A family of models made by Anthropic. Opus is the largest and most capable, Sonnet is mid-sized and Haiku is the smallest and cheapest. This guide used all three.
+
+Closed list
+:   A fixed set of answers the model has to choose from, such as Mark's category list or Casey's list of Maryland counties. A closed list keeps the model from inventing new categories. Mark also calls his a taxonomy.
+
+Confidence level
+:   The model's own rating of how sure it is about an answer, such as high, medium or low. In Mark's tagger, medium and low answers go to a person for review.
+
+CSV
+:   A plain-text spreadsheet file, with one row per line and commas between the columns. Any spreadsheet program can open it.
+
+Enrichment pass
+:   An earlier automated run, done before this project, that added a topic, summary and tags to about 4,000 CNS stories from 2016 to September 2025. Its fields for people and places were left empty.
+
+Evidence quote
+:   In the sourcing prompt, the exact words from the story that show the newsroom talked to a person, such as "told Capital News Service." Asking for the story's own words makes the answer easy to check.
+
+Flag
+:   A note the model adds when something needs a person's attention, such as a possible typo, a name spelled two ways or weak evidence.
+
+Frontier model
+:   One of the most capable models available, run by the company that makes it on its own servers. Claude is the frontier model used in this guide.
+
+Gemma and Qwen
+:   The two free open-weight models we ran on our own computer. Gemma 4 is made by Google and Qwen 3.5 by Alibaba.
+
+JSON
+:   A plain-text format for structured data, written as labeled fields in curly brackets. Models can be told to answer in JSON so a script can read the answer.
+
+Language model
+:   The kind of AI behind tools like Claude and ChatGPT. It reads the text you give it and writes the most likely response. Also called a large language model, or LLM.
+
+Local model
+:   A model running on your own computer instead of a company's servers. Nothing you give it leaves the machine.
+
+Made-up answers
+:   Text a model presents as fact that isn't in the material it was given. In our tests, a local model made up a line of text on a sign it couldn't quite read. Asking for quotes you can check against the source is the best defense.
+
+Most-mentioned method
+:   Casey's rule for placing a story with no dateline or place in the headline: use the county named the most times in the story. In her spot check it was right in 7 of 10 stories.
+
+Ollama
+:   A free program for running open-weight models on your own computer.
+
+Open-weight model
+:   A model whose files anyone can download and run on their own computer, without an internet connection to the company that made it.
+
+Parameters
+:   A rough measure of a model's size. Larger models usually do better but need more memory and run slower. The two local models in this guide have about 10 billion and 12 billion parameters.
+
+Prompt
+:   The instructions you give a model. In this guide, the prompts that worked best wrote the rules out in plain sentences, like who counts as a source.
+
+Review queue
+:   The stories a tool sends to a person instead of answering on its own, because the model was unsure or its answer failed a check.
+
+Run
+:   One pass of a prompt over a set of stories. The same prompt can give slightly different answers from one run to the next, so we save every run with its date and model.
+
+Script
+:   A short program that does a task the same way every time, such as sending each story to a model and saving the answer. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide).
+
+Structured answer
+:   An answer in a fixed shape, such as a spreadsheet row or a set of labeled fields, instead of a paragraph. It's much easier to check. JSON is a common format for structured answers.
+
+Thinking
+:   A step some models take before answering, where they reason through the task in text you usually don't see. It can improve answers but takes longer, and a small model can get stuck in it.
+
+Tie-break rule
+:   A written rule that decides which answer wins when two could fit, such as Casey's "multiple Maryland counties" category for stories that name several counties equally.
+
+Tokens
+:   The small chunks of text a model reads and writes, roughly a word or part of a word each. API pricing is based on the number of tokens.
+
+Transcription
+:   Turning speech in audio or video into text. We used Whisper, a free model that runs on your own computer, on a CNS video.
+
+Vision
+:   A model's ability to read images. Gemma 4 can look at still frames from a video and describe what kind of shot each one is.
+
+WordPress export
+:   The file a WordPress news site can produce with every post's text, date, link and tag numbers. The CNS archive in this guide came as one export file per year.
+
+wp_tags
+:   The tag field in a WordPress export. It holds tag numbers only, so you need a separate list from the site to know what each number means.
