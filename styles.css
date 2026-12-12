@@ -14,3 +14,20 @@ mark[title] { cursor: help; }
 /* Section cards on the landing page */
 .section-card { border: 1px solid #ddd; border-radius: 6px; padding: 0.9rem 1rem; background: #fafafa; }
 .section-card h3 { margin-top: 0; }
+
+/* Glossary page: search box, colored groups and term cards */
+.glossary-search { width: 100%; max-width: 420px; padding: 0.55rem 0.8rem; margin: 0.5rem 0 1.25rem; border: 1px solid #c9c9c9; border-radius: 8px; font-size: 1rem; }
+.glossary-search:focus { outline: none; border-color: #4e79a7; box-shadow: 0 0 0 3px rgba(78, 121, 167, 0.2); }
+.glossary-none { color: #777; font-style: italic; }
+.glossary-group { --accent: #4e79a7; --tint: #eef3f8; margin-bottom: 1.75rem; }
+.glossary-group h2 { border-bottom: none; display: inline-block; padding: 0.15rem 0.7rem; border-radius: 6px; background: var(--tint); color: var(--accent); font-size: 1.2rem; margin-bottom: 0.25rem; }
+.glossary-blurb { display: block; color: #666; font-size: 0.92rem; margin-bottom: 0.6rem; }
+.glossary-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.75rem; }
+.glossary-card { border: 1px solid #e2e2e2; border-top: 4px solid var(--accent); border-radius: 8px; padding: 0.7rem 0.85rem; background: #fff; font-size: 0.93rem; line-height: 1.5; }
+.glossary-card p { margin: 0; }
+.glossary-term { display: block; font-weight: 700; font-size: 1.02rem; color: var(--accent); margin-bottom: 0.3rem; }
+.glossary-ai { --accent: #4e79a7; --tint: #eef3f8; }
+.glossary-models { --accent: #9c6644; --tint: #f6efe9; }
+.glossary-scale { --accent: #2f7d6d; --tint: #e8f3f0; }
+.glossary-check { --accent: #b5553d; --tint: #f8ece8; }
+.glossary-archive { --accent: #6b5b95; --tint: #efecf5; }
