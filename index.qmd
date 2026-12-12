@@ -1,6 +1,6 @@
 # About this guide {.unnumbered}
 
-Many newsrooms are sitting on years of their own reporting that they can barely search. This guide walks through an AI tool for indexing a newsroom's own archive, so reporters and editors can find past sources, see where their coverage goes and keep their tags in order. It also shows the tests we ran to see whether the tool actually works.
+Many newsroom archives hold years of reporting that is hard to search by person, place or topic. This guide walks through an AI tool for indexing a newsroom's own archive, so reporters and editors can find past sources, see where their coverage goes and keep their tags in order. It also shows the tests we ran to see whether the tool works.
 
 We ran those tests on the Capital News Service archive, a WordPress export of 16,995 posts from 1995 to 2026. Each chapter shows the prompt we used, what came back and how we checked it. Where we had our own hand count to check against, the check reruns every time this guide is built, so the numbers come straight from the saved files.
 
@@ -55,9 +55,9 @@ The code that calls each model is shown in full, because the calls are a big par
 
 ## Why it runs on the newsroom's own computers
 
-We want the tool to run on a newsroom's own machines, using open-weight models. That way the archive never goes to an outside company, where it could be exposed by a subpoena. Using only published stories helps, but it doesn't solve the problem on its own. Even if every story is public, the searches aren't. A log of someone searching "councilmember X + contractor Y + 2019 zoning" shows what a newsroom is investigating before anything runs. The same goes for a reporter's notes and saved folders.
+We want the tool to run on a newsroom's own machines, using open-weight models. That way the archive never goes to an outside company, where it could be exposed by a subpoena. Using only published stories helps, but it doesn't solve the problem on its own. The searches themselves are private information. A log of someone searching "councilmember X + contractor Y + 2019 zoning" shows what a newsroom is investigating before anything runs. The same goes for a reporter's notes and saved folders.
 
-So we tested both kinds of models. Claude, a frontier model, sets the bar, and two free models running on a Mac mini show how much of that a newsroom keeps when nothing leaves the building.
+We tested both kinds of models. Claude, a frontier model, is the comparison point. Two free models running on a Mac mini show how close a newsroom can get without sending anything outside.
 
 ## Where this could go next
 
