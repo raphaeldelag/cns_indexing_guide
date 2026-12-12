@@ -28,27 +28,15 @@ The instructions you give a model. In this guide, the prompts that worked best w
 :::
 
 ::: {.glossary-card}
-[Chat window]{.glossary-term}
-
-The regular way most people use AI, typing a prompt into a website or app like claude.ai and reading the reply. Good for trying out a prompt, but slow for running the same task on many stories.
-:::
-
-::: {.glossary-card}
-[Run]{.glossary-term}
-
-One pass of a prompt over a set of stories. The same prompt can give slightly different answers from one run to the next, so we save every run with its date and model.
-:::
-
-::: {.glossary-card}
 [Thinking]{.glossary-term}
 
 A step some models take before answering, where they reason through the task in text you usually don't see. It can improve answers but takes longer, and a small model can get stuck in it.
 :::
 
 ::: {.glossary-card}
-[Made-up answers]{.glossary-term}
+[Hallucination]{.glossary-term}
 
-Text a model presents as fact that isn't in the material it was given. In our tests, a local model made up a line of text on a sign it couldn't quite read. Asking for quotes you can check against the source is the best defense.
+When a model presents something as fact that isn't in the material it was given, also called a made-up answer. In our tests, a local model made up a line of text on a sign it couldn't quite read. Asking for quotes you can check against the source is the best defense.
 :::
 
 :::
@@ -88,12 +76,6 @@ A model running on your own computer instead of a company's servers. Nothing you
 :::
 
 ::: {.glossary-card}
-[Gemma and Qwen]{.glossary-term}
-
-The two free open-weight models we ran on our own computer. Gemma 4 is made by Google and Qwen 3.5 by Alibaba.
-:::
-
-::: {.glossary-card}
 [Parameters]{.glossary-term}
 
 A rough measure of a model's size. Larger models usually do better but need more memory and run slower. The two local models in this guide have about 10 billion and 12 billion parameters.
@@ -103,12 +85,6 @@ A rough measure of a model's size. Larger models usually do better but need more
 [Vision]{.glossary-term}
 
 A model's ability to read images. Gemma 4 can look at still frames from a video and describe what kind of shot each one is.
-:::
-
-::: {.glossary-card}
-[Transcription]{.glossary-term}
-
-Turning speech in audio or video into text. We used Whisper, a free model that runs on your own computer, on a CNS video.
 :::
 
 :::
@@ -154,21 +130,9 @@ A short program that does a task the same way every time, such as sending each s
 :::
 
 ::: {.glossary-card}
-[Ollama]{.glossary-term}
-
-A free program for running open-weight models on your own computer.
-:::
-
-::: {.glossary-card}
-[Structured answer]{.glossary-term}
-
-An answer in a fixed shape, such as a spreadsheet row or a set of labeled fields, instead of a paragraph. It's much easier to check. JSON is a common format for structured answers.
-:::
-
-::: {.glossary-card}
 [JSON]{.glossary-term}
 
-A plain-text format for structured data, written as labeled fields in curly brackets. Models can be told to answer in JSON so a script can read the answer.
+A plain-text format for structured answers, written as labeled fields in curly brackets. An answer in a fixed shape like this is much easier for a script to read and for a person to check than a paragraph.
 :::
 
 ::: {.glossary-card}
@@ -208,69 +172,9 @@ A fixed set of answers the model has to choose from, such as Mark's category lis
 :::
 
 ::: {.glossary-card}
-[Tie-break rule]{.glossary-term}
-
-A written rule that decides which answer wins when two could fit, such as Casey's "multiple Maryland counties" category for stories that name several counties equally.
-:::
-
-::: {.glossary-card}
 [Confidence level]{.glossary-term}
 
 The model's own rating of how sure it is about an answer, such as high, medium or low. In Mark's tagger, medium and low answers go to a person for review.
-:::
-
-::: {.glossary-card}
-[Flag]{.glossary-term}
-
-A note the model adds when something needs a person's attention, such as a possible typo, a name spelled two ways or weak evidence.
-:::
-
-::: {.glossary-card}
-[Review queue]{.glossary-term}
-
-The stories a tool sends to a person instead of answering on its own, because the model was unsure or its answer failed a check.
-:::
-
-::: {.glossary-card}
-[Evidence quote]{.glossary-term}
-
-In the sourcing prompt, the exact words from the story that show the newsroom talked to a person, such as "told Capital News Service." Asking for the story's own words makes the answer easy to check.
-:::
-
-::: {.glossary-card}
-[Most-mentioned method]{.glossary-term}
-
-Casey's rule for placing a story with no dateline or place in the headline: use the county named the most times in the story. In her spot check it was right in 7 of 10 stories.
-:::
-
-:::
-
-:::
-
-::: {.glossary-group .glossary-archive}
-
-## The archive {.unnumbered}
-
-[Terms that come from the CNS export.]{.glossary-blurb}
-
-::: {.glossary-grid}
-
-::: {.glossary-card}
-[WordPress export]{.glossary-term}
-
-The file a WordPress news site can produce with every post's text, date, link and tag numbers. The CNS archive in this guide came as one export file per year.
-:::
-
-::: {.glossary-card}
-[wp_tags]{.glossary-term}
-
-The tag field in a WordPress export. It holds tag numbers only, so you need a separate list from the site to know what each number means.
-:::
-
-::: {.glossary-card}
-[Enrichment pass]{.glossary-term}
-
-An earlier automated run, done before this project, that added a topic, summary and tags to about 4,000 CNS stories from 2016 to September 2025. Its fields for people and places were left empty.
 :::
 
 :::
