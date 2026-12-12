@@ -1,6 +1,6 @@
 # Geographic indexing: analyzing newsroom coverage
 
-*Draft for review. Findings are based on tests of the Capital News Service (CNS) archive using Claude. The approach can be adapted to other newsrooms and geographic areas.*
+*Findings are based on tests of the Capital News Service (CNS) archive using Claude. The approach can be adapted to other newsrooms and geographic areas.*
 
 As an editor, one of the most helpful ways to use the indexing tool is to analyze the geographic coverage of your newsroom. This feature helps news organizations determine if they are overreporting in certain cities, as well as recognize areas with news deserts and communities whose voices are not being heard. After the indexing tool has access to your entire newsroom archives, you can prompt the LLM to generate a list of articles published within a certain time frame for every neighborhood/county your newsroom covers.
 
