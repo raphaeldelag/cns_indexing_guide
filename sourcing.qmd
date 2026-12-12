@@ -46,7 +46,7 @@ A few choices in that prompt do most of the work:
 - **It asks for the most complete job title anywhere in the story,** not the first reference, which is often something like "Her coach."
 - **It asks the model to flag typos and names spelled two ways** instead of copying them silently.
 
-You can paste this into a regular chat with your stories, or send it through a model's API with a short script so every answer is saved. The script we used, including the call to Claude, is in [How we tested it](#sec-sourcing-checking). Our 35-story run cost about $1.10.
+You can paste this into a regular chat with your stories, or send it through a model's API, the connection a program uses to talk to the model directly, with a short script so every answer is saved. The script we used, including the call to Claude, is in [How we tested it](#sec-sourcing-checking). Our 35-story run cost about $1.10.
 
 ## What comes back {#sec-sourcing-improved}
 
@@ -166,7 +166,7 @@ The one source the improved prompt missed, Shvonne Stephen, is a person CNS inte
 #| file: scripts/transcribe_videos.R
 ```
 
-This is the transcript for the SNAP story, exactly as Whisper wrote it.
+This is the transcript for the story about new SNAP and Medicaid rules, exactly as Whisper wrote it.
 
 ```{r}
 #| echo: false
@@ -226,7 +226,7 @@ The college sports story didn't work the same way. The only matching video on CN
 
 ## Running it without sending stories out {#sec-sourcing-local}
 
-Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models. Both ran through Ollama on a computer with 16 GB of memory, about what many laptops have. One was Qwen 3.5 from Alibaba, with about 10 billion parameters. The other was Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time. A full archive tool would work the same way.
+Our plan is for the tool to run on a newsroom's own computers, so the archive, the searches and the notes never go to an outside company. To see what that costs, we ran the same improved prompt on two free open-weight models, which anyone can download and run. Both ran through Ollama, a free program for running models on your own computer, on a computer with 16 GB of memory, about what many laptops have. One was Qwen 3.5 from Alibaba, with about 10 billion parameters, a rough measure of a model's size. The other was Gemma 4 from Google, with about 12 billion. Models that size don't have room to read all 35 stories at once on that computer, so the script sends one story at a time. A full archive tool would work the same way.
 
 This is the whole script, including the call to the local model in step 4. The only address it talks to is the computer it's running on.
 
@@ -341,7 +341,7 @@ All `r sum(text_check$name_in_article & text_check$sentence_in_article)` of the 
 
 ### The improved prompt and the API
 
-The improved prompt above went to Claude through its API instead of a chat, with a short script that saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. The script runs separately from the guide. Rebuilding the guide never sends anything to Claude. This is the whole script, including the call to Claude in step 4.
+The improved prompt above went to Claude through its API instead of a chat, with a short script that saves Claude's full answer before anything else touches it. The only change to the prompt is the line about the spreadsheet, since the API hands the results back in a fixed format instead of a file. The script runs separately from the guide. Rebuilding the guide never sends anything to Claude. This is the whole script, including the call to Claude in step 4. The table after it shows the run's size in tokens, the small chunks of text a model reads and writes, which is what API pricing is based on.
 
 ```{r}
 #| eval: false

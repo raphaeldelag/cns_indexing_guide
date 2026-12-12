@@ -10,11 +10,11 @@ A language model reads the text you give it and writes the most likely response.
 
 **It copies faithfully, mistakes included.** [When we asked Claude to copy each source's name and title exactly](sourcing.qmd#sec-sourcing-copying), it copied a senator's state as "N..J." and a congressman's name as "Jaime" because that's how the stories had them. A tool built on an archive inherits the archive's errors unless you ask it to flag them.
 
-**It fills in what it can't see.** [A local model asked to read a sign in a video frame](sourcing.qmd#sec-sourcing-frames) got the big words right and made up the small line underneath. [A transcription model wrote a source's name the way it sounded](sourcing.qmd#sec-sourcing-video), "Siobhan Steven," every time. In both cases, the model gave no sign that it was unsure.
+**It fills in what it can't see.** [A local model](sourcing.qmd#sec-sourcing-frames), meaning one running on our own computer instead of a company's servers, was asked to read a sign in a video frame. It got the big words right and made up the small line underneath. [A transcription model wrote a source's name the way it sounded](sourcing.qmd#sec-sourcing-video), "Siobhan Steven," every time. In both cases, the model gave no sign that it was unsure.
 
-**It isn't consistent from run to run.** The same prompt on the same 35 stories found the same people twice but [changed how it labeled 14 of them](sourcing.qmd#sec-sourcing-consistency). [Mark found](tags-sorting.qmd#sec-tags-1-4) that the same tagging prompt gave slightly different answers each time he ran it.
+**It isn't consistent from run to run.** When we ran the same prompt twice on the same 35 stories, it found the same people both times but [changed how it labeled 14 of them](sourcing.qmd#sec-sourcing-consistency). [Mark found](tags-sorting.qmd#sec-tags-1-4) that the same tagging prompt gave slightly different answers each time he ran it.
 
-**It only knows what's in the text.** Several of our hardest cases were [stories whose real reporting lives in a video](sourcing.qmd#sec-sourcing-video). The text summary says two people "weigh in," and only the video shows that one was interviewed and the other spoke at a press conference. The model only had the text, so it had no way to know.
+**It only knows what's in the text.** Several of our hardest cases were [stories whose real reporting lives in a video](sourcing.qmd#sec-sourcing-video). In one story, the text summary says two people "weigh in," and only the video shows that one was interviewed and the other spoke at a press conference. The model only had the text, so it had no way to know.
 
 **Some models think out loud before answering, and they can get stuck.** [One local model](sourcing.qmd#sec-sourcing-local) spent minutes rechecking a single senator's title over and over and never answered. Knowing that this happens, and that you can cap how long a model is allowed to go, saves a lot of waiting.
 
@@ -52,7 +52,7 @@ Once you have rules, a lot of checking can be automatic, and that frees a person
 
 A chat window is the right place to explore: try a prompt, read the answer, change the prompt. It's the wrong place to run the same task on hundreds or thousands of stories. You end up uploading files, typing "continue" and downloading results batch after batch, and nothing guarantees the answers come back in the same shape.
 
-A short script that sends one story at a time through a model's API fixes that. It sends the same instructions every time, saves every answer and lets you rerun a test after any change. You don't have to write it from scratch. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide), and an AI model can help you adapt them.
+A short script that sends one story at a time through a model's API fixes that. The API is the connection a program uses to send prompts to a model directly, without a chat window. It sends the same instructions every time, saves every answer and lets you rerun a test after any change. You don't have to write it from scratch. The scripts behind this guide are on [GitHub](https://github.com/raphaeldelag/cns_indexing_guide), and an AI model can help you adapt them.
 
 The cost was small. [Our 35-story sourcing run through Claude's API](sourcing.qmd#sec-sourcing-improved) cost about $1.10. [Mark estimates](tags-building.qmd#sec-tags-3-7) that a full year of 469 stories cost about ten cents on a smaller model in batch mode. Batch mode is slower but costs half as much. The bigger cost is the time a person spends checking the results.
 
@@ -62,7 +62,7 @@ Two practical rules. Keep your API key in a settings file that never goes into a
 
 Sending an archive to an outside company's model means that company holds your stories, and possibly your searches, for some period. Mark notes, for example, that batch requests are stored by the provider for 29 days. Published stories are already public. A log of what a newsroom searches for is not, and it can reveal what reporters are working on. Read the data policy for any service before you send it anything unpublished.
 
-The alternative is an open-weight model running on your own computer. [We tried two](sourcing.qmd#sec-sourcing-local) on a computer with 16 GB of memory, about what many laptops have. They worked, and nothing left the machine. They were also slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom choosing between the two should test both on its own answer key first.
+The alternative is an open-weight model running on your own computer. Open-weight means the model's files are free to download, so it can run without an internet connection to the company that made it. [We tried two](sourcing.qmd#sec-sourcing-local) on a computer with 16 GB of memory, about what many laptops have. They worked, and nothing left the machine. They were also slower and less careful. One took more than two hours on 35 stories that Claude handled in a single request, and the other got stuck on one long story and never answered it. A newsroom choosing between the two should test both on its own answer key first.
 
 ## Keep a record of what you did
 
