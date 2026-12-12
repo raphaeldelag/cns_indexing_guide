@@ -178,7 +178,14 @@ dropped_in_second_run <- first_run_people |>
   anti_join(people_in_both_runs, by = c("article", "name")) |>
   select(article, name, first_run_how)
 
-# STEP 10: the improved prompt's API run, both the raw answer and the table of sources
+# STEP 10: the first chat run's full spreadsheet for all 122 stories, including the stories where it found no sources
+first_run_all_sources <- read_excel("data/cns_sources_1-122.xlsx", sheet = "Sources")
+first_run_all_people <- read_excel("data/cns_sources_1-122.xlsx", sheet = "People")
+
+first_run_no_sources <- read_excel("data/cns_sources_1-122.xlsx", sheet = "Articles with no sources") |>
+  mutate(kind = if_else(str_detect(Note, "^Video story summary"), "video story summary", "news quiz"))
+
+# STEP 11: the improved prompt's API run, both the raw answer and the table of sources
 latest_api_run_file <- list.files("data/api_runs", pattern = "^improved_prompt_.*json$", full.names = TRUE) |>
   sort() |>
   last()
@@ -217,7 +224,7 @@ improved_extras <- improved_run_people |>
   filter(!claude_id %in% improved_matches$claude_id) |>
   select(article, name, evidence)
 
-# STEP 11: split off the note Claude adds before the quotes when a story only says "said", then check every quote word for word
+# STEP 12: split off the note Claude adds before the quotes when a story only says "said", then check every quote word for word
 improved_evidence <- improved_run_people |>
   left_join(hand_coded_article_text, by = "article") |>
   mutate(
@@ -245,7 +252,7 @@ improved_text_check <- improved_evidence |>
     sentence_in_article = str_detect(body, fixed(clean_text(sentence)))
   )
 
-# STEP 12: the video tests, Gemma's description of each frame and Claude's answer once it had the transcript
+# STEP 13: the video tests, Gemma's description of each frame and Claude's answer once it had the transcript
 frame_descriptions <- read_csv("data/video_frames/frame_descriptions_gemma4-12b.csv", show_col_types = FALSE) |>
   arrange(frame) |>
   select(frame, shot_type, someone_talking, talking_to, on_screen_text)
@@ -260,7 +267,7 @@ transcript_test_answer <- jsonlite::fromJSON(transcript_test_file, simplifyVecto
   str_c(collapse = "") |>
   jsonlite::fromJSON()
 
-# STEP 13: the most recent finished run for each local model, and how long it took from the raw answers Ollama saved
+# STEP 14: the most recent finished run for each local model, and how long it took from the raw answers Ollama saved
 finished_local_runs <- tibble(folder = dirname(Sys.glob("data/local_runs/*/sources.csv"))) |>
   mutate(model_folder = str_remove(basename(folder), "_\\d{4}-\\d{2}-\\d{2}_\\d{4}$")) |>
   group_by(model_folder) |>
@@ -295,7 +302,7 @@ gemma_minutes_with_retries <- read_csv("data/local_runs/gemma4-12b_2026-11-30_13
   sum() |>
   (\(seconds) round(seconds / 60))()
 
-# STEP 14: every local model's sources, matched to my key the same way as Claude's
+# STEP 15: every local model's sources, matched to my key the same way as Claude's
 read_local_sources <- function(run_folder) {
   read_csv(file.path(run_folder, "sources.csv"), show_col_types = FALSE) |>
     rename(
@@ -341,7 +348,7 @@ local_scorecard <- local_run_people |>
   left_join(count(local_extras, model, name = "extras"), by = "model") |>
   mutate(across(where(is.numeric), \(count) replace_na(count, 0)))
 
-# STEP 15: sort the local models' extras, since most of them can be settled without going back to the stories
+# STEP 16: sort the local models' extras, since most of them can be settled without going back to the stories
 claude_left_out <- as_tibble(latest_api_answer$left_out) |>
   mutate(last = last_name(name)) |>
   distinct(article, last, .keep_all = TRUE) |>
@@ -369,7 +376,7 @@ local_retries <- finished_local_runs$folder |>
   list_rbind() |>
   filter(tries > 1)
 
-# STEP 16: are each local model's names, first sentences and links really in the articles? A sentence that only fails because its quote marks changed gets its own label
+# STEP 17: are each local model's names, first sentences and links really in the articles? A sentence that only fails because its quote marks changed gets its own label
 real_article_links <- tibble(
   article = str_match_all(article_file_text, "=== ARTICLE (\\d+) ===")[[1]][, 2] |>
     as.numeric(),

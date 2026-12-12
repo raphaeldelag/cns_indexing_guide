@@ -146,7 +146,7 @@ Claude copied names and sentences exactly as they were written, which means it c
 
 ### Some of the reporting is only in the video
 
-Claude found no usable sources in almost a third of the 122 stories in our first run, mostly short summaries of video stories. The interviews are in the video, and the text gives no way to tell. That's also why my own hand count was wrong once: I only learned that CNS interviewed Oluchi Okananwa by watching the video, and I added her to my answer key afterward. **How to avoid it:** add transcripts, and if you can, look at the video itself, as in the next section.
+In our first run, Claude found no usable sources in `r nrow(first_run_no_sources)` of the 122 stories, almost a third. All but `r sum(first_run_no_sources$kind != "video story summary")` of those were short summaries of video stories. The interviews are in the video, and the text gives no way to tell. That's also why my own hand count was wrong once: I only learned that CNS interviewed Oluchi Okananwa by watching the video, and I added her to my answer key afterward. **How to avoid it:** add transcripts, and if you can, look at the video itself, as in the next section.
 
 ### Chat windows don't scale
 
@@ -325,7 +325,7 @@ I ran the prompt twice. The first time, I split the 122 articles into three batc
 
 The two spreadsheets don't always write a name the same way, sometimes it's as small as a curly apostrophe versus a straight one. So I count a person as found when the same article has the same name, or if that fails, the same last name.
 
-The second run listed `r nrow(second_run_sources)` people. It matched `r nrow(matched_people)` of my `r nrow(hand_coded_sources)` sources, so Claude found every source I did. Giving it fewer articles at once didn't change how many it caught. Of the `r nrow(extra_from_claude)` people it listed that I didn't count, most were quoted from events or documents, and the other `r nrow(judgment_calls)` are judgment calls. Claude labeled them as interviewed, as giving a statement, as declining to comment or as unclear, but when I read those stories I didn't count them as people CNS talked to.
+Across all 122 stories, the first run listed `r nrow(first_run_all_sources)` source entries for `r nrow(first_run_all_people)` different people. The second run, on the 35 hand-checked stories, listed `r nrow(second_run_sources)` people. It matched `r nrow(matched_people)` of my `r nrow(hand_coded_sources)` sources, so Claude found every source I did. Giving it fewer articles at once didn't change how many it caught. Of the `r nrow(extra_from_claude)` people it listed that I didn't count, most were quoted from events or documents, and the other `r nrow(judgment_calls)` are judgment calls. Claude labeled them as interviewed, as giving a statement, as declining to comment or as unclear, but when I read those stories I didn't count them as people CNS talked to.
 
 ```{r}
 #| echo: false
