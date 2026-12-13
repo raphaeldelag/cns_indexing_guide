@@ -8,7 +8,7 @@ We kept to a few rules, and you can use the same ones.
 
 - The list is closed. The model picks from it and cannot add to it.
 
-- The list has a hard size limit. Ours is 80 categories in total and 16 groups, and we use 71.
+- The list has a hard size limit: 80 entries in total, counting group headings, and at most 16 top-level groups. Ours has 71 entries: 15 group headings, 55 categories under them, and "Other / doesn't fit." The model chooses only from the 55 categories and "Other."
 
 - Every category says what belongs in it and what does not. The model reads both.
 
@@ -19,6 +19,8 @@ We kept to a few rules, and you can use the same ones.
 - When two categories could fit, a written rule decides which one wins.
 
 ## Our list {#sec-tags-3-2}
+
+The table lists the 55 categories the model can choose, plus "Other / doesn't fit," which has no group. The 15 group headings are in the first column.
 
 | Group | Category id | Category | What belongs |
 |------------------|------------------|------------------|------------------|
@@ -142,7 +144,7 @@ Stories the model sent to a person are left out of each count: 2 for Haiku in th
 
 **What we cannot say.**
 
-- **The 90% target.** Before testing, we set a 90% agreement target at the group level. The AI model we were working with, Claude, suggested that number, and we had no earlier benchmark to base it on. We did not reach it on our blind labels. With 71 categories, and with our own two rounds of labels disagreeing in places, the target proved hard to reach. Missing it says more about a demanding number chosen without a benchmark than about the tool's strength, so we don't treat it as a verdict on the tool in either direction. The agreement numbers in the table above are what they are: moderate on exact category, and limited in part by how often two reasonable editors would file a story differently. What we can say about the tool's strength comes from the other results in this chapter: it stays within the list, sends uncertain stories to a person, and runs at scale.
+- **The 90% target.** Before testing, we set a 90% agreement target at the group level. The AI model we were working with, Claude, suggested that number, and we had no earlier benchmark to base it on. We did not reach it on our blind labels. With 56 categories to choose from, and with our own two rounds of labels disagreeing in places, the target proved hard to reach. Missing it says more about a demanding number chosen without a benchmark than about the tool's strength, so we don't treat it as a verdict on the tool in either direction. The agreement numbers in the table above are what they are: moderate on exact category, and limited in part by how often two reasonable editors would file a story differently. What we can say about the tool's strength comes from the other results in this chapter: it stays within the list, sends uncertain stories to a person, and runs at scale.
 
 - The changes in v3 did not clearly help. Twenty stories can move the result by about 20 points either way.
 
@@ -192,10 +194,10 @@ The script can send every story to the model in one batch and collect the answer
 |------------------------------------|------------------------------------|
 | Stories processed | 469 of 469 |
 | Categories outside the list | 0 |
-| Distinct categories used | 56 of 71 |
+| Distinct categories used | 56 of 56 (55 as the main category) |
 | Sent to a person after one retry | 17 of 469 (3.6%) |
 | Why those 17 | 9 empty or placeholder pages; 8 answers the checks rejected, mostly a missing "alternative" category |
-| Confidence | 210 high, 243 medium, 15 low |
+| Confidence | 210 high, 245 medium, 14 low |
 
 The most common category was "School board & local races" (110 stories), and the most common format after news stories was "candidate profile" (102). That fits the pattern in section -@sec-tags-2-4: October 2022 holds a large batch of school board candidate profile pages.
 
