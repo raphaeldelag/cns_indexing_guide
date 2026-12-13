@@ -285,7 +285,7 @@ ul.task-list li input[type="checkbox"] {
 <p>We kept to a few rules, and you can use the same ones.</p>
 <ul>
 <li><p>The list is closed. The model picks from it and cannot add to it.</p></li>
-<li><p>The list has a hard size limit. Ours is 80 categories in total and 16 groups, and we use 71.</p></li>
+<li><p>The list has a hard size limit: 80 entries in total, counting group headings, and at most 16 top-level groups. Ours has 71 entries: 15 group headings, 55 categories under them, and “Other / doesn’t fit.” The model chooses only from the 55 categories and “Other.”</p></li>
 <li><p>Every category says what belongs in it and what does not. The model reads both.</p></li>
 <li><p>There is an “other” category, and every “other” goes to a person.</p></li>
 <li><p>A category must not fit almost every story. We left out “Maryland” for that reason, since it would apply to nearly everything. This would apply to any state for a newsroom. Places and people are a separate layer (chapter <a href="tags-names.html" class="quarto-xref"><span>8</span></a>).</p></li>
@@ -294,6 +294,7 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="sec-tags-3-2" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="sec-tags-3-2"><span class="header-section-number">7.2</span> Our list</h2>
+<p>The table lists the 55 categories the model can choose, plus “Other / doesn’t fit,” which has no group. The 15 group headings are in the first column.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -748,7 +749,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <p><strong>What we cannot say.</strong></p>
 <ul>
-<li><p><strong>The 90% target.</strong> Before testing, we set a 90% agreement target at the group level. The AI model we were working with, Claude, suggested that number, and we had no earlier benchmark to base it on. We did not reach it on our blind labels. With 71 categories, and with our own two rounds of labels disagreeing in places, the target proved hard to reach. Missing it says more about a demanding number chosen without a benchmark than about the tool’s strength, so we don’t treat it as a verdict on the tool in either direction. The agreement numbers in the table above are what they are: moderate on exact category, and limited in part by how often two reasonable editors would file a story differently. What we can say about the tool’s strength comes from the other results in this chapter: it stays within the list, sends uncertain stories to a person, and runs at scale.</p></li>
+<li><p><strong>The 90% target.</strong> Before testing, we set a 90% agreement target at the group level. The AI model we were working with, Claude, suggested that number, and we had no earlier benchmark to base it on. We did not reach it on our blind labels. With 56 categories to choose from, and with our own two rounds of labels disagreeing in places, the target proved hard to reach. Missing it says more about a demanding number chosen without a benchmark than about the tool’s strength, so we don’t treat it as a verdict on the tool in either direction. The agreement numbers in the table above are what they are: moderate on exact category, and limited in part by how often two reasonable editors would file a story differently. What we can say about the tool’s strength comes from the other results in this chapter: it stays within the list, sends uncertain stories to a person, and runs at scale.</p></li>
 <li><p>The changes in v3 did not clearly help. Twenty stories can move the result by about 20 points either way.</p></li>
 <li><p>Our blind labels are one person’s reading of rules that are sometimes unclear. The misses were nearly all stories two reasonable editors could file differently.</p></li>
 </ul>
@@ -903,7 +904,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="odd">
 <td>Distinct categories used</td>
-<td>56 of 71</td>
+<td>56 of 56 (55 as the main category)</td>
 </tr>
 <tr class="even">
 <td>Sent to a person after one retry</td>
@@ -915,7 +916,7 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td>Confidence</td>
-<td>210 high, 243 medium, 15 low</td>
+<td>210 high, 245 medium, 14 low</td>
 </tr>
 </tbody>
 </table>
